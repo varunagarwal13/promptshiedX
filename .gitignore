@@ -1,0 +1,68 @@
+# ==============================================================================
+# PromptShield X - Git Ignore Configuration
+# ==============================================================================
+
+# Python & Bytecode
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Evaluation Datasets (Re-generated via eval/build_dataset_*.py)
+# Prevents large (>50MB) CSV/JSON files from bloating git history
+eval/data/*.csv
+eval/data/*.json
+!eval/data/dataset_report_*.json
+!eval/data/ambiguous_*.json
+!eval/data/diagnostic_templates_*.json
+eval/data/raw/
+data/datasets/*
+
+# Evaluation Diagnostics Sample Traces
+eval/results/*.jsonl
+eval/results/*_samples.jsonl
+
+# Audit & Operational Logs / SQLite Databases
+data/logs/*.db
+data/logs/*.json
+data/logs/*.sqlite
+data/logs/*.log
+*.log
+
+# Caches
+.cache/
+hf_cache/
+
+# Model Weights & Git LFS Handling
+# Production models are tracked via Git LFS pointers; untracked caches stay local
+app/modules/weights/*
+!app/modules/weights/.gitkeep
+!app/modules/weights/distilbert/
+!app/modules/weights/distilbert_prompt/
+!app/modules/weights/type_classifier/
+!app/modules/weights/risk_calibrator.json
+!app/modules/weights/manifest.json
+!app/modules/weights/isolation_forest.pkl
+!app/modules/weights/**/*.safetensors
+
+# Operating System & IDE Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

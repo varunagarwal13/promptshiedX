@@ -1,0 +1,34 @@
+# --- Web framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+python-multipart==0.0.9
+
+# --- LLM providers (evaluator + target LLM calls) ---
+openai==1.47.1
+anthropic==0.34.2
+google-generativeai==0.8.1
+
+# --- Sanitization / parsing ---
+beautifulsoup4==4.12.3
+bleach==6.1.0
+markdown-it-py==3.0.0
+pyyaml==6.0.2
+
+# --- Storage / logging ---
+sqlalchemy==2.0.35
+python-dotenv==1.0.1
+
+# --- Dashboard support ---
+jinja2==3.1.4
+
+# --- HTTP client ---
+httpx==0.27.2
+
+# --- Dashboard & Streamlit ---
+pandas
+streamlit
+openpyxl
+rapidocr_onnxruntime  # OCR for images (bundled ONNX models, no system binary)
+wordninja  # splits words merged by OCR
+rapidocr  # RapidOCR 3: English PP-OCRv5 recognizer
