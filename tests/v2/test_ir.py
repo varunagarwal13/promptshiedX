@@ -1,7 +1,7 @@
 from dataclasses import replace
 
-import pytest
 import pymupdf as fitz
+import pytest
 
 from psxv2.artifacts import canonical, sha
 from psxv2.ir import alignment_log, normalized_trace, scoped_edit, text_document

@@ -1,6 +1,15 @@
 import pytest
 
-from psxv2.allocation import Item, arrange, augment, bind, direct, native, packet, rendered_controls
+from psxv2.allocation import (
+    Item,
+    arrange,
+    augment,
+    bind,
+    direct,
+    native,
+    packet,
+    rendered_controls,
+)
 from psxv2.artifacts import sha
 from psxv2.screen import norm, parts, validate
 

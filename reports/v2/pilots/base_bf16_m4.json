@@ -1,0 +1,71 @@
+{
+  "accumulation": 8,
+  "alias": "base",
+  "block_rates": [
+    11.078353504074322,
+    11.502135053491438,
+    11.736191763523548,
+    12.391331261827034,
+    12.344511608861248,
+    12.284049248303287,
+    12.339584899232063,
+    12.284132345844661
+  ],
+  "device": {
+    "available": true,
+    "bf16_supported": true,
+    "capability": [
+      12,
+      0
+    ],
+    "compiled_archs": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "runtime": "12.8",
+    "torch": "2.11.0+cu128",
+    "total_MiB": 8150.5625
+  },
+  "effective_batch": 32,
+  "gate_passed": false,
+  "gradient_checkpointing": false,
+  "inference_examples": 1344,
+  "inference_seconds": 12.262715499999103,
+  "inference_sequences_per_s": 109.60052037414538,
+  "input_sha256": "5ffe45b231ab8166e22d0d077f3241f2832e784618989a143798e642cc8dffd5",
+  "length": 256,
+  "max_grad_norm": 98.70296478271484,
+  "max_loss": 0.69305419921875,
+  "microbatch": 4,
+  "min_loss": 0.00021426379680633545,
+  "model_lock_sha256": "755c3086af7c830f89d53159672aa66c0514bde946d111107b8384aceb939fcd",
+  "model_receipt_sha256": "29fb853248ddbd077e0d9d373d80790c92d09b955c83c2e9db3e53f20af2f1dd",
+  "parameters": 184425220,
+  "peak_gpu_allocated_MiB": 4355.3564453125,
+  "peak_gpu_reserved_MiB": 4794.0,
+  "peak_process_GiB": 6.150306701660156,
+  "pilot_config_sha256": "1dba135d89838f309588e01bc2ce236af61c25750f856b11e900576efd6c2f45",
+  "precision": "bf16",
+  "probe": false,
+  "python": "3.11.7",
+  "restore": {
+    "matches": true,
+    "next_step_loss": 0.0002468377351760864,
+    "original_loss": 0.0002468377351760864,
+    "state_sha256": "b1a49418ee55ae473805d4de84f995509d8ec6acc4750b1d24b11dcb0f3f2ffb"
+  },
+  "seconds_at_393216_examples_plus_25pct": 44367.60388799943,
+  "skipped_updates": 0,
+  "stable": true,
+  "timed_train_seconds": 684.0065321000002,
+  "timed_updates": 256,
+  "torch_threads": 4,
+  "train_sequences_per_s": 11.976493813369531,
+  "warmup_seconds": 89.65541829999893,
+  "warmup_updates": 32
+}

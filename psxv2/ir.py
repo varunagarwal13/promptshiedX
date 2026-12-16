@@ -6,8 +6,8 @@ source bytes. No structured source can be rewritten in place by this module.
 from __future__ import annotations
 
 import bisect
-import unicodedata
 import re
+import unicodedata
 from dataclasses import asdict, dataclass, replace
 from typing import Any
 

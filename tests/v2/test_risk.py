@@ -5,7 +5,15 @@ import pytest
 from scipy.stats import binom
 
 from psxv2.metrics import paired_roc_bootstrap, paired_test, rates, roc_at
-from psxv2.risk import RootScore, aggregate, fit, iid_max_fpr, length_adjusted, rank_budget, upper
+from psxv2.risk import (
+    RootScore,
+    aggregate,
+    fit,
+    iid_max_fpr,
+    length_adjusted,
+    rank_budget,
+    upper,
+)
 
 
 @pytest.mark.parametrize("a,k,h,min_n", [(.001, 1, 0, 7780), (.005, 35, 27, 1553), (.01, 84, 72, 775)])

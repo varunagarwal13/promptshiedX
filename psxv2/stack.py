@@ -37,8 +37,8 @@ def structure(doc, window):
         ))
     if len(values) == 1:
         return values[0] * 2
-    return tuple(max(col) for col in zip(*values)) + tuple(
-        math.fsum(col) / len(col) for col in zip(*values))
+    return tuple(max(col) for col in zip(*values, strict=True)) + tuple(
+        math.fsum(col) / len(col) for col in zip(*values, strict=True))
 
 
 @dataclass(frozen=True, slots=True)

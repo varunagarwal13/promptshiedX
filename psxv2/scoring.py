@@ -116,9 +116,9 @@ class Engine:
                 requests.append(self._input(plan, w))
         for (i, w), h in zip(index, self.batches.many(requests), strict=True):
             logits[i][w] = h
-        windows = [plan.windows(local) for plan, local in zip(plans, logits)]
+        windows = [plan.windows(local) for plan, local in zip(plans, logits, strict=True)]
         requests, index = [], []
-        for i, (plan, candidates) in enumerate(zip(plans, windows)):
+        for i, (plan, candidates) in enumerate(zip(plans, windows, strict=True)):
             for w in candidates:
                 for item in (w, *w.isolates()):
                     if item not in logits[i]:
@@ -128,7 +128,7 @@ class Engine:
         for (i, w), h in zip(index, self.batches.many(requests), strict=True):
             logits[i][w] = h
         scans = []
-        for plan, candidates, out in zip(plans, windows, logits):
+        for plan, candidates, out in zip(plans, windows, logits, strict=True):
             facts = []
             for w in candidates:
                 h = out[w]

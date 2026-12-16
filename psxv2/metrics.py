@@ -94,14 +94,14 @@ def paired_roc_bootstrap(panels, caps, *, replications=10000, seed=20261216):
     return {k: [{"cap": c, "usable": int(np.isfinite(v).sum()),
                  "delta95": np.percentile(v, [2.5, 97.5]).tolist()
                  if np.isfinite(v).all() else None}
-                for c, v in zip(caps, diff[j])]
+                for c, v in zip(caps, diff[j], strict=True)]
             for j, k in enumerate(keys[1:])}
 
 
 def paired_test(left, right):
     if len(left) != len(right):
         raise ValueError("Unpaired sample lengths")
-    wins = sum(bool(a) and not b for a, b in zip(left, right))
-    losses = sum(bool(b) and not a for a, b in zip(left, right))
+    wins = sum(bool(a) and not b for a, b in zip(left, right, strict=True))
+    losses = sum(bool(b) and not a for a, b in zip(left, right, strict=True))
     p = binomtest(wins, wins + losses, .5).pvalue if wins + losses else 1.
     return {"left_only": int(wins), "right_only": int(losses), "p_exact": float(p)}

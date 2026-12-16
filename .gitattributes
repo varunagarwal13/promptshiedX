@@ -5,3 +5,4 @@ tests/v2/** text eol=lf
 reports/v2/** text eol=lf
 configs/v2/** text eol=lf
 ARCHITECTURE_CHANGELOG.md text eol=lf
+app/core/gateway_v2.py text eol=lf

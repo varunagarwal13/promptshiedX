@@ -10,7 +10,13 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from psxv2 import screen as sc
 from psxv2.artifacts import canonical, sha, verify
 from psxv2.protocol import (
-    FOLDS, INTERSECTIONS, check_attestation, merkle, quarantine, sources, split_path,
+    FOLDS,
+    INTERSECTIONS,
+    check_attestation,
+    merkle,
+    quarantine,
+    sources,
+    split_path,
 )
 
 PINS = {f: {"dataset": f, "family": f, "split": f} for f in FOLDS}
@@ -24,7 +30,7 @@ def row(fold, text, *, group=None, y=0):
 
 def test_mock_disjoint_and_deterministic():
     texts = ["explain left rotation", "compare musical styles", "compute factorial", "types of volcanoes"]
-    roots = [row(f, t) for f, t in zip(FOLDS, texts)]
+    roots = [row(f, t) for f, t in zip(FOLDS, texts, strict=True)]
     run = sc.screen(roots, PINS, audit=True)
     assert run[0] == roots and not run[1]
     assert sc.screen(roots[::-1], PINS, audit=True) == run

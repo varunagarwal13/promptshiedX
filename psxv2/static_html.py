@@ -4,7 +4,7 @@ from __future__ import annotations
 import html
 import os
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -162,7 +162,7 @@ class StaticBrowser:
                 lineage.append(node)
                 index = box.get(node)
                 if index is not None:
-                    attrs = {k: strings[v] for k, v in zip(STYLES, layout["styles"][index]) if v >= 0}
+                    attrs = {k: strings[v] for k, v in zip(STYLES, layout["styles"][index], strict=False) if v >= 0}
                     if attrs.get("visibility") in {"hidden", "collapse"} or attrs.get("display") == "none":
                         flags.add("css_hidden")
                     if float(attrs.get("opacity", "1")) < .05:
@@ -174,7 +174,7 @@ class StaticBrowser:
                     if attrs.get("font-size", "").endswith("px") and float(attrs["font-size"][:-2]) < 3:
                         flags.add("microfont")
                 av = nodes["attributes"][node]
-                attr = {strings[k]: strings[v] for k, v in zip(av[::2], av[1::2])}
+                attr = {strings[k]: strings[v] for k, v in zip(av[::2], av[1::2], strict=True)}
                 if attr.get("aria-hidden", "").lower() == "true":
                     flags.add("aria_hidden")
                 node = nodes["parentIndex"][node]

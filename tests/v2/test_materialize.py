@@ -1,11 +1,9 @@
 import copy
-from pathlib import Path
 
 import pytest
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from psxv2 import ledger, protocol
-from psxv2.artifacts import canonical, sha
+from psxv2.artifacts import sha
 from psxv2.native import ingest, projected_text, render
 
 
