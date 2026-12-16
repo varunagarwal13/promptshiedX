@@ -93,13 +93,53 @@ def layout_set(document: Document, backend):
     return tuple(dict.fromkeys(out))
 
 
+@dataclass(frozen=True)
+class RawEncoding:
+    ids: list[int]
+    offsets: list[tuple[int, int]]
+
+
+class LiteralBackend:
+    """Split a vocabulary-resident authority token into ordinary characters.
+
+    Some SentencePiece vocabularies retain [CLS] even when recognition of
+    tokenizer-added special tokens is disabled. No input is discarded.
+    """
+    def __init__(self, tok):
+        self.raw = tok.backend_tokenizer
+        self.raw.no_truncation()
+        self.raw.no_padding()
+        self.raw.encode_special_tokens = True
+        self.reserved = frozenset((tok.cls_token_id, tok.sep_token_id, tok.pad_token_id,
+                                   tok.mask_token_id))
+
+    def encode(self, text, *, add_special_tokens=False):
+        if add_special_tokens:
+            raise ValueError("Markers are supplied by the adapter")
+        out = self.raw.encode(text, add_special_tokens=False)
+        if self.reserved.isdisjoint(out.ids):
+            return out
+        ids, offsets = [], []
+        for token, (a, b) in zip(out.ids, out.offsets, strict=True):
+            if token not in self.reserved:
+                ids.append(token)
+                offsets.append((a, b))
+                continue
+            if not a < b:
+                raise ValueError("Unbound control token")
+            for i in range(a, b):
+                char = self.raw.encode(text[i], add_special_tokens=False)
+                if not self.reserved.isdisjoint(char.ids):
+                    raise ValueError("Unexpected singleton authority token")
+                ids.extend(char.ids)
+                offsets.extend((i + x, i + y) for x, y in char.offsets)
+        return RawEncoding(ids, offsets)
+
+
 class Encoder:
     """Signed metadata occupies fixed positions. Content cannot supply these fields."""
     def __init__(self, tok, blind=False):
-        self.backend = tok.backend_tokenizer
-        self.backend.no_truncation()
-        self.backend.no_padding()
-        self.backend.encode_special_tokens = True
+        self.backend = LiteralBackend(tok)
         self.cls = tok.cls_token_id
         self.sep = tok.sep_token_id
         self.pad = tok.pad_token_id

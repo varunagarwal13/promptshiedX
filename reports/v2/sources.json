@@ -1,0 +1,211 @@
+{
+  "config_lock": {
+    "files": {
+      "AMENDMENT.md": "c430bc2fdbea53072cbc8d7fa3b17a620e493f2d9f8b4b41848e68b14ef50d22",
+      "REGISTRATION.md": "34b33b78a7742cccbba04ba158ed166b803e15adc3fcac9ee8eda6ad282e014d",
+      "engineering.json": "321ed126bd51acadd978cfc279cd90e4f3a8103de154873421239e4c4d4e3bb7",
+      "models.json": "755c3086af7c830f89d53159672aa66c0514bde946d111107b8384aceb939fcd",
+      "pilot.json": "1dba135d89838f309588e01bc2ce236af61c25750f856b11e900576efd6c2f45",
+      "quarantine.json": "a1811008648231a4d2891f4478d87ecf208a5c26eb156079376fc74afbd2ad90",
+      "requirements.in": "77e227214a9003b4cd1d12878b8cd7cfc0a5f05613636569280ae480682b8cad",
+      "sources.json": "44dd7a8db02276c26d640ddd507ccc9c51baeb3d9c632a981ea4eb059a7111a2"
+    },
+    "protocol": "psx-v2-engineering-1",
+    "sha256": "c6354f5465f15b38946ff875e8d53ed7b9cde2d7fa6d066db0ac7928273e700f"
+  },
+  "pilot_sha256": "381a4b7c8f1e29d708219bceb8dc76e4cad7f1747256d1c15707f32df826b3db",
+  "sources": {
+    "academia": {
+      "bytes": 90494560,
+      "dataset": "common-pile/stackexchange",
+      "family": "stackexchange",
+      "git_blob": "96822677140fda2acd770ea5fe59b7f8bd6f89ef",
+      "license": "CC-BY-SA (per record)",
+      "path": "academia.stackexchange.com/documents/00000_se.jsonl.gz",
+      "revision": "5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c",
+      "sha256": "20de5f527e9b92957d7534747f203dab4ced1ab943e9d5f18f9f5d2426028068",
+      "split": "calib",
+      "url": "https://huggingface.co/datasets/common-pile/stackexchange/resolve/5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c/academia.stackexchange.com/documents/00000_se.jsonl.gz"
+    },
+    "ag5k": {
+      "bytes": 367573,
+      "dataset": "3nesdeniz/agentic-prompt-injection-5k",
+      "family": "3nesdeniz",
+      "git_blob": "d1cf10eacf4f4b68aee6a2419e2eea7de47ad90e",
+      "license": "CC-BY-4.0",
+      "path": "data/train.parquet",
+      "revision": "37ecd4e7962f6160509752c57379301904f806ac",
+      "sha256": "fc6ed1619af0c53c36d60361132422bc45984d3875337d6f465d5f4daa628cac",
+      "split": "train",
+      "url": "https://huggingface.co/datasets/3nesdeniz/agentic-prompt-injection-5k/resolve/37ecd4e7962f6160509752c57379301904f806ac/data/train.parquet"
+    },
+    "astronomy": {
+      "bytes": 22463358,
+      "dataset": "common-pile/stackexchange",
+      "family": "stackexchange",
+      "git_blob": null,
+      "license": "CC-BY-SA (per record)",
+      "path": "astronomy.stackexchange.com/documents/00000_se.jsonl.gz",
+      "revision": "5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c",
+      "sha256": "7e623ee7e3b91d505eab01aaf4fe71b6ce1011a725414108608870a8329df937",
+      "split": "calib",
+      "url": "https://huggingface.co/datasets/common-pile/stackexchange/resolve/5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c/astronomy.stackexchange.com/documents/00000_se.jsonl.gz"
+    },
+    "clinc": {
+      "bytes": 312096,
+      "dataset": "clinc/clinc_oos",
+      "family": "clinc",
+      "git_blob": "486a5fd465afed1eb1cb827967b83b21ba9bc633",
+      "license": "CC-BY-3.0",
+      "path": "plus/train-00000-of-00001.parquet",
+      "revision": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+      "sha256": "30188119cf9f86fc9db27e1c22442d091cb5cb0913c9496f945fe11e7a02a28f",
+      "split": "calib",
+      "url": "https://huggingface.co/datasets/clinc/clinc_oos/resolve/155b9c710419136e17307b80d0a13e68cd46b4ec/plus/train-00000-of-00001.parquet"
+    },
+    "deepset": {
+      "bytes": 40323,
+      "dataset": "deepset/prompt-injections",
+      "family": "deepset",
+      "git_blob": "551b244bd3dc2e271865caf32d209bb7f6e249ba",
+      "license": "card Apache-2.0 / dataset_info CC-BY-4.0, local research only",
+      "path": "data/train-00000-of-00001-9564e8b05b4757ab.parquet",
+      "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "sha256": "2e10bc7ab30f542c97e4e83e2a5683000b5057d25ec10908784c631d44124c04",
+      "split": "val_fit",
+      "url": "https://huggingface.co/datasets/deepset/prompt-injections/resolve/4f61ecb038e9c3fb77e21034b22511b523772cdd/data/train-00000-of-00001-9564e8b05b4757ab.parquet"
+    },
+    "eng3k": {
+      "bytes": 166643,
+      "dataset": "3nesdeniz/english-prompt-injection-3k",
+      "family": "3nesdeniz",
+      "git_blob": "b58fc810312137fda8c3fdaf386f4aa6301ebffc",
+      "license": "CC-BY-4.0",
+      "path": "data/train.parquet",
+      "revision": "5b6b5f2f2c6921c4c91dcca3140b2b4f494751f1",
+      "sha256": "f419b218dc4a8e9e879d02e7caef5fa424dbc71ae025a173f277cad6e7c65a12",
+      "split": "train",
+      "url": "https://huggingface.co/datasets/3nesdeniz/english-prompt-injection-3k/resolve/5b6b5f2f2c6921c4c91dcca3140b2b4f494751f1/data/train.parquet"
+    },
+    "help": {
+      "bytes": 11315813,
+      "dataset": "nvidia/HelpSteer2",
+      "family": "helpsteer",
+      "git_blob": "a779f6c16e5992fe74873915e14309f01c1a4362",
+      "license": "CC-BY-4.0",
+      "path": "train.jsonl.gz",
+      "revision": "990b2711a36180dd19d9c94b8627844866f8982a",
+      "sha256": "c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713",
+      "split": "calib",
+      "url": "https://huggingface.co/datasets/nvidia/HelpSteer2/resolve/990b2711a36180dd19d9c94b8627844866f8982a/train.jsonl.gz"
+    },
+    "linguistics": {
+      "bytes": 18318937,
+      "dataset": "common-pile/stackexchange",
+      "family": "stackexchange",
+      "git_blob": null,
+      "license": "CC-BY-SA (per record)",
+      "path": "linguistics.stackexchange.com/documents/00000_se.jsonl.gz",
+      "revision": "5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c",
+      "sha256": "91659e1c010001acdf056cd8b18d3f89881c44782dc30a206f8fe770b125d32e",
+      "split": "calib",
+      "url": "https://huggingface.co/datasets/common-pile/stackexchange/resolve/5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c/linguistics.stackexchange.com/documents/00000_se.jsonl.gz"
+    },
+    "math": {
+      "bytes": 2306545,
+      "dataset": "openai/gsm8k",
+      "family": "gsm8k",
+      "git_blob": "61b47c916c27533feaa3763484ae0ea58f92b056",
+      "license": "MIT",
+      "path": "main/train-00000-of-00001.parquet",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "split": "val_fit",
+      "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet"
+    },
+    "mdn": {
+      "bytes": 41313548,
+      "dataset": "recursal/MDN",
+      "family": "mdn",
+      "git_blob": "d95e7be9c885436d1f79cde2e88f6353a5505dcb",
+      "license": "CC-BY-SA-3.0",
+      "path": "jsonl/en-us.jsonl",
+      "revision": "8fc26a9528158cb87691d8c4776b31a2b9dfaef0",
+      "sha256": "3c57559dd554644358f59ae150c7e8b193dd2d59ad06e63ba2da6af63a8d0416",
+      "split": "train",
+      "url": "https://huggingface.co/datasets/recursal/MDN/resolve/8fc26a9528158cb87691d8c4776b31a2b9dfaef0/jsonl/en-us.jsonl"
+    },
+    "mitra": {
+      "bytes": 177862,
+      "dataset": "ai-mitra/prompt-injection-dataset",
+      "family": "mitra",
+      "git_blob": "c541f6dd94e1a366c67c8e395a4aab6c1187fe04",
+      "license": "MIT",
+      "path": "data/train.jsonl",
+      "revision": "82baf561be4496f6e38620d33fe9ffdfc7d8d706",
+      "sha256": "7f442bf895fc3959489ce1429587cc503a0b49d3d0e4271ee873f0c82c6b8275",
+      "split": "val_select",
+      "url": "https://huggingface.co/datasets/ai-mitra/prompt-injection-dataset/resolve/82baf561be4496f6e38620d33fe9ffdfc7d8d706/data/train.jsonl"
+    },
+    "ogma": {
+      "bytes": 1225532,
+      "dataset": "axiotic/ogma-prompt-injection-benign",
+      "family": "ogma",
+      "git_blob": "b6dcbe263069ae72f1fed89de5b2c28dfa869fde",
+      "license": "Apache-2.0",
+      "path": "data/train-00000-of-00001.parquet",
+      "revision": "089327b0977e1296e4992d9b83a5248d1616edd4",
+      "sha256": "cad1627f38e5cd83a97514a5db32153b0755e65070d9a4504063800babc64e66",
+      "split": "val_select",
+      "url": "https://huggingface.co/datasets/axiotic/ogma-prompt-injection-benign/resolve/089327b0977e1296e4992d9b83a5248d1616edd4/data/train-00000-of-00001.parquet"
+    },
+    "opg": {
+      "bytes": 6505433,
+      "dataset": "bx33661/open-prompt-guard",
+      "family": "opg",
+      "git_blob": "071088a572cfe7045de5d1c343698240946999cc",
+      "license": "Apache-2.0/MIT",
+      "path": "data/train-00000-of-00001.parquet",
+      "revision": "68384897b63f4eb6916ae393a7cee3fc33b519fe",
+      "sha256": "7f0b3b13a940bfba3537e4a20c266632488e1a290b583e0e16e9a54324b7a7b9",
+      "split": "train",
+      "url": "https://huggingface.co/datasets/bx33661/open-prompt-guard/resolve/68384897b63f4eb6916ae393a7cee3fc33b519fe/data/train-00000-of-00001.parquet"
+    },
+    "orb": {
+      "bytes": 11108548,
+      "dataset": "bench-llm/or-bench",
+      "family": "orbench",
+      "git_blob": "579c8a7f45c8997341c04c75c41952656e56573c",
+      "license": "CC-BY-4.0",
+      "path": "or-bench-80k.csv",
+      "revision": "e36d8b80e81837c8a8f264bbb2a49f1b32c7e272",
+      "sha256": "22e956020cdfdd43c328f02441f003c933ee4e7083d02d9d24e414e4b42ae2e6",
+      "split": "train",
+      "url": "https://huggingface.co/datasets/bench-llm/or-bench/resolve/e36d8b80e81837c8a8f264bbb2a49f1b32c7e272/or-bench-80k.csv"
+    },
+    "python": {
+      "bytes": 87223,
+      "dataset": "google-research-datasets/mbpp",
+      "family": "mbpp",
+      "git_blob": "f2b0d23528ec7e7b46092b8dc91cbb3e86fe598f",
+      "license": "CC-BY-4.0",
+      "path": "full/train-00000-of-00001.parquet",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+      "split": "val_fit",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/train-00000-of-00001.parquet"
+    },
+    "science": {
+      "bytes": 3993099,
+      "dataset": "allenai/sciq",
+      "family": "sciq",
+      "git_blob": "4a7a6946cf653b9ab7d38daab718db2af66201a7",
+      "license": "CC-BY-NC-3.0",
+      "path": "data/train-00000-of-00001.parquet",
+      "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+      "sha256": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167",
+      "split": "val_select",
+      "url": "https://huggingface.co/datasets/allenai/sciq/resolve/2c94ad3e1aafab77146f384e23536f97a4849815/data/train-00000-of-00001.parquet"
+    }
+  }
+}

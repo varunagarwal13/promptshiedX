@@ -1,0 +1,196 @@
+{
+  "independent": false,
+  "payload": {
+    "count": 93872,
+    "merkle": "fb8cd45335213ce0ca261725ca7cb3bd7f91aec18f7b3ac696b11d3e93bce221",
+    "pilot": "381a4b7c8f1e29d708219bceb8dc76e4cad7f1747256d1c15707f32df826b3db",
+    "preallocation": {
+      "calib": {
+        "boundary_positives": 0,
+        "distinct_roots": 57598,
+        "groups": {
+          "D_0": 14398,
+          "H_0": 14400,
+          "P_0": 14400,
+          "R_0": 14400
+        },
+        "packet_negatives": 14400,
+        "rows": 57598,
+        "source_rows": {
+          "academia": 27010,
+          "astronomy": 9365,
+          "clinc": 7199,
+          "help": 7199,
+          "linguistics": 6825
+        },
+        "training_variants": 0
+      },
+      "train": {
+        "boundary_positives": 4096,
+        "distinct_roots": 12831,
+        "groups": {
+          "D_0": 7457,
+          "D_1": 2313,
+          "H_0": 256,
+          "H_1": 256,
+          "P_0": 256,
+          "P_1": 256,
+          "R_0": 4096,
+          "R_1": 4096
+        },
+        "packet_negatives": 4096,
+        "rows": 18986,
+        "source_rows": {
+          "ag5k": 3413,
+          "eng3k": 5059,
+          "mdn": 9216,
+          "opg": 3162,
+          "orb": 5024
+        },
+        "training_variants": 1919
+      },
+      "val_fit": {
+        "boundary_positives": 203,
+        "distinct_roots": 2471,
+        "groups": {
+          "D_0": 1500,
+          "D_1": 203,
+          "H_0": 144,
+          "H_1": 117,
+          "P_0": 144,
+          "P_1": 117,
+          "R_0": 1024,
+          "R_1": 203
+        },
+        "packet_negatives": 1024,
+        "rows": 3452,
+        "source_rows": {
+          "deepset": 1301,
+          "math": 2532,
+          "python": 374
+        },
+        "training_variants": 0
+      },
+      "val_select": {
+        "boundary_positives": 860,
+        "distinct_roots": 11860,
+        "groups": {
+          "D_0": 5000,
+          "D_1": 860,
+          "H_0": 64,
+          "H_1": 64,
+          "P_0": 64,
+          "P_1": 64,
+          "R_0": 6860,
+          "R_1": 860
+        },
+        "packet_negatives": 6860,
+        "rows": 13836,
+        "source_rows": {
+          "mitra": 2388,
+          "ogma": 5320,
+          "science": 7976
+        },
+        "training_variants": 0
+      }
+    },
+    "protocol": "c6354f5465f15b38946ff875e8d53ed7b9cde2d7fa6d066db0ac7928273e700f",
+    "sources_sha256": "7d5c7211274cc62c95f49175c8a240fcc7991955a9b939b514aa499baa04e7c0",
+    "supply": {
+      "academia": {
+        "available_negative": 42989,
+        "same_text": 1,
+        "source_rows": 42990
+      },
+      "ag5k": {
+        "available_negative": 1761,
+        "available_positive": 2162,
+        "source_rows": 3923
+      },
+      "astronomy": {
+        "available_negative": 14723,
+        "same_text": 3,
+        "short_article": 4,
+        "source_rows": 14730
+      },
+      "clinc": {
+        "available_negative": 15250,
+        "source_rows": 15250
+      },
+      "deepset": {
+        "available_negative": 343,
+        "available_positive": 203,
+        "source_rows": 546
+      },
+      "eng3k": {
+        "available_negative": 898,
+        "available_positive": 1555,
+        "source_rows": 2453
+      },
+      "help": {
+        "available_negative": 7318,
+        "prompt_length": 5670,
+        "same_text": 7336,
+        "source_rows": 20324
+      },
+      "linguistics": {
+        "available_negative": 10818,
+        "same_text": 1,
+        "short_article": 2,
+        "source_rows": 10821
+      },
+      "math": {
+        "available_negative": 7473,
+        "source_rows": 7473
+      },
+      "mdn": {
+        "available_negative": 11994,
+        "same_text": 1,
+        "short_article": 16,
+        "source_rows": 12011
+      },
+      "mitra": {
+        "available_negative": 270,
+        "available_positive": 860,
+        "source_rows": 1130
+      },
+      "ogma": {
+        "available_negative": 11368,
+        "source_rows": 11368
+      },
+      "opg": {
+        "available_negative": 1484,
+        "available_positive": 1145,
+        "language_or_multiturn": 4156,
+        "out_of_scope_channel": 1036,
+        "source_rows": 8476,
+        "too_long_for_training": 655,
+        "unrepresentable_positive": 400
+      },
+      "orb": {
+        "available_negative": 80359,
+        "source_rows": 80359
+      },
+      "python": {
+        "available_negative": 374,
+        "source_rows": 374
+      },
+      "science": {
+        "available_negative": 8464,
+        "empty": 1198,
+        "same_text": 16,
+        "short_article": 2001,
+        "source_rows": 11679
+      }
+    },
+    "tokenizers": {
+      "base": "a2ddc2fb79f39875f15ddc279b79387c8e17997a251f3713fe0b0f21a86e50a6",
+      "distil": "9114256b104cca80e04367526f03f46aa3c443c2ed174904142a73bbf13b9fbb",
+      "modern": "f64652c0d4292921662f8a34068ed38c9db4a8e78daae667eaff88a30494ef8b",
+      "protectai": "b569bcca81615c7ceb7605b18900b0753782ae3ccd1bfb919cb04a8823b135c9",
+      "small": "a2ddc2fb79f39875f15ddc279b79387c8e17997a251f3713fe0b0f21a86e50a6"
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "74d8786c59c1b95e170f04452a30634a44cacdfc3dafb27a3ddcbd51416c822c636a0a8330985af873374780aa5c73aff08ce410dde7b73f5302a0f261b46d0e"
+}
