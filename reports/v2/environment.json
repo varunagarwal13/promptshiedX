@@ -1,0 +1,282 @@
+{
+  "cuda": {
+    "available": true,
+    "bf16_supported": true,
+    "capability": [
+      12,
+      0
+    ],
+    "compiled_archs": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "runtime": "12.8",
+    "torch": "2.11.0+cu128",
+    "total_MiB": 8150.5625
+  },
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU, 610.91, 8151 MiB, 12.0",
+  "installed": {
+    "beautifulsoup4": {
+      "record_sha256": "036073cfd851afd5a0c10740e2565ae72076388cb969e21560e38684117b79f6",
+      "version": "4.14.3"
+    },
+    "certifi": {
+      "record_sha256": "fbcdea6ad41d5b47929700292094404e208ffc707b7f59d318e9a1cdcfb0c0d0",
+      "version": "2026.11.20"
+    },
+    "cffi": {
+      "record_sha256": "519c4da4992869026e48960f4bcb4dbfe3f94b2d46cec65daedfe9cbdb4f94a0",
+      "version": "2.1.1"
+    },
+    "charset-normalizer": {
+      "record_sha256": "c5d5729fd3478bb7b2aa60f4371e34b136f043629bc7c687bdc6468948b22bad",
+      "version": "3.5.3"
+    },
+    "cloudpickle": {
+      "record_sha256": "33d9baacc2dfa1fb89c523db7b7de82fc0ab11baccd908cd198952d0c5d0ca68",
+      "version": "3.1.3"
+    },
+    "colorama": {
+      "record_sha256": "88413e126edc8a81419b409279ef89424081f27bccd4aeec0140d6f03f1ade7f",
+      "version": "0.4.6"
+    },
+    "cryptography": {
+      "record_sha256": "128f64a059046daec1e722cc66f38596784f2ea90e073ed813a148869ea8c69a",
+      "version": "51.0.1"
+    },
+    "datasketch": {
+      "record_sha256": "00307e8e0de3d2dfa3b6c90f9b8f765f7c9f55fc51e18f4930acd4483d84113f",
+      "version": "1.9.0"
+    },
+    "filelock": {
+      "record_sha256": "d51b0cc6caf04d0882dfb76f138fd66f73dff389d6197af6f79242acf01e8b92",
+      "version": "4.6.1"
+    },
+    "flatbuffers": {
+      "record_sha256": "586e9abeccd928a9fa6858515df8ca375d51f685b1b0a850359fffe74025f9c0",
+      "version": "26.12.11"
+    },
+    "fsspec": {
+      "record_sha256": "f7b3713c1750221155b0601147f3b68a24f11e342dca818b5fd551f5ef88a74b",
+      "version": "2026.9.0"
+    },
+    "greenlet": {
+      "record_sha256": "8ee93be994a719f2d8456a2ee427aacac09ca8af082575a911b2193195e2ac0c",
+      "version": "3.5.6"
+    },
+    "huggingface_hub": {
+      "record_sha256": "ac10694ae65c27e274dfb4eb61812ad8ef3d9ae1532d089288e4d093352b53c5",
+      "version": "0.36.2"
+    },
+    "idna": {
+      "record_sha256": "7b9dae8572d71385e668740b047590aae017dd6a07d51ba7779024c1ea899fcf",
+      "version": "3.22"
+    },
+    "iniconfig": {
+      "record_sha256": "0000f3396bc6bfd4ddf9c29d9a1f4c099b1b18479ef23a3a6548278c7cf9f48d",
+      "version": "2.3.1"
+    },
+    "jinja2": {
+      "record_sha256": "4551b3fb657b85a9f01e961c0f8a235da65d758149b619400211964b3ac02bdc",
+      "version": "3.1.6"
+    },
+    "joblib": {
+      "record_sha256": "c1088eee5a30f2c8e5b1611ee43a7ccd8e8a9fcc53ebba0606692431d896a873",
+      "version": "1.6.0"
+    },
+    "lxml": {
+      "record_sha256": "4d8d10b180b9865d9c27b2e0ebf78c7f52ba0053948d6c9789111a83d754f93e",
+      "version": "6.0.2"
+    },
+    "markupsafe": {
+      "record_sha256": "61feb74ed01136955f5d69f34ab658b53e4a785a978f3d7f90d1d3d132381a5a",
+      "version": "3.0.3"
+    },
+    "mpmath": {
+      "record_sha256": "09cbd04e87d0c5ab64aab08291b31883e4ea27e8d2c640710e0beb1995e86b9b",
+      "version": "1.3.0"
+    },
+    "networkx": {
+      "record_sha256": "f6833bb525b720a7809dd6280817601af3dbd78efef02d9e55d4b887ec1f52da",
+      "version": "3.6.1"
+    },
+    "numpy": {
+      "record_sha256": "fbae6233964e0654a1c250aa8d4edfd8ca65d333b616c0a1ffebbeb401e33495",
+      "version": "2.3.5"
+    },
+    "onnxruntime": {
+      "record_sha256": "9de3849a52949723bed3b113d1fafa712cb0d5bf5a16792b36f1b712a8dafd16",
+      "version": "1.24.3"
+    },
+    "opencv-python": {
+      "record_sha256": "324bcf8a58485e4379c22717980cfbfb97ac943552b02da2f3ebb68574b2decc",
+      "version": "5.1.0.95"
+    },
+    "packaging": {
+      "record_sha256": "f126cfa5a988ba4ff9640e4bf3fd39c0f42fc05a83924b1cbd8e0e81fc2b0a55",
+      "version": "26.4"
+    },
+    "pdfminer.six": {
+      "record_sha256": "f327dd6f3aab0a3d09d6e1d1d47d136bdee6af055c76bf12eeff27e324db3ece",
+      "version": "20260107"
+    },
+    "pillow": {
+      "record_sha256": "b16778d743a20e1ab16cf880085addc89047f98e2ce22795a0b64f091f185ac0",
+      "version": "12.1.1"
+    },
+    "playwright": {
+      "record_sha256": "c51a31eb5340e36d3daf8790b075f4ff7aeeae15d5520af6d2ebac019ba2fb9b",
+      "version": "1.58.0"
+    },
+    "pluggy": {
+      "record_sha256": "bab7152cdb6aaa818c2be8786237e032b04022f00e928d71e8dc732b768d6e6d",
+      "version": "1.7.0"
+    },
+    "protobuf": {
+      "record_sha256": "6d06de42ebcca244084e894778fe1ee694d54c2cb535c9e57165055f2abfb968",
+      "version": "6.33.5"
+    },
+    "psutil": {
+      "record_sha256": "0d4c336a396000d4cae7c9225ae020e4ec471be9873d2e3b92fb516fc9d6fff4",
+      "version": "7.2.2"
+    },
+    "pyarrow": {
+      "record_sha256": "eb7a4a11553c2dc284a9eac3a6e5bcb59eede1c1f594c8f2fb6afae1b9a0fd8e",
+      "version": "23.0.1"
+    },
+    "pyclipper": {
+      "record_sha256": "9c52700702bf62d6089ab9b48d8f4f77f97f376b264bfacefc3aadbcb0999004",
+      "version": "1.4.0"
+    },
+    "pycparser": {
+      "record_sha256": "82e22bb4a55fcfb3e999c69dcbf31cadd864bfdb818b530dbef6e4d9528bb1f7",
+      "version": "3.12"
+    },
+    "pyee": {
+      "record_sha256": "e546602c3140b5410279c7ba1ede8f74ec6cdd873e68435b12b099fe1067e169",
+      "version": "13.0.1"
+    },
+    "pygments": {
+      "record_sha256": "d50d5934cb78b8b5285e181844cd01b847a41f63d472870ebfbd67253d560bd7",
+      "version": "2.21.0"
+    },
+    "pymupdf": {
+      "record_sha256": "cfd5d3c8ef0a3df1f28dc85762a1fb9ce9f2853b791eebc6e2ec3636d3b53d4a",
+      "version": "1.27.2"
+    },
+    "pytest": {
+      "record_sha256": "db4d455b03a760831cc111f7614ea9dc7f1c107c04865456db4de73af4ad12a4",
+      "version": "9.0.2"
+    },
+    "pyyaml": {
+      "record_sha256": "a5e8cbeb246265452ab975697c281057be325b9db346dffb7d3cb99af1f39e25",
+      "version": "6.0.5"
+    },
+    "rapidfuzz": {
+      "record_sha256": "9229282b764ffa2ca3f1e64010cfcf488402ab5923ff97ceb2add0ece29e71de",
+      "version": "3.14.3"
+    },
+    "rapidocr-onnxruntime": {
+      "record_sha256": "1d1e96f6ebcfcefb4a656b3c53fafdb943f74a982ddb3ae4cc6da24ce8a71466",
+      "version": "1.4.4"
+    },
+    "regex": {
+      "record_sha256": "ec0d8d6f572ab83da997f29d3786963d3d8806fb0c5301b65b611bfcf0eb183c",
+      "version": "2026.12.10"
+    },
+    "requests": {
+      "record_sha256": "fc8c5216d0e865d815bd04cc240b5adc5d56f6c3dbe9aef3b4ea3b83d735bdfe",
+      "version": "2.34.2"
+    },
+    "rfc8785": {
+      "record_sha256": "eb8ca47c895858175cefe0fc65c4f8b0ef85e5263c61fb59fcd0f3b29afad097",
+      "version": "0.1.4"
+    },
+    "safetensors": {
+      "record_sha256": "b354117ab8c12e9a841d712fe90c8fd8b5dccad4de550c5d1982ba56316ce5bf",
+      "version": "0.7.0"
+    },
+    "scikit-learn": {
+      "record_sha256": "f1daadc97cf2d7dbf8177dba53ebfad293a30752caa72e869ae3b579e35d2bfb",
+      "version": "1.8.0"
+    },
+    "scipy": {
+      "record_sha256": "4037e49c6a283bdf0203b7fd1a54138408c29332a1241b1c09f40eb3b4c5bd46",
+      "version": "1.16.3"
+    },
+    "sentencepiece": {
+      "record_sha256": "9b41e2b1f63d7d0213f084d765fc81c4a6a2384f677feff1ee884ade89873945",
+      "version": "0.2.1"
+    },
+    "setuptools": {
+      "record_sha256": "a20628e88a72670896096c609d1c57e72bdc12276636a882e2dd78ce854fb9c0",
+      "version": "78.1.0"
+    },
+    "shapely": {
+      "record_sha256": "0ac7d1565c64878f33b21787000ed15daa19155c4a049ea02c0a6a4f50c00863",
+      "version": "2.2.0"
+    },
+    "six": {
+      "record_sha256": "d16e50f347969b1e1919fb0c88bac4b9c644f5305bcfcfb00f72b646dbd4065d",
+      "version": "1.17.0"
+    },
+    "soupsieve": {
+      "record_sha256": "30af1258e42367ee59ff3dcee832822adb0200cef632707de4a7182d6fb53b87",
+      "version": "4.1.5"
+    },
+    "sympy": {
+      "record_sha256": "5bf0be2d18607a312116f06699d83d732a261e770f9b5d9efa13c46b1ad38b2f",
+      "version": "1.14.0"
+    },
+    "threadpoolctl": {
+      "record_sha256": "f3ea93e99518e7bc1132af06a71f555473faa79328e0489c7aa92c9fd002b1ae",
+      "version": "3.8.0"
+    },
+    "tokenizers": {
+      "record_sha256": "d943687f4a80a55035b20111b22b042511fcd31cedc244ff7b3b8c8e0521254d",
+      "version": "0.22.2"
+    },
+    "torch": {
+      "record_sha256": "d20f1d427d80b31082f0ee8687e9e35779abb0ffae49e139a22130c8b3cfb557",
+      "version": "2.11.0+cu128"
+    },
+    "tqdm": {
+      "record_sha256": "c13acead2216ed5bae09dd80828e1c8f958d38ad9bf4fec6e56066fcb406773a",
+      "version": "4.70.2"
+    },
+    "transformers": {
+      "record_sha256": "1e0bd17662cf4fe8ab498dc2a4cffe32571f14d30f9ae339c690e253d70d52a7",
+      "version": "4.57.6"
+    },
+    "typing_extensions": {
+      "record_sha256": "9e07fea845cac76293d927afa7157a14ecba39b318bc8af236b8de530b7656c1",
+      "version": "4.16.0"
+    },
+    "urllib3": {
+      "record_sha256": "e71a43485a721798b88d5b594def9b44800cec0d2f55bf3e972f7b33fbcd8b87",
+      "version": "2.8.1"
+    }
+  },
+  "lock_sha256": "3f5d8ea3760b7232aafe72c8274ae29e17dde9effa8d5aae00da418536b2175e",
+  "memory_bytes": 25380823040,
+  "optim_step": {
+    "bfloat16": {
+      "dtype": "torch.bfloat16",
+      "loss": 0.280032217502594,
+      "supported": true
+    },
+    "float16": {
+      "dtype": "torch.float16",
+      "loss": 0.33629024028778076,
+      "supported": true
+    }
+  },
+  "os": "Windows-10-10.0.26300-SP0",
+  "physical_cores": 10,
+  "python": "3.11.7"
+}

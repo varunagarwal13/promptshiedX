@@ -1,0 +1,25 @@
+{
+  "config_sha256": "a1811008648231a4d2891f4478d87ecf208a5c26eb156079376fc74afbd2ad90",
+  "holdout_read": false,
+  "inference_allowed": false,
+  "n_read": 0,
+  "n_scored": 0,
+  "phase": 2,
+  "real_intersections_verified": false,
+  "reason": "No independent confirmation or external split proof in the engineering study.",
+  "release": false,
+  "required_external_proof": "signed component and content-intersection attestations bound to exact development manifests",
+  "reserved": [
+    "historical_all_test_and_format_suites",
+    "future_direct_turns",
+    "future_plain_rag",
+    "future_native_pdf_ocr",
+    "future_static_html",
+    "authority_pairs",
+    "field_shift",
+    "independent_tool_families",
+    "AgentDojo",
+    "InjecAgent"
+  ],
+  "status": "CLOSED_NO_STEWARD_PROOF"
+}
