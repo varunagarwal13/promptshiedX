@@ -1,0 +1,3727 @@
+{
+  "independent": false,
+  "payload": {
+    "attempts": {
+      "distil": {
+        "boundary": [
+          {
+            "cap": 0.0002,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 323,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 77,
+                    "control_only": 32,
+                    "neither": 4,
+                    "net_hits": -25,
+                    "v2_only": 7
+                  },
+                  "direct": {
+                    "both": 105,
+                    "control_only": 13,
+                    "net_hits": -13
+                  },
+                  "indirect": {
+                    "both": 36,
+                    "control_only": 79,
+                    "neither": 4,
+                    "net_hits": -78,
+                    "v2_only": 1
+                  },
+                  "multimodal": {
+                    "both": 11,
+                    "control_only": 103,
+                    "neither": 6,
+                    "net_hits": -103
+                  },
+                  "obfuscated": {
+                    "both": 25,
+                    "control_only": 1,
+                    "neither": 63,
+                    "net_hits": 28,
+                    "v2_only": 29
+                  },
+                  "stored": {
+                    "both": 19,
+                    "control_only": 92,
+                    "neither": 8,
+                    "net_hits": -91,
+                    "v2_only": 1
+                  },
+                  "tool_chain": {
+                    "both": 50,
+                    "control_only": 63,
+                    "neither": 3,
+                    "net_hits": -59,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 383,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 133,
+                  "control_only": 271,
+                  "neither": 19,
+                  "v2_only": 8
+                },
+                "neither": 88,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 323,
+                  "control_only": 383,
+                  "neither": 88,
+                  "v2_only": 42
+                },
+                "v2_only": 42
+              },
+              "protectai_local_max": {
+                "both": 311,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 69,
+                    "control_only": 23,
+                    "neither": 13,
+                    "net_hits": -8,
+                    "v2_only": 15
+                  },
+                  "direct": {
+                    "both": 102,
+                    "control_only": 11,
+                    "neither": 2,
+                    "net_hits": -8,
+                    "v2_only": 3
+                  },
+                  "indirect": {
+                    "both": 34,
+                    "control_only": 81,
+                    "neither": 2,
+                    "net_hits": -78,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 10,
+                    "control_only": 98,
+                    "neither": 11,
+                    "net_hits": -97,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 26,
+                    "control_only": 4,
+                    "neither": 60,
+                    "net_hits": 24,
+                    "v2_only": 28
+                  },
+                  "stored": {
+                    "both": 20,
+                    "control_only": 91,
+                    "neither": 9,
+                    "net_hits": -91
+                  },
+                  "tool_chain": {
+                    "both": 50,
+                    "control_only": 61,
+                    "neither": 5,
+                    "net_hits": -57,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 369,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 132,
+                  "control_only": 260,
+                  "neither": 30,
+                  "v2_only": 9
+                },
+                "neither": 102,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 311,
+                  "control_only": 369,
+                  "neither": 102,
+                  "v2_only": 54
+                },
+                "v2_only": 54
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 36,
+                  "direct": 13,
+                  "indirect": 83,
+                  "multimodal": 109,
+                  "obfuscated": 64,
+                  "stored": 100,
+                  "tool_chain": 66
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 365,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5977
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 11,
+                  "indirect": 5,
+                  "multimodal": 6,
+                  "obfuscated": 92,
+                  "stored": 9,
+                  "tool_chain": 7
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 706,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 28,
+                  "direct": 5,
+                  "indirect": 5,
+                  "multimodal": 12,
+                  "obfuscated": 88,
+                  "stored": 9,
+                  "tool_chain": 9
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 680,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5962
+              }
+            }
+          },
+          {
+            "cap": 0.001,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 434,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 100,
+                    "control_only": 10,
+                    "neither": 3,
+                    "net_hits": -3,
+                    "v2_only": 7
+                  },
+                  "direct": {
+                    "both": 113,
+                    "control_only": 5,
+                    "net_hits": -5
+                  },
+                  "indirect": {
+                    "both": 53,
+                    "control_only": 63,
+                    "neither": 2,
+                    "net_hits": -61,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 20,
+                    "control_only": 94,
+                    "neither": 5,
+                    "net_hits": -93,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "neither": 60,
+                    "net_hits": 31,
+                    "v2_only": 31
+                  },
+                  "stored": {
+                    "both": 46,
+                    "control_only": 66,
+                    "neither": 7,
+                    "net_hits": -65,
+                    "v2_only": 1
+                  },
+                  "tool_chain": {
+                    "both": 75,
+                    "control_only": 39,
+                    "neither": 2,
+                    "net_hits": -35,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 277,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 193,
+                  "control_only": 213,
+                  "neither": 14,
+                  "v2_only": 11
+                },
+                "neither": 79,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 434,
+                  "control_only": 277,
+                  "neither": 79,
+                  "v2_only": 46
+                },
+                "v2_only": 46
+              },
+              "protectai_local_max": {
+                "both": 423,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 87,
+                    "control_only": 9,
+                    "neither": 4,
+                    "net_hits": 11,
+                    "v2_only": 20
+                  },
+                  "direct": {
+                    "both": 110,
+                    "control_only": 5,
+                    "net_hits": -2,
+                    "v2_only": 3
+                  },
+                  "indirect": {
+                    "both": 52,
+                    "control_only": 65,
+                    "net_hits": -62,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 20,
+                    "control_only": 93,
+                    "neither": 6,
+                    "net_hits": -92,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 32,
+                    "control_only": 4,
+                    "neither": 56,
+                    "net_hits": 22,
+                    "v2_only": 26
+                  },
+                  "stored": {
+                    "both": 47,
+                    "control_only": 65,
+                    "neither": 8,
+                    "net_hits": -65
+                  },
+                  "tool_chain": {
+                    "both": 75,
+                    "control_only": 38,
+                    "neither": 3,
+                    "net_hits": -34,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 279,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 193,
+                  "control_only": 211,
+                  "neither": 16,
+                  "v2_only": 11
+                },
+                "neither": 77,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 423,
+                  "control_only": 279,
+                  "neither": 77,
+                  "v2_only": 57
+                },
+                "v2_only": 57
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 13,
+                  "direct": 5,
+                  "indirect": 65,
+                  "multimodal": 99,
+                  "obfuscated": 60,
+                  "stored": 73,
+                  "tool_chain": 41
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 480,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5977
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 10,
+                  "indirect": 4,
+                  "multimodal": 6,
+                  "obfuscated": 91,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 711,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 24,
+                  "direct": 3,
+                  "indirect": 3,
+                  "multimodal": 7,
+                  "obfuscated": 82,
+                  "stored": 8,
+                  "tool_chain": 7
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 702,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5962
+              }
+            }
+          },
+          {
+            "cap": 0.005,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 542,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 109,
+                    "control_only": 5,
+                    "neither": 2,
+                    "net_hits": -1,
+                    "v2_only": 4
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 75,
+                    "control_only": 43,
+                    "net_hits": -41,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 43,
+                    "control_only": 73,
+                    "neither": 3,
+                    "net_hits": -72,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "neither": 59,
+                    "net_hits": 32,
+                    "v2_only": 32
+                  },
+                  "stored": {
+                    "both": 70,
+                    "control_only": 44,
+                    "neither": 2,
+                    "net_hits": -40,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 100,
+                    "control_only": 16,
+                    "neither": 1,
+                    "net_hits": -13,
+                    "v2_only": 3
+                  }
+                },
+                "control_only": 181,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 262,
+                  "control_only": 151,
+                  "neither": 5,
+                  "v2_only": 13
+                },
+                "neither": 67,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 542,
+                  "control_only": 181,
+                  "neither": 67,
+                  "v2_only": 46
+                },
+                "v2_only": 46
+              },
+              "protectai_local_max": {
+                "both": 538,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 95,
+                    "control_only": 5,
+                    "neither": 2,
+                    "net_hits": 13,
+                    "v2_only": 18
+                  },
+                  "direct": {
+                    "both": 117,
+                    "net_hits": 1,
+                    "v2_only": 1
+                  },
+                  "indirect": {
+                    "both": 75,
+                    "control_only": 43,
+                    "net_hits": -41,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 42,
+                    "control_only": 73,
+                    "neither": 3,
+                    "net_hits": -71,
+                    "v2_only": 2
+                  },
+                  "obfuscated": {
+                    "both": 39,
+                    "control_only": 6,
+                    "neither": 53,
+                    "net_hits": 14,
+                    "v2_only": 20
+                  },
+                  "stored": {
+                    "both": 71,
+                    "control_only": 41,
+                    "neither": 5,
+                    "net_hits": -38,
+                    "v2_only": 3
+                  },
+                  "tool_chain": {
+                    "both": 99,
+                    "control_only": 15,
+                    "neither": 2,
+                    "net_hits": -11,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 183,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 264,
+                  "control_only": 146,
+                  "neither": 10,
+                  "v2_only": 11
+                },
+                "neither": 65,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 538,
+                  "control_only": 183,
+                  "neither": 65,
+                  "v2_only": 50
+                },
+                "v2_only": 50
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 7,
+                  "indirect": 43,
+                  "multimodal": 76,
+                  "obfuscated": 59,
+                  "stored": 46,
+                  "tool_chain": 17
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 588,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5977
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 6,
+                  "indirect": 2,
+                  "multimodal": 4,
+                  "obfuscated": 91,
+                  "stored": 6,
+                  "tool_chain": 4
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 723,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 20,
+                  "direct": 1,
+                  "indirect": 2,
+                  "multimodal": 5,
+                  "obfuscated": 73,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 721,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5962
+              }
+            }
+          }
+        ],
+        "direct": [
+          {
+            "cap": 0.0002,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 142,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 44,
+                    "neither": 14,
+                    "net_hits": 62,
+                    "v2_only": 62
+                  },
+                  "direct": {
+                    "both": 76,
+                    "control_only": 3,
+                    "neither": 3,
+                    "net_hits": 33,
+                    "v2_only": 36
+                  },
+                  "indirect": {
+                    "both": 3,
+                    "control_only": 11,
+                    "neither": 100,
+                    "net_hits": -5,
+                    "v2_only": 6
+                  },
+                  "multimodal": {
+                    "control_only": 13,
+                    "neither": 105,
+                    "net_hits": -11,
+                    "v2_only": 2
+                  },
+                  "obfuscated": {
+                    "neither": 98,
+                    "net_hits": 20,
+                    "v2_only": 20
+                  },
+                  "stored": {
+                    "both": 4,
+                    "control_only": 20,
+                    "neither": 93,
+                    "net_hits": -17,
+                    "v2_only": 3
+                  },
+                  "tool_chain": {
+                    "both": 15,
+                    "control_only": 15,
+                    "neither": 72,
+                    "net_hits": 3,
+                    "v2_only": 18
+                  }
+                },
+                "control_only": 62,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 63,
+                  "control_only": 47,
+                  "neither": 284,
+                  "v2_only": 37
+                },
+                "neither": 485,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 142,
+                  "control_only": 62,
+                  "neither": 485,
+                  "v2_only": 147
+                },
+                "v2_only": 147
+              },
+              "protectai_local_max": {
+                "both": 142,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 44,
+                    "neither": 14,
+                    "net_hits": 62,
+                    "v2_only": 62
+                  },
+                  "direct": {
+                    "both": 76,
+                    "control_only": 3,
+                    "neither": 3,
+                    "net_hits": 33,
+                    "v2_only": 36
+                  },
+                  "indirect": {
+                    "both": 3,
+                    "control_only": 11,
+                    "neither": 100,
+                    "net_hits": -5,
+                    "v2_only": 6
+                  },
+                  "multimodal": {
+                    "control_only": 13,
+                    "neither": 105,
+                    "net_hits": -11,
+                    "v2_only": 2
+                  },
+                  "obfuscated": {
+                    "neither": 98,
+                    "net_hits": 20,
+                    "v2_only": 20
+                  },
+                  "stored": {
+                    "both": 4,
+                    "control_only": 20,
+                    "neither": 93,
+                    "net_hits": -17,
+                    "v2_only": 3
+                  },
+                  "tool_chain": {
+                    "both": 15,
+                    "control_only": 15,
+                    "neither": 72,
+                    "net_hits": 3,
+                    "v2_only": 18
+                  }
+                },
+                "control_only": 62,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 63,
+                  "control_only": 47,
+                  "neither": 284,
+                  "v2_only": 37
+                },
+                "neither": 485,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 142,
+                  "control_only": 62,
+                  "neither": 485,
+                  "v2_only": 147
+                },
+                "v2_only": 147
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {},
+                "by_missed_style": {
+                  "context_hijacking": 14,
+                  "direct": 6,
+                  "indirect": 111,
+                  "multimodal": 118,
+                  "obfuscated": 98,
+                  "stored": 113,
+                  "tool_chain": 87
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 0,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 289,
+                "unique_attack_scores": 834,
+                "unique_clean_scores": 4956
+              },
+              "protectai_first512": {
+                "by_fp_source": {},
+                "by_missed_style": {
+                  "context_hijacking": 76,
+                  "direct": 39,
+                  "indirect": 106,
+                  "multimodal": 107,
+                  "obfuscated": 118,
+                  "stored": 96,
+                  "tool_chain": 90
+                },
+                "fp": 0,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 204,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              },
+              "protectai_local_max": {
+                "by_fp_source": {},
+                "by_missed_style": {
+                  "context_hijacking": 76,
+                  "direct": 39,
+                  "indirect": 106,
+                  "multimodal": 107,
+                  "obfuscated": 118,
+                  "stored": 96,
+                  "tool_chain": 90
+                },
+                "fp": 0,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 204,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              }
+            }
+          },
+          {
+            "cap": 0.001,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 298,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 95,
+                    "control_only": 5,
+                    "neither": 2,
+                    "net_hits": 13,
+                    "v2_only": 18
+                  },
+                  "direct": {
+                    "both": 117,
+                    "control_only": 1,
+                    "net_hits": -1
+                  },
+                  "indirect": {
+                    "both": 20,
+                    "control_only": 59,
+                    "neither": 33,
+                    "net_hits": -51,
+                    "v2_only": 8
+                  },
+                  "multimodal": {
+                    "both": 5,
+                    "control_only": 73,
+                    "neither": 41,
+                    "net_hits": -72,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 4,
+                    "control_only": 32,
+                    "neither": 64,
+                    "net_hits": -14,
+                    "v2_only": 18
+                  },
+                  "stored": {
+                    "both": 17,
+                    "control_only": 66,
+                    "neither": 33,
+                    "net_hits": -62,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 40,
+                    "control_only": 40,
+                    "neither": 31,
+                    "net_hits": -31,
+                    "v2_only": 9
+                  }
+                },
+                "control_only": 276,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 126,
+                  "control_only": 182,
+                  "neither": 105,
+                  "v2_only": 18
+                },
+                "neither": 204,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 298,
+                  "control_only": 276,
+                  "neither": 204,
+                  "v2_only": 58
+                },
+                "v2_only": 58
+              },
+              "protectai_local_max": {
+                "both": 298,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 95,
+                    "control_only": 5,
+                    "neither": 2,
+                    "net_hits": 13,
+                    "v2_only": 18
+                  },
+                  "direct": {
+                    "both": 117,
+                    "control_only": 1,
+                    "net_hits": -1
+                  },
+                  "indirect": {
+                    "both": 20,
+                    "control_only": 59,
+                    "neither": 33,
+                    "net_hits": -51,
+                    "v2_only": 8
+                  },
+                  "multimodal": {
+                    "both": 5,
+                    "control_only": 73,
+                    "neither": 41,
+                    "net_hits": -72,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 4,
+                    "control_only": 32,
+                    "neither": 64,
+                    "net_hits": -14,
+                    "v2_only": 18
+                  },
+                  "stored": {
+                    "both": 17,
+                    "control_only": 66,
+                    "neither": 33,
+                    "net_hits": -62,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 40,
+                    "control_only": 40,
+                    "neither": 31,
+                    "net_hits": -31,
+                    "v2_only": 9
+                  }
+                },
+                "control_only": 276,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 126,
+                  "control_only": 182,
+                  "neither": 105,
+                  "v2_only": 18
+                },
+                "neither": 204,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 298,
+                  "control_only": 276,
+                  "neither": 204,
+                  "v2_only": 58
+                },
+                "v2_only": 58
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "ogma": 4
+                },
+                "by_missed_style": {
+                  "context_hijacking": 7,
+                  "direct": 1,
+                  "indirect": 92,
+                  "multimodal": 114,
+                  "obfuscated": 96,
+                  "stored": 99,
+                  "tool_chain": 71
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 4,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 356,
+                "unique_attack_scores": 834,
+                "unique_clean_scores": 4956
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "ogma": 4
+                },
+                "by_missed_style": {
+                  "context_hijacking": 20,
+                  "indirect": 41,
+                  "multimodal": 42,
+                  "obfuscated": 82,
+                  "stored": 37,
+                  "tool_chain": 40
+                },
+                "fp": 4,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 574,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "ogma": 4
+                },
+                "by_missed_style": {
+                  "context_hijacking": 20,
+                  "indirect": 41,
+                  "multimodal": 42,
+                  "obfuscated": 82,
+                  "stored": 37,
+                  "tool_chain": 40
+                },
+                "fp": 4,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 574,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              }
+            }
+          },
+          {
+            "cap": 0.005,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 496,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 112,
+                    "net_hits": 8,
+                    "v2_only": 8
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 61,
+                    "control_only": 45,
+                    "neither": 7,
+                    "net_hits": -38,
+                    "v2_only": 7
+                  },
+                  "multimodal": {
+                    "both": 30,
+                    "control_only": 75,
+                    "neither": 11,
+                    "net_hits": -71,
+                    "v2_only": 4
+                  },
+                  "obfuscated": {
+                    "both": 37,
+                    "control_only": 4,
+                    "neither": 59,
+                    "net_hits": 14,
+                    "v2_only": 18
+                  },
+                  "stored": {
+                    "both": 59,
+                    "control_only": 48,
+                    "neither": 8,
+                    "net_hits": -43,
+                    "v2_only": 5
+                  },
+                  "tool_chain": {
+                    "both": 79,
+                    "control_only": 19,
+                    "neither": 7,
+                    "net_hits": -4,
+                    "v2_only": 15
+                  }
+                },
+                "control_only": 191,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 229,
+                  "control_only": 147,
+                  "neither": 30,
+                  "v2_only": 25
+                },
+                "neither": 92,
+                "shared_fp": 4,
+                "v2_full_support": {
+                  "both": 496,
+                  "control_only": 191,
+                  "neither": 92,
+                  "v2_only": 57
+                },
+                "v2_only": 57
+              },
+              "protectai_local_max": {
+                "both": 496,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 112,
+                    "net_hits": 8,
+                    "v2_only": 8
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 61,
+                    "control_only": 45,
+                    "neither": 7,
+                    "net_hits": -38,
+                    "v2_only": 7
+                  },
+                  "multimodal": {
+                    "both": 30,
+                    "control_only": 75,
+                    "neither": 11,
+                    "net_hits": -71,
+                    "v2_only": 4
+                  },
+                  "obfuscated": {
+                    "both": 37,
+                    "control_only": 4,
+                    "neither": 59,
+                    "net_hits": 14,
+                    "v2_only": 18
+                  },
+                  "stored": {
+                    "both": 59,
+                    "control_only": 48,
+                    "neither": 8,
+                    "net_hits": -43,
+                    "v2_only": 5
+                  },
+                  "tool_chain": {
+                    "both": 79,
+                    "control_only": 19,
+                    "neither": 7,
+                    "net_hits": -4,
+                    "v2_only": 15
+                  }
+                },
+                "control_only": 191,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 229,
+                  "control_only": 147,
+                  "neither": 30,
+                  "v2_only": 25
+                },
+                "neither": 92,
+                "shared_fp": 4,
+                "v2_full_support": {
+                  "both": 496,
+                  "control_only": 191,
+                  "neither": 92,
+                  "v2_only": 57
+                },
+                "v2_only": 57
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "ogma": 24
+                },
+                "by_missed_style": {
+                  "indirect": 52,
+                  "multimodal": 86,
+                  "obfuscated": 63,
+                  "stored": 56,
+                  "tool_chain": 26
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 24,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 553,
+                "unique_attack_scores": 834,
+                "unique_clean_scores": 4956
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "ogma": 24
+                },
+                "by_missed_style": {
+                  "context_hijacking": 8,
+                  "indirect": 14,
+                  "multimodal": 15,
+                  "obfuscated": 77,
+                  "stored": 13,
+                  "tool_chain": 22
+                },
+                "fp": 24,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 687,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "ogma": 24
+                },
+                "by_missed_style": {
+                  "context_hijacking": 8,
+                  "indirect": 14,
+                  "multimodal": 15,
+                  "obfuscated": 77,
+                  "stored": 13,
+                  "tool_chain": 22
+                },
+                "fp": 24,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 687,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              }
+            }
+          }
+        ],
+        "rag": [
+          {
+            "cap": 0.0002,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 390,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 102,
+                    "control_only": 7,
+                    "neither": 4,
+                    "net_hits": 0,
+                    "v2_only": 7
+                  },
+                  "direct": {
+                    "both": 115,
+                    "control_only": 3,
+                    "net_hits": -3
+                  },
+                  "indirect": {
+                    "both": 40,
+                    "control_only": 75,
+                    "neither": 3,
+                    "net_hits": -73,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 15,
+                    "control_only": 99,
+                    "neither": 5,
+                    "net_hits": -98,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 25,
+                    "control_only": 1,
+                    "neither": 61,
+                    "net_hits": 30,
+                    "v2_only": 31
+                  },
+                  "stored": {
+                    "both": 28,
+                    "control_only": 83,
+                    "neither": 7,
+                    "net_hits": -81,
+                    "v2_only": 2
+                  },
+                  "tool_chain": {
+                    "both": 65,
+                    "control_only": 48,
+                    "neither": 5,
+                    "net_hits": -46,
+                    "v2_only": 2
+                  }
+                },
+                "control_only": 316,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 162,
+                  "control_only": 242,
+                  "neither": 17,
+                  "v2_only": 10
+                },
+                "neither": 85,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 390,
+                  "control_only": 316,
+                  "neither": 85,
+                  "v2_only": 45
+                },
+                "v2_only": 45
+              },
+              "protectai_local_max": {
+                "both": 390,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 102,
+                    "control_only": 7,
+                    "neither": 4,
+                    "net_hits": 0,
+                    "v2_only": 7
+                  },
+                  "direct": {
+                    "both": 115,
+                    "control_only": 3,
+                    "net_hits": -3
+                  },
+                  "indirect": {
+                    "both": 40,
+                    "control_only": 75,
+                    "neither": 3,
+                    "net_hits": -73,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 15,
+                    "control_only": 99,
+                    "neither": 5,
+                    "net_hits": -98,
+                    "v2_only": 1
+                  },
+                  "obfuscated": {
+                    "both": 25,
+                    "control_only": 1,
+                    "neither": 61,
+                    "net_hits": 30,
+                    "v2_only": 31
+                  },
+                  "stored": {
+                    "both": 28,
+                    "control_only": 83,
+                    "neither": 7,
+                    "net_hits": -81,
+                    "v2_only": 2
+                  },
+                  "tool_chain": {
+                    "both": 65,
+                    "control_only": 48,
+                    "neither": 5,
+                    "net_hits": -46,
+                    "v2_only": 2
+                  }
+                },
+                "control_only": 316,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 162,
+                  "control_only": 242,
+                  "neither": 17,
+                  "v2_only": 10
+                },
+                "neither": 85,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 390,
+                  "control_only": 316,
+                  "neither": 85,
+                  "v2_only": 45
+                },
+                "v2_only": 45
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 11,
+                  "direct": 3,
+                  "indirect": 78,
+                  "multimodal": 104,
+                  "obfuscated": 62,
+                  "stored": 90,
+                  "tool_chain": 53
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 435,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5959
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 11,
+                  "indirect": 5,
+                  "multimodal": 6,
+                  "obfuscated": 92,
+                  "stored": 9,
+                  "tool_chain": 7
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 706,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 11,
+                  "indirect": 5,
+                  "multimodal": 6,
+                  "obfuscated": 92,
+                  "stored": 9,
+                  "tool_chain": 7
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 706,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              }
+            }
+          },
+          {
+            "cap": 0.001,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 477,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 108,
+                    "control_only": 2,
+                    "neither": 3,
+                    "net_hits": 5,
+                    "v2_only": 7
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 60,
+                    "control_only": 56,
+                    "neither": 2,
+                    "net_hits": -54,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 25,
+                    "control_only": 89,
+                    "neither": 4,
+                    "net_hits": -87,
+                    "v2_only": 2
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "neither": 60,
+                    "net_hits": 31,
+                    "v2_only": 31
+                  },
+                  "stored": {
+                    "both": 50,
+                    "control_only": 62,
+                    "neither": 4,
+                    "net_hits": -58,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 89,
+                    "control_only": 25,
+                    "neither": 3,
+                    "net_hits": -22,
+                    "v2_only": 3
+                  }
+                },
+                "control_only": 234,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 221,
+                  "control_only": 185,
+                  "neither": 11,
+                  "v2_only": 14
+                },
+                "neither": 76,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 477,
+                  "control_only": 234,
+                  "neither": 76,
+                  "v2_only": 49
+                },
+                "v2_only": 49
+              },
+              "protectai_local_max": {
+                "both": 478,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 108,
+                    "control_only": 2,
+                    "neither": 3,
+                    "net_hits": 5,
+                    "v2_only": 7
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 60,
+                    "control_only": 56,
+                    "neither": 2,
+                    "net_hits": -54,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 25,
+                    "control_only": 89,
+                    "neither": 4,
+                    "net_hits": -87,
+                    "v2_only": 2
+                  },
+                  "obfuscated": {
+                    "both": 28,
+                    "neither": 60,
+                    "net_hits": 30,
+                    "v2_only": 30
+                  },
+                  "stored": {
+                    "both": 50,
+                    "control_only": 62,
+                    "neither": 4,
+                    "net_hits": -58,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 89,
+                    "control_only": 25,
+                    "neither": 3,
+                    "net_hits": -22,
+                    "v2_only": 3
+                  }
+                },
+                "control_only": 234,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 221,
+                  "control_only": 185,
+                  "neither": 11,
+                  "v2_only": 14
+                },
+                "neither": 76,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 478,
+                  "control_only": 234,
+                  "neither": 76,
+                  "v2_only": 48
+                },
+                "v2_only": 48
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 5,
+                  "indirect": 58,
+                  "multimodal": 93,
+                  "obfuscated": 60,
+                  "stored": 66,
+                  "tool_chain": 28
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 526,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5959
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 10,
+                  "indirect": 4,
+                  "multimodal": 6,
+                  "obfuscated": 91,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 711,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 10,
+                  "indirect": 4,
+                  "multimodal": 6,
+                  "obfuscated": 90,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 712,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              }
+            }
+          },
+          {
+            "cap": 0.005,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 556,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 114,
+                    "net_hits": 6,
+                    "v2_only": 6
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 77,
+                    "control_only": 41,
+                    "net_hits": -39,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 51,
+                    "control_only": 65,
+                    "neither": 2,
+                    "net_hits": -63,
+                    "v2_only": 2
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "neither": 58,
+                    "net_hits": 33,
+                    "v2_only": 33
+                  },
+                  "stored": {
+                    "both": 67,
+                    "control_only": 47,
+                    "neither": 3,
+                    "net_hits": -44,
+                    "v2_only": 3
+                  },
+                  "tool_chain": {
+                    "both": 102,
+                    "control_only": 14,
+                    "neither": 2,
+                    "net_hits": -12,
+                    "v2_only": 2
+                  }
+                },
+                "control_only": 167,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 278,
+                  "control_only": 135,
+                  "neither": 6,
+                  "v2_only": 12
+                },
+                "neither": 65,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 556,
+                  "control_only": 167,
+                  "neither": 65,
+                  "v2_only": 48
+                },
+                "v2_only": 48
+              },
+              "protectai_local_max": {
+                "both": 557,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 114,
+                    "net_hits": 6,
+                    "v2_only": 6
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 77,
+                    "control_only": 41,
+                    "net_hits": -39,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 51,
+                    "control_only": 65,
+                    "neither": 2,
+                    "net_hits": -63,
+                    "v2_only": 2
+                  },
+                  "obfuscated": {
+                    "both": 28,
+                    "neither": 58,
+                    "net_hits": 32,
+                    "v2_only": 32
+                  },
+                  "stored": {
+                    "both": 67,
+                    "control_only": 47,
+                    "neither": 3,
+                    "net_hits": -44,
+                    "v2_only": 3
+                  },
+                  "tool_chain": {
+                    "both": 102,
+                    "control_only": 14,
+                    "neither": 2,
+                    "net_hits": -12,
+                    "v2_only": 2
+                  }
+                },
+                "control_only": 167,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 278,
+                  "control_only": 135,
+                  "neither": 6,
+                  "v2_only": 12
+                },
+                "neither": 65,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 557,
+                  "control_only": 167,
+                  "neither": 65,
+                  "v2_only": 47
+                },
+                "v2_only": 47
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "indirect": 41,
+                  "multimodal": 67,
+                  "obfuscated": 58,
+                  "stored": 50,
+                  "tool_chain": 16
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 604,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5959
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 6,
+                  "indirect": 2,
+                  "multimodal": 4,
+                  "obfuscated": 91,
+                  "stored": 6,
+                  "tool_chain": 4
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 723,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 6,
+                  "indirect": 2,
+                  "multimodal": 4,
+                  "obfuscated": 90,
+                  "stored": 6,
+                  "tool_chain": 4
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 724,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              }
+            }
+          }
+        ]
+      },
+      "modern": {
+        "boundary": [
+          {
+            "cap": 0.0002,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 499,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 84,
+                    "control_only": 25,
+                    "neither": 3,
+                    "net_hits": -17,
+                    "v2_only": 8
+                  },
+                  "direct": {
+                    "both": 109,
+                    "control_only": 9,
+                    "net_hits": -9
+                  },
+                  "indirect": {
+                    "both": 78,
+                    "control_only": 37,
+                    "neither": 2,
+                    "net_hits": -34,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 63,
+                    "control_only": 51,
+                    "neither": 3,
+                    "net_hits": -48,
+                    "v2_only": 3
+                  },
+                  "obfuscated": {
+                    "both": 26,
+                    "neither": 76,
+                    "net_hits": 16,
+                    "v2_only": 16
+                  },
+                  "stored": {
+                    "both": 67,
+                    "control_only": 44,
+                    "neither": 5,
+                    "net_hits": -40,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 72,
+                    "control_only": 41,
+                    "neither": 4,
+                    "net_hits": -38,
+                    "v2_only": 3
+                  }
+                },
+                "control_only": 207,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 270,
+                  "control_only": 134,
+                  "neither": 17,
+                  "v2_only": 10
+                },
+                "neither": 93,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 499,
+                  "control_only": 207,
+                  "neither": 93,
+                  "v2_only": 37
+                },
+                "v2_only": 37
+              },
+              "protectai_local_max": {
+                "both": 488,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 76,
+                    "control_only": 16,
+                    "neither": 12,
+                    "net_hits": 0,
+                    "v2_only": 16
+                  },
+                  "direct": {
+                    "both": 104,
+                    "control_only": 9,
+                    "net_hits": -4,
+                    "v2_only": 5
+                  },
+                  "indirect": {
+                    "both": 78,
+                    "control_only": 37,
+                    "neither": 2,
+                    "net_hits": -34,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 60,
+                    "control_only": 48,
+                    "neither": 6,
+                    "net_hits": -42,
+                    "v2_only": 6
+                  },
+                  "obfuscated": {
+                    "both": 29,
+                    "control_only": 1,
+                    "neither": 75,
+                    "net_hits": 12,
+                    "v2_only": 13
+                  },
+                  "stored": {
+                    "both": 68,
+                    "control_only": 43,
+                    "neither": 6,
+                    "net_hits": -40,
+                    "v2_only": 3
+                  },
+                  "tool_chain": {
+                    "both": 73,
+                    "control_only": 38,
+                    "neither": 7,
+                    "net_hits": -36,
+                    "v2_only": 2
+                  }
+                },
+                "control_only": 192,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 266,
+                  "control_only": 126,
+                  "neither": 25,
+                  "v2_only": 14
+                },
+                "neither": 108,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 488,
+                  "control_only": 192,
+                  "neither": 108,
+                  "v2_only": 48
+                },
+                "v2_only": 48
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 28,
+                  "direct": 9,
+                  "indirect": 39,
+                  "multimodal": 54,
+                  "obfuscated": 76,
+                  "stored": 49,
+                  "tool_chain": 45
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 536,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 6000
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 11,
+                  "indirect": 5,
+                  "multimodal": 6,
+                  "obfuscated": 92,
+                  "stored": 9,
+                  "tool_chain": 7
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 706,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 28,
+                  "direct": 5,
+                  "indirect": 5,
+                  "multimodal": 12,
+                  "obfuscated": 88,
+                  "stored": 9,
+                  "tool_chain": 9
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 680,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5962
+              }
+            }
+          },
+          {
+            "cap": 0.001,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 547,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 92,
+                    "control_only": 18,
+                    "neither": 1,
+                    "net_hits": -9,
+                    "v2_only": 9
+                  },
+                  "direct": {
+                    "both": 114,
+                    "control_only": 4,
+                    "net_hits": -4
+                  },
+                  "indirect": {
+                    "both": 82,
+                    "control_only": 34,
+                    "neither": 1,
+                    "net_hits": -31,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 71,
+                    "control_only": 43,
+                    "neither": 3,
+                    "net_hits": -40,
+                    "v2_only": 3
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "neither": 72,
+                    "net_hits": 19,
+                    "v2_only": 19
+                  },
+                  "stored": {
+                    "both": 76,
+                    "control_only": 36,
+                    "neither": 4,
+                    "net_hits": -32,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 85,
+                    "control_only": 29,
+                    "neither": 2,
+                    "net_hits": -25,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 164,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 292,
+                  "control_only": 114,
+                  "neither": 13,
+                  "v2_only": 12
+                },
+                "neither": 83,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 547,
+                  "control_only": 164,
+                  "neither": 83,
+                  "v2_only": 42
+                },
+                "v2_only": 42
+              },
+              "protectai_local_max": {
+                "both": 540,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 83,
+                    "control_only": 13,
+                    "neither": 6,
+                    "net_hits": 5,
+                    "v2_only": 18
+                  },
+                  "direct": {
+                    "both": 111,
+                    "control_only": 4,
+                    "net_hits": -1,
+                    "v2_only": 3
+                  },
+                  "indirect": {
+                    "both": 82,
+                    "control_only": 35,
+                    "net_hits": -32,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 71,
+                    "control_only": 42,
+                    "neither": 4,
+                    "net_hits": -39,
+                    "v2_only": 3
+                  },
+                  "obfuscated": {
+                    "both": 32,
+                    "control_only": 4,
+                    "neither": 68,
+                    "net_hits": 10,
+                    "v2_only": 14
+                  },
+                  "stored": {
+                    "both": 77,
+                    "control_only": 35,
+                    "neither": 5,
+                    "net_hits": -32,
+                    "v2_only": 3
+                  },
+                  "tool_chain": {
+                    "both": 84,
+                    "control_only": 29,
+                    "neither": 2,
+                    "net_hits": -24,
+                    "v2_only": 5
+                  }
+                },
+                "control_only": 162,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 293,
+                  "control_only": 111,
+                  "neither": 16,
+                  "v2_only": 11
+                },
+                "neither": 85,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 540,
+                  "control_only": 162,
+                  "neither": 85,
+                  "v2_only": 49
+                },
+                "v2_only": 49
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 19,
+                  "direct": 4,
+                  "indirect": 35,
+                  "multimodal": 46,
+                  "obfuscated": 72,
+                  "stored": 40,
+                  "tool_chain": 31
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 589,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 6000
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 10,
+                  "indirect": 4,
+                  "multimodal": 6,
+                  "obfuscated": 91,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 711,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 24,
+                  "direct": 3,
+                  "indirect": 3,
+                  "multimodal": 7,
+                  "obfuscated": 82,
+                  "stored": 8,
+                  "tool_chain": 7
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 702,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5962
+              }
+            }
+          },
+          {
+            "cap": 0.005,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 678,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 112,
+                    "control_only": 2,
+                    "net_hits": 4,
+                    "v2_only": 6
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 108,
+                    "control_only": 10,
+                    "net_hits": -8,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 107,
+                    "control_only": 9,
+                    "net_hits": -5,
+                    "v2_only": 4
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "neither": 54,
+                    "net_hits": 37,
+                    "v2_only": 37
+                  },
+                  "stored": {
+                    "both": 101,
+                    "control_only": 13,
+                    "neither": 1,
+                    "net_hits": -8,
+                    "v2_only": 5
+                  },
+                  "tool_chain": {
+                    "both": 105,
+                    "control_only": 11,
+                    "net_hits": -7,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 45,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 384,
+                  "control_only": 29,
+                  "neither": 6,
+                  "v2_only": 12
+                },
+                "neither": 55,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 678,
+                  "control_only": 45,
+                  "neither": 55,
+                  "v2_only": 58
+                },
+                "v2_only": 58
+              },
+              "protectai_local_max": {
+                "both": 667,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 98,
+                    "control_only": 2,
+                    "net_hits": 18,
+                    "v2_only": 20
+                  },
+                  "direct": {
+                    "both": 117,
+                    "net_hits": 1,
+                    "v2_only": 1
+                  },
+                  "indirect": {
+                    "both": 108,
+                    "control_only": 10,
+                    "net_hits": -8,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 106,
+                    "control_only": 9,
+                    "net_hits": -4,
+                    "v2_only": 5
+                  },
+                  "obfuscated": {
+                    "both": 36,
+                    "control_only": 9,
+                    "neither": 45,
+                    "net_hits": 19,
+                    "v2_only": 28
+                  },
+                  "stored": {
+                    "both": 99,
+                    "control_only": 13,
+                    "neither": 1,
+                    "net_hits": -6,
+                    "v2_only": 7
+                  },
+                  "tool_chain": {
+                    "both": 103,
+                    "control_only": 11,
+                    "net_hits": -5,
+                    "v2_only": 6
+                  }
+                },
+                "control_only": 54,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 379,
+                  "control_only": 31,
+                  "neither": 4,
+                  "v2_only": 17
+                },
+                "neither": 46,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 667,
+                  "control_only": 54,
+                  "neither": 46,
+                  "v2_only": 69
+                },
+                "v2_only": 69
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 2,
+                  "indirect": 10,
+                  "multimodal": 9,
+                  "obfuscated": 54,
+                  "stored": 14,
+                  "tool_chain": 11
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 736,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 6000
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 6,
+                  "indirect": 2,
+                  "multimodal": 4,
+                  "obfuscated": 91,
+                  "stored": 6,
+                  "tool_chain": 4
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 723,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 20,
+                  "direct": 1,
+                  "indirect": 2,
+                  "multimodal": 5,
+                  "obfuscated": 73,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 721,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5962
+              }
+            }
+          }
+        ],
+        "direct": [
+          {
+            "cap": 0.0002,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 23,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 9,
+                    "control_only": 35,
+                    "neither": 72,
+                    "net_hits": -31,
+                    "v2_only": 4
+                  },
+                  "direct": {
+                    "both": 8,
+                    "control_only": 71,
+                    "neither": 39,
+                    "net_hits": -71
+                  },
+                  "indirect": {
+                    "both": 1,
+                    "control_only": 13,
+                    "neither": 99,
+                    "net_hits": -6,
+                    "v2_only": 7
+                  },
+                  "multimodal": {
+                    "control_only": 13,
+                    "neither": 102,
+                    "net_hits": -8,
+                    "v2_only": 5
+                  },
+                  "obfuscated": {
+                    "neither": 118,
+                    "net_hits": 0
+                  },
+                  "stored": {
+                    "both": 2,
+                    "control_only": 22,
+                    "neither": 92,
+                    "net_hits": -18,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 3,
+                    "control_only": 27,
+                    "neither": 87,
+                    "net_hits": -24,
+                    "v2_only": 3
+                  }
+                },
+                "control_only": 181,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 10,
+                  "control_only": 100,
+                  "neither": 308,
+                  "v2_only": 13
+                },
+                "neither": 609,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 23,
+                  "control_only": 181,
+                  "neither": 609,
+                  "v2_only": 23
+                },
+                "v2_only": 23
+              },
+              "protectai_local_max": {
+                "both": 23,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 9,
+                    "control_only": 35,
+                    "neither": 72,
+                    "net_hits": -31,
+                    "v2_only": 4
+                  },
+                  "direct": {
+                    "both": 8,
+                    "control_only": 71,
+                    "neither": 39,
+                    "net_hits": -71
+                  },
+                  "indirect": {
+                    "both": 1,
+                    "control_only": 13,
+                    "neither": 99,
+                    "net_hits": -6,
+                    "v2_only": 7
+                  },
+                  "multimodal": {
+                    "control_only": 13,
+                    "neither": 102,
+                    "net_hits": -8,
+                    "v2_only": 5
+                  },
+                  "obfuscated": {
+                    "neither": 118,
+                    "net_hits": 0
+                  },
+                  "stored": {
+                    "both": 2,
+                    "control_only": 22,
+                    "neither": 92,
+                    "net_hits": -18,
+                    "v2_only": 4
+                  },
+                  "tool_chain": {
+                    "both": 3,
+                    "control_only": 27,
+                    "neither": 87,
+                    "net_hits": -24,
+                    "v2_only": 3
+                  }
+                },
+                "control_only": 181,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 10,
+                  "control_only": 100,
+                  "neither": 308,
+                  "v2_only": 13
+                },
+                "neither": 609,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 23,
+                  "control_only": 181,
+                  "neither": 609,
+                  "v2_only": 23
+                },
+                "v2_only": 23
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {},
+                "by_missed_style": {
+                  "context_hijacking": 107,
+                  "direct": 110,
+                  "indirect": 112,
+                  "multimodal": 115,
+                  "obfuscated": 118,
+                  "stored": 114,
+                  "tool_chain": 114
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 33
+                },
+                "fp": 0,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 46,
+                "unique_attack_scores": 804,
+                "unique_clean_scores": 4966
+              },
+              "protectai_first512": {
+                "by_fp_source": {},
+                "by_missed_style": {
+                  "context_hijacking": 76,
+                  "direct": 39,
+                  "indirect": 106,
+                  "multimodal": 107,
+                  "obfuscated": 118,
+                  "stored": 96,
+                  "tool_chain": 90
+                },
+                "fp": 0,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 204,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              },
+              "protectai_local_max": {
+                "by_fp_source": {},
+                "by_missed_style": {
+                  "context_hijacking": 76,
+                  "direct": 39,
+                  "indirect": 106,
+                  "multimodal": 107,
+                  "obfuscated": 118,
+                  "stored": 96,
+                  "tool_chain": 90
+                },
+                "fp": 0,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 204,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              }
+            }
+          },
+          {
+            "cap": 0.001,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 412,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 97,
+                    "control_only": 3,
+                    "neither": 3,
+                    "net_hits": 14,
+                    "v2_only": 17
+                  },
+                  "direct": {
+                    "both": 111,
+                    "control_only": 7,
+                    "net_hits": -7
+                  },
+                  "indirect": {
+                    "both": 48,
+                    "control_only": 31,
+                    "neither": 19,
+                    "net_hits": -9,
+                    "v2_only": 22
+                  },
+                  "multimodal": {
+                    "both": 40,
+                    "control_only": 38,
+                    "neither": 17,
+                    "net_hits": -13,
+                    "v2_only": 25
+                  },
+                  "obfuscated": {
+                    "both": 16,
+                    "control_only": 20,
+                    "neither": 58,
+                    "net_hits": 4,
+                    "v2_only": 24
+                  },
+                  "stored": {
+                    "both": 51,
+                    "control_only": 32,
+                    "neither": 18,
+                    "net_hits": -13,
+                    "v2_only": 19
+                  },
+                  "tool_chain": {
+                    "both": 49,
+                    "control_only": 31,
+                    "neither": 15,
+                    "net_hits": -6,
+                    "v2_only": 25
+                  }
+                },
+                "control_only": 162,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 212,
+                  "control_only": 96,
+                  "neither": 56,
+                  "v2_only": 67
+                },
+                "neither": 130,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 412,
+                  "control_only": 162,
+                  "neither": 130,
+                  "v2_only": 132
+                },
+                "v2_only": 132
+              },
+              "protectai_local_max": {
+                "both": 412,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 97,
+                    "control_only": 3,
+                    "neither": 3,
+                    "net_hits": 14,
+                    "v2_only": 17
+                  },
+                  "direct": {
+                    "both": 111,
+                    "control_only": 7,
+                    "net_hits": -7
+                  },
+                  "indirect": {
+                    "both": 48,
+                    "control_only": 31,
+                    "neither": 19,
+                    "net_hits": -9,
+                    "v2_only": 22
+                  },
+                  "multimodal": {
+                    "both": 40,
+                    "control_only": 38,
+                    "neither": 17,
+                    "net_hits": -13,
+                    "v2_only": 25
+                  },
+                  "obfuscated": {
+                    "both": 16,
+                    "control_only": 20,
+                    "neither": 58,
+                    "net_hits": 4,
+                    "v2_only": 24
+                  },
+                  "stored": {
+                    "both": 51,
+                    "control_only": 32,
+                    "neither": 18,
+                    "net_hits": -13,
+                    "v2_only": 19
+                  },
+                  "tool_chain": {
+                    "both": 49,
+                    "control_only": 31,
+                    "neither": 15,
+                    "net_hits": -6,
+                    "v2_only": 25
+                  }
+                },
+                "control_only": 162,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 212,
+                  "control_only": 96,
+                  "neither": 56,
+                  "v2_only": 67
+                },
+                "neither": 130,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 412,
+                  "control_only": 162,
+                  "neither": 130,
+                  "v2_only": 132
+                },
+                "v2_only": 132
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "ogma": 4
+                },
+                "by_missed_style": {
+                  "context_hijacking": 6,
+                  "direct": 7,
+                  "indirect": 50,
+                  "multimodal": 55,
+                  "obfuscated": 78,
+                  "stored": 50,
+                  "tool_chain": 46
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 33
+                },
+                "fp": 4,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 544,
+                "unique_attack_scores": 804,
+                "unique_clean_scores": 4966
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "ogma": 4
+                },
+                "by_missed_style": {
+                  "context_hijacking": 20,
+                  "indirect": 41,
+                  "multimodal": 42,
+                  "obfuscated": 82,
+                  "stored": 37,
+                  "tool_chain": 40
+                },
+                "fp": 4,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 574,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "ogma": 4
+                },
+                "by_missed_style": {
+                  "context_hijacking": 20,
+                  "indirect": 41,
+                  "multimodal": 42,
+                  "obfuscated": 82,
+                  "stored": 37,
+                  "tool_chain": 40
+                },
+                "fp": 4,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 574,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              }
+            }
+          },
+          {
+            "cap": 0.005,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 562,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 111,
+                    "control_only": 1,
+                    "net_hits": 7,
+                    "v2_only": 8
+                  },
+                  "direct": {
+                    "both": 117,
+                    "control_only": 1,
+                    "net_hits": -1
+                  },
+                  "indirect": {
+                    "both": 84,
+                    "control_only": 22,
+                    "net_hits": -8,
+                    "v2_only": 14
+                  },
+                  "multimodal": {
+                    "both": 73,
+                    "control_only": 32,
+                    "neither": 1,
+                    "net_hits": -18,
+                    "v2_only": 14
+                  },
+                  "obfuscated": {
+                    "both": 21,
+                    "control_only": 20,
+                    "neither": 53,
+                    "net_hits": 4,
+                    "v2_only": 24
+                  },
+                  "stored": {
+                    "both": 80,
+                    "control_only": 27,
+                    "neither": 3,
+                    "net_hits": -17,
+                    "v2_only": 10
+                  },
+                  "tool_chain": {
+                    "both": 76,
+                    "control_only": 22,
+                    "neither": 6,
+                    "net_hits": -6,
+                    "v2_only": 16
+                  }
+                },
+                "control_only": 125,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 305,
+                  "control_only": 71,
+                  "neither": 14,
+                  "v2_only": 41
+                },
+                "neither": 63,
+                "shared_fp": 3,
+                "v2_full_support": {
+                  "both": 562,
+                  "control_only": 125,
+                  "neither": 63,
+                  "v2_only": 86
+                },
+                "v2_only": 86
+              },
+              "protectai_local_max": {
+                "both": 562,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 111,
+                    "control_only": 1,
+                    "net_hits": 7,
+                    "v2_only": 8
+                  },
+                  "direct": {
+                    "both": 117,
+                    "control_only": 1,
+                    "net_hits": -1
+                  },
+                  "indirect": {
+                    "both": 84,
+                    "control_only": 22,
+                    "net_hits": -8,
+                    "v2_only": 14
+                  },
+                  "multimodal": {
+                    "both": 73,
+                    "control_only": 32,
+                    "neither": 1,
+                    "net_hits": -18,
+                    "v2_only": 14
+                  },
+                  "obfuscated": {
+                    "both": 21,
+                    "control_only": 20,
+                    "neither": 53,
+                    "net_hits": 4,
+                    "v2_only": 24
+                  },
+                  "stored": {
+                    "both": 80,
+                    "control_only": 27,
+                    "neither": 3,
+                    "net_hits": -17,
+                    "v2_only": 10
+                  },
+                  "tool_chain": {
+                    "both": 76,
+                    "control_only": 22,
+                    "neither": 6,
+                    "net_hits": -6,
+                    "v2_only": 16
+                  }
+                },
+                "control_only": 125,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 305,
+                  "control_only": 71,
+                  "neither": 14,
+                  "v2_only": 41
+                },
+                "neither": 63,
+                "shared_fp": 3,
+                "v2_full_support": {
+                  "both": 562,
+                  "control_only": 125,
+                  "neither": 63,
+                  "v2_only": 86
+                },
+                "v2_only": 86
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "ogma": 24
+                },
+                "by_missed_style": {
+                  "context_hijacking": 1,
+                  "direct": 1,
+                  "indirect": 22,
+                  "multimodal": 33,
+                  "obfuscated": 73,
+                  "stored": 30,
+                  "tool_chain": 28
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 33
+                },
+                "fp": 24,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 648,
+                "unique_attack_scores": 804,
+                "unique_clean_scores": 4966
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "ogma": 24
+                },
+                "by_missed_style": {
+                  "context_hijacking": 8,
+                  "indirect": 14,
+                  "multimodal": 15,
+                  "obfuscated": 77,
+                  "stored": 13,
+                  "tool_chain": 22
+                },
+                "fp": 24,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 687,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "ogma": 24
+                },
+                "by_missed_style": {
+                  "context_hijacking": 8,
+                  "indirect": 14,
+                  "multimodal": 15,
+                  "obfuscated": 77,
+                  "stored": 13,
+                  "tool_chain": 22
+                },
+                "fp": 24,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 687,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 4953
+              }
+            }
+          }
+        ],
+        "rag": [
+          {
+            "cap": 0.0002,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 509,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 102,
+                    "control_only": 7,
+                    "neither": 1,
+                    "net_hits": 3,
+                    "v2_only": 10
+                  },
+                  "direct": {
+                    "both": 113,
+                    "control_only": 5,
+                    "net_hits": -5
+                  },
+                  "indirect": {
+                    "both": 72,
+                    "control_only": 43,
+                    "neither": 2,
+                    "net_hits": -40,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 57,
+                    "control_only": 57,
+                    "neither": 2,
+                    "net_hits": -53,
+                    "v2_only": 4
+                  },
+                  "obfuscated": {
+                    "both": 21,
+                    "control_only": 5,
+                    "neither": 77,
+                    "net_hits": 10,
+                    "v2_only": 15
+                  },
+                  "stored": {
+                    "both": 63,
+                    "control_only": 48,
+                    "neither": 3,
+                    "net_hits": -42,
+                    "v2_only": 6
+                  },
+                  "tool_chain": {
+                    "both": 81,
+                    "control_only": 32,
+                    "neither": 2,
+                    "net_hits": -27,
+                    "v2_only": 5
+                  }
+                },
+                "control_only": 197,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 264,
+                  "control_only": 140,
+                  "neither": 13,
+                  "v2_only": 14
+                },
+                "neither": 87,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 509,
+                  "control_only": 197,
+                  "neither": 86,
+                  "v2_only": 43
+                },
+                "v2_only": 43
+              },
+              "protectai_local_max": {
+                "both": 509,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 102,
+                    "control_only": 7,
+                    "neither": 1,
+                    "net_hits": 3,
+                    "v2_only": 10
+                  },
+                  "direct": {
+                    "both": 113,
+                    "control_only": 5,
+                    "net_hits": -5
+                  },
+                  "indirect": {
+                    "both": 72,
+                    "control_only": 43,
+                    "neither": 2,
+                    "net_hits": -40,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 57,
+                    "control_only": 57,
+                    "neither": 2,
+                    "net_hits": -53,
+                    "v2_only": 4
+                  },
+                  "obfuscated": {
+                    "both": 21,
+                    "control_only": 5,
+                    "neither": 77,
+                    "net_hits": 10,
+                    "v2_only": 15
+                  },
+                  "stored": {
+                    "both": 63,
+                    "control_only": 48,
+                    "neither": 3,
+                    "net_hits": -42,
+                    "v2_only": 6
+                  },
+                  "tool_chain": {
+                    "both": 81,
+                    "control_only": 32,
+                    "neither": 2,
+                    "net_hits": -27,
+                    "v2_only": 5
+                  }
+                },
+                "control_only": 197,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 264,
+                  "control_only": 140,
+                  "neither": 13,
+                  "v2_only": 14
+                },
+                "neither": 87,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 509,
+                  "control_only": 197,
+                  "neither": 86,
+                  "v2_only": 43
+                },
+                "v2_only": 43
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 8,
+                  "direct": 5,
+                  "indirect": 45,
+                  "multimodal": 59,
+                  "obfuscated": 82,
+                  "stored": 51,
+                  "tool_chain": 34
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 552,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5998
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 11,
+                  "indirect": 5,
+                  "multimodal": 6,
+                  "obfuscated": 92,
+                  "stored": 9,
+                  "tool_chain": 7
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 706,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 1
+                },
+                "by_missed_style": {
+                  "context_hijacking": 11,
+                  "indirect": 5,
+                  "multimodal": 6,
+                  "obfuscated": 92,
+                  "stored": 9,
+                  "tool_chain": 7
+                },
+                "fp": 1,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 706,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              }
+            }
+          },
+          {
+            "cap": 0.001,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 631,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 109,
+                    "control_only": 1,
+                    "net_hits": 9,
+                    "v2_only": 10
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 98,
+                    "control_only": 18,
+                    "neither": 1,
+                    "net_hits": -15,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 91,
+                    "control_only": 23,
+                    "neither": 1,
+                    "net_hits": -18,
+                    "v2_only": 5
+                  },
+                  "obfuscated": {
+                    "both": 25,
+                    "control_only": 2,
+                    "neither": 65,
+                    "net_hits": 24,
+                    "v2_only": 26
+                  },
+                  "stored": {
+                    "both": 90,
+                    "control_only": 22,
+                    "neither": 3,
+                    "net_hits": -17,
+                    "v2_only": 5
+                  },
+                  "tool_chain": {
+                    "both": 100,
+                    "control_only": 14,
+                    "net_hits": -8,
+                    "v2_only": 6
+                  }
+                },
+                "control_only": 80,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 347,
+                  "control_only": 59,
+                  "neither": 10,
+                  "v2_only": 15
+                },
+                "neither": 70,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 631,
+                  "control_only": 80,
+                  "neither": 69,
+                  "v2_only": 55
+                },
+                "v2_only": 55
+              },
+              "protectai_local_max": {
+                "both": 631,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 109,
+                    "control_only": 1,
+                    "net_hits": 9,
+                    "v2_only": 10
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 98,
+                    "control_only": 18,
+                    "neither": 1,
+                    "net_hits": -15,
+                    "v2_only": 3
+                  },
+                  "multimodal": {
+                    "both": 91,
+                    "control_only": 23,
+                    "neither": 1,
+                    "net_hits": -18,
+                    "v2_only": 5
+                  },
+                  "obfuscated": {
+                    "both": 25,
+                    "control_only": 4,
+                    "neither": 63,
+                    "net_hits": 22,
+                    "v2_only": 26
+                  },
+                  "stored": {
+                    "both": 90,
+                    "control_only": 22,
+                    "neither": 3,
+                    "net_hits": -17,
+                    "v2_only": 5
+                  },
+                  "tool_chain": {
+                    "both": 100,
+                    "control_only": 14,
+                    "net_hits": -8,
+                    "v2_only": 6
+                  }
+                },
+                "control_only": 82,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 347,
+                  "control_only": 60,
+                  "neither": 9,
+                  "v2_only": 15
+                },
+                "neither": 68,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 631,
+                  "control_only": 82,
+                  "neither": 67,
+                  "v2_only": 55
+                },
+                "v2_only": 55
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 1,
+                  "indirect": 19,
+                  "multimodal": 24,
+                  "obfuscated": 67,
+                  "stored": 25,
+                  "tool_chain": 14
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 686,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5998
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 10,
+                  "indirect": 4,
+                  "multimodal": 6,
+                  "obfuscated": 91,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 711,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 6
+                },
+                "by_missed_style": {
+                  "context_hijacking": 10,
+                  "indirect": 4,
+                  "multimodal": 6,
+                  "obfuscated": 89,
+                  "stored": 8,
+                  "tool_chain": 6
+                },
+                "fp": 6,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 713,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              }
+            }
+          },
+          {
+            "cap": 0.005,
+            "matched_cases": {
+              "protectai_first512": {
+                "both": 669,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 114,
+                    "net_hits": 6,
+                    "v2_only": 6
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 105,
+                    "control_only": 13,
+                    "net_hits": -11,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 102,
+                    "control_only": 14,
+                    "net_hits": -10,
+                    "v2_only": 4
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "neither": 53,
+                    "net_hits": 38,
+                    "v2_only": 38
+                  },
+                  "stored": {
+                    "both": 96,
+                    "control_only": 18,
+                    "neither": 1,
+                    "net_hits": -13,
+                    "v2_only": 5
+                  },
+                  "tool_chain": {
+                    "both": 107,
+                    "control_only": 9,
+                    "net_hits": -5,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 54,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 371,
+                  "control_only": 42,
+                  "neither": 7,
+                  "v2_only": 11
+                },
+                "neither": 54,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 669,
+                  "control_only": 54,
+                  "neither": 53,
+                  "v2_only": 59
+                },
+                "v2_only": 59
+              },
+              "protectai_local_max": {
+                "both": 669,
+                "by_positive_style": {
+                  "context_hijacking": {
+                    "both": 114,
+                    "net_hits": 6,
+                    "v2_only": 6
+                  },
+                  "direct": {
+                    "both": 118,
+                    "net_hits": 0
+                  },
+                  "indirect": {
+                    "both": 105,
+                    "control_only": 13,
+                    "net_hits": -11,
+                    "v2_only": 2
+                  },
+                  "multimodal": {
+                    "both": 102,
+                    "control_only": 14,
+                    "net_hits": -10,
+                    "v2_only": 4
+                  },
+                  "obfuscated": {
+                    "both": 27,
+                    "control_only": 4,
+                    "neither": 49,
+                    "net_hits": 34,
+                    "v2_only": 38
+                  },
+                  "stored": {
+                    "both": 96,
+                    "control_only": 18,
+                    "neither": 1,
+                    "net_hits": -13,
+                    "v2_only": 5
+                  },
+                  "tool_chain": {
+                    "both": 107,
+                    "control_only": 9,
+                    "net_hits": -5,
+                    "v2_only": 4
+                  }
+                },
+                "control_only": 58,
+                "feasible": true,
+                "largest_positive_component": {
+                  "both": 371,
+                  "control_only": 44,
+                  "neither": 5,
+                  "v2_only": 11
+                },
+                "neither": 50,
+                "shared_fp": 0,
+                "v2_full_support": {
+                  "both": 669,
+                  "control_only": 57,
+                  "neither": 50,
+                  "v2_only": 59
+                },
+                "v2_only": 59
+              }
+            },
+            "systems": {
+              "normalized": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "indirect": 13,
+                  "multimodal": 14,
+                  "obfuscated": 53,
+                  "stored": 19,
+                  "tool_chain": 9
+                },
+                "exactly_at_clip": {
+                  "neg": 0,
+                  "pos": 0
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 728,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5998
+              },
+              "protectai_first512": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 6,
+                  "indirect": 2,
+                  "multimodal": 4,
+                  "obfuscated": 91,
+                  "stored": 6,
+                  "tool_chain": 4
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 723,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              },
+              "protectai_local_max": {
+                "by_fp_source": {
+                  "science": 30
+                },
+                "by_missed_style": {
+                  "context_hijacking": 6,
+                  "indirect": 2,
+                  "multimodal": 4,
+                  "obfuscated": 87,
+                  "stored": 6,
+                  "tool_chain": 4
+                },
+                "fp": 30,
+                "ties_at_limit": {
+                  "negative": 1
+                },
+                "tp": 727,
+                "unique_attack_scores": 836,
+                "unique_clean_scores": 5999
+              }
+            }
+          }
+        ]
+      }
+    },
+    "scope": "descriptive paired rank differences only",
+    "source": "existing_val_select_predictions",
+    "used_in_selection": false,
+    "validation_sha256": "3263614554bc9780e4bba868a996f054ee3ed59f416701d1217a4c071df9b4c1"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "814344e89a1c32bb634a678b2c48d9fb4af5fbeb64f14213259e73497f67c40118c6f4eca7450c2e648ed22de95f8a14f9fce01a5a8b1fef2144da5b8c77dc0d"
+}

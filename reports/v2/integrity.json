@@ -1,0 +1,130 @@
+{
+  "independent": false,
+  "payload": {
+    "all_development_checks": true,
+    "allocation_sha256": "2c3add71103f9b57560833e3be79af1004f344a4ab4aca37274479bf96635fc0",
+    "audit_sha256": "cbd319b0e26193f1834227f777d9834ed12bc3e266687c09163511f1637be450",
+    "fold_sha256": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    },
+    "local_public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+    "protected_comparison": "UNVERIFIED",
+    "quarantine": {
+      "config_sha256": "a1811008648231a4d2891f4478d87ecf208a5c26eb156079376fc74afbd2ad90",
+      "holdout_read": false,
+      "inference_allowed": false,
+      "n_read": 0,
+      "n_scored": 0,
+      "phase": 2,
+      "real_intersections_verified": false,
+      "reason": "No independent confirmation or external split proof in the engineering study.",
+      "release": false,
+      "required_external_proof": "signed component and content-intersection attestations bound to exact development manifests",
+      "reserved": [
+        "historical_all_test_and_format_suites",
+        "future_direct_turns",
+        "future_plain_rag",
+        "future_native_pdf_ocr",
+        "future_static_html",
+        "authority_pairs",
+        "field_shift",
+        "independent_tool_families",
+        "AgentDojo",
+        "InjecAgent"
+      ],
+      "status": "CLOSED_NO_STEWARD_PROOF"
+    },
+    "raw_archives": 16,
+    "release": false,
+    "replay_sha256": "0fc63673465ff592ad64cc5d78411c94cd8947807538c923932f990655ffb7ea",
+    "result_sha256": "3263614554bc9780e4bba868a996f054ee3ed59f416701d1217a4c071df9b4c1",
+    "runs": {
+      "distil": {
+        "checkpoint": {
+          "config.json": "d19d7060ba6b7932c387dd1e58bfc8340a45c0e84e0c215051b5baa019fd4114",
+          "model.safetensors": "fdae7e6e9797bda01e3dc0480de3a73e97487fbb2aa76fac6b38fd6ecc3a7d18"
+        },
+        "distinct_augmented_views": 1911,
+        "distinct_views": 18814,
+        "epochs": [
+          {
+            "count": 16896,
+            "epoch": 1,
+            "replay_exposures": 0
+          },
+          {
+            "count": 17408,
+            "epoch": 2,
+            "replay_exposures": 512
+          }
+        ],
+        "mine_queries": 2520,
+        "mining_order_recomputed_from_saved_scores": true,
+        "optimizer_replay_matches": true,
+        "optimizer_roots": 12802,
+        "optimizer_rows": 34304,
+        "skipped_by_reason": {
+          "no_complete_window": 328,
+          "tail_without_full_batch": 14
+        },
+        "step_summaries_match": true,
+        "train_only_replays_selected": 512,
+        "unmanifested_optimizer_exposures": 0,
+        "updates": 1072,
+        "validation_observations": 21394,
+        "witness_windows": {
+          "0": 5976,
+          "1": 822,
+          "None": 1442
+        }
+      },
+      "modern": {
+        "checkpoint": {
+          "config.json": "88db9e19d9d4cfe04cce35615c7fe885709b38dc1397be62c5e52d0517294192",
+          "model.safetensors": "d94136a6ceeb182c769e8f18594fb11e4929e5a4467c5dd4aa46f988da18c196"
+        },
+        "distinct_augmented_views": 1916,
+        "distinct_views": 18853,
+        "epochs": [
+          {
+            "count": 16928,
+            "epoch": 1,
+            "replay_exposures": 0
+          },
+          {
+            "count": 17440,
+            "epoch": 2,
+            "replay_exposures": 512
+          }
+        ],
+        "mine_queries": 2520,
+        "mining_order_recomputed_from_saved_scores": true,
+        "optimizer_replay_matches": true,
+        "optimizer_roots": 12804,
+        "optimizer_rows": 34368,
+        "skipped_by_reason": {
+          "no_complete_window": 260,
+          "tail_without_full_batch": 18
+        },
+        "step_summaries_match": true,
+        "train_only_replays_selected": 512,
+        "unmanifested_optimizer_exposures": 0,
+        "updates": 1074,
+        "validation_observations": 21394,
+        "witness_windows": {
+          "0": 5974,
+          "1": 821,
+          "None": 1620
+        }
+      }
+    },
+    "signed_receipts_verified_prior_to_this_file": 43,
+    "source_receipt_sha256": "7d5c7211274cc62c95f49175c8a240fcc7991955a9b939b514aa499baa04e7c0",
+    "threshold_cells": 60
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "b60fa21a82ebaaa4b61e5f7fbb0ffa2ea36d359060c83edc6f12d33868d1295cd7e057b31153272be3f87a5df04111cc4e2feb2919d2111ce528687570b49b0d"
+}

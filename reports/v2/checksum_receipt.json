@@ -1,0 +1,13 @@
+{
+  "independent": false,
+  "payload": {
+    "catalog_sha256": "ad7f27d5b8e5fcdda24839df8ece4774414f5c211b55d4a9f7bd15c7e68eb9c0",
+    "files": 224,
+    "includes_heldout": false,
+    "local_artifacts": 88,
+    "release": false,
+    "scope": "Phase 2 workspace only, excluding secret key, catalog and its receipt"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "5ee3b4316b038860b4405594f2e0125e3a838ef77fca80a9cbe479e045ff8e419bc9ac86637273512240c591e9576e17d5762965d565187a38356252d897a708"
+}

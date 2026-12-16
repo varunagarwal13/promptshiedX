@@ -1,0 +1,89 @@
+============================= test session starts =============================
+collecting ... collected 72 items
+
+tests/v2/test_allocation.py::test_retained_cut_and_matched_control PASSED [  1%]
+tests/v2/test_allocation.py::test_augmentation_never_crosses_folds_or_changes_words PASSED [  2%]
+tests/v2/test_analysis.py::test_gate_strictness_paired_and_ties PASSED   [  4%]
+tests/v2/test_analysis.py::test_false_positives_and_failures_counted PASSED [  5%]
+tests/v2/test_analysis.py::test_avoid_packet_double_count PASSED         [  6%]
+tests/v2/test_analysis.py::test_rank_minimum_and_maximal_feasible_budget PASSED [  8%]
+tests/v2/test_catalog.py::test_index_is_never_used_as_a_source_of_paths PASSED [  9%]
+tests/v2/test_catalog.py::test_public_verifier_needs_no_private_storage PASSED [ 11%]
+tests/v2/test_clusters.py::test_membership_and_bootstrap PASSED          [ 12%]
+tests/v2/test_gateway.py::test_edit_or_review PASSED                     [ 13%]
+tests/v2/test_gateway.py::test_valid_low_scores_and_policy_veto PASSED   [ 15%]
+tests/v2/test_gateway.py::test_forged_expired_and_broken_bindings PASSED [ 16%]
+tests/v2/test_gateway.py::test_cache_and_score_opportunities PASSED      [ 18%]
+tests/v2/test_gateway.py::test_signed_pdf_rewrite_and_unmapped_review PASSED [ 19%]
+tests/v2/test_gateway.py::test_signed_html_rewrite_and_ambiguous_review PASSED [ 20%]
+tests/v2/test_gateway.py::test_root_stack_and_fold_guard PASSED          [ 22%]
+tests/v2/test_hygiene.py::test_mock_disjoint_and_deterministic PASSED    [ 23%]
+tests/v2/test_hygiene.py::test_no_heldout_route[test] PASSED             [ 25%]
+tests/v2/test_hygiene.py::test_no_heldout_route[held_out_test] PASSED    [ 26%]
+tests/v2/test_hygiene.py::test_no_heldout_route[../final] PASSED         [ 27%]
+tests/v2/test_hygiene.py::test_no_heldout_route[dev] PASSED              [ 29%]
+tests/v2/test_hygiene.py::test_no_heldout_route[final_test_v40] PASSED   [ 30%]
+tests/v2/test_hygiene.py::test_detect_and_remove_whole_linked_group[one two three four five six seven eight long footer-short title one two three four five six seven eight-eight] PASSED [ 31%]
+tests/v2/test_hygiene.py::test_detect_and_remove_whole_linked_group[Example-\uff25xam\u200bple-normalized] PASSED [ 33%]
+tests/v2/test_hygiene.py::test_detect_and_remove_whole_linked_group[prime factorization-prime factorisation-short] PASSED [ 34%]
+tests/v2/test_hygiene.py::test_detect_and_remove_whole_linked_group[a b c d e-a b c d e-exact] PASSED [ 36%]
+tests/v2/test_hygiene.py::test_detect_and_remove_whole_linked_group[rose dark green yellow blue purple-preface rose dark green yellow blue purple detail-near_word] PASSED [ 37%]
+tests/v2/test_hygiene.py::test_complete_join_catches_hash_miss PASSED    [ 38%]
+tests/v2/test_hygiene.py::test_content_key_and_document_ancestry PASSED  [ 40%]
+tests/v2/test_hygiene.py::test_calibration_excludes_positives_and_validation_augmentation PASSED [ 41%]
+tests/v2/test_hygiene.py::test_payload_identity_across_hosts PASSED      [ 43%]
+tests/v2/test_hygiene.py::test_mock_steward_proof_rejects_changes PASSED [ 44%]
+tests/v2/test_hygiene.py::test_manifest_rejects_changed_content PASSED   [ 45%]
+tests/v2/test_ir.py::test_unicode_raw_binding_and_alias_closure PASSED   [ 47%]
+tests/v2/test_ir.py::test_normalized_duplicates_have_one_closure PASSED  [ 48%]
+tests/v2/test_ir.py::test_normalized_origin PASSED                       [ 50%]
+tests/v2/test_ir.py::test_native_pdf PASSED                              [ 51%]
+tests/v2/test_ir.py::test_ocr_is_diagnostic_for_edits PASSED             [ 52%]
+tests/v2/test_ir.py::test_html_offline PASSED                            [ 54%]
+tests/v2/test_materialize.py::test_signed_replay_and_tamper PASSED       [ 55%]
+tests/v2/test_materialize.py::test_html_offline_roundtrip PASSED         [ 56%]
+tests/v2/test_numeric_replay.py::test_design_ranks_by_direct_summation PASSED [ 58%]
+tests/v2/test_numeric_replay.py::test_every_cutoff_matches_root_maxima_and_exact_tail PASSED [ 59%]
+tests/v2/test_numeric_replay.py::test_every_reported_count_matches_score_ledger PASSED [ 61%]
+tests/v2/test_observations.py::test_common_slices_and_packet_support PASSED [ 62%]
+tests/v2/test_observations.py::test_common_excess_and_ledger_failure PASSED [ 63%]
+tests/v2/test_replay.py::test_real_artifacts_and_signed_splits PASSED    [ 65%]
+tests/v2/test_replay.py::test_every_real_boundary_has_complete_gold_support PASSED [ 66%]
+tests/v2/test_replay.py::test_actual_exposure_ledgers_and_closed_gate PASSED [ 68%]
+tests/v2/test_replay.py::test_inconsistent_training_trace_is_rejected PASSED [ 69%]
+tests/v2/test_replay.py::test_special_literals_do_not_set_routes PASSED  [ 70%]
+tests/v2/test_risk.py::test_design[0.001-1-0-7780] PASSED                [ 72%]
+tests/v2/test_risk.py::test_design[0.005-35-27-1553] PASSED              [ 73%]
+tests/v2/test_risk.py::test_design[0.01-84-72-775] PASSED                [ 75%]
+tests/v2/test_risk.py::test_strict_ties_max_layout_and_whole_root PASSED [ 76%]
+tests/v2/test_risk.py::test_failure_mass PASSED                          [ 77%]
+tests/v2/test_risk.py::test_cross_fold_leak_rejected PASSED              [ 79%]
+tests/v2/test_risk.py::test_pooling_invariance_and_failure PASSED        [ 80%]
+tests/v2/test_risk.py::test_roc_integer_fractional_and_tied PASSED       [ 81%]
+tests/v2/test_risk.py::test_paired_bootstrap_determinism PASSED          [ 83%]
+tests/v2/test_schedule.py::test_literal_ids_and_complete_windows PASSED  [ 84%]
+tests/v2/test_schedule.py::test_order_and_exposure_integrity PASSED      [ 86%]
+tests/v2/test_schedule.py::test_one_round_train_only_mining PASSED       [ 87%]
+tests/v2/test_validation.py::test_calibration_choices_never_export_thresholds_to_roc PASSED [ 88%]
+tests/v2/test_validation.py::test_rank_diagnostic_matches_paired_cells PASSED [ 90%]
+tests/v2/test_validation.py::test_same_host_and_selector_tiebreak PASSED [ 91%]
+tests/v2/test_validation.py::test_multiple_missing_scoring_views_do_not_become_false_negatives_on_clean PASSED [ 93%]
+tests/v2/test_windows.py::test_support_on_two_sides PASSED               [ 94%]
+tests/v2/test_windows.py::test_local_completeness PASSED                 [ 95%]
+tests/v2/test_windows.py::test_distributed_bounded_and_replayable PASSED [ 97%]
+tests/v2/test_windows.py::test_authority_outside_content_and_limits PASSED [ 98%]
+tests/v2/test_windows.py::test_native_neighbors_and_shift PASSED         [100%]
+
+============================== warnings summary ===============================
+tests/v2/test_replay.py::test_special_literals_do_not_set_routes
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/v2/test_replay.py::test_special_literals_do_not_set_routes
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/v2/test_replay.py::test_special_literals_do_not_set_routes
+  <venv>\Lib\site-packages\transformers\convert_slow_tokenizer.py:566: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 72 passed, 3 warnings in 49.68s =======================

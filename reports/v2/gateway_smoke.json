@@ -1,0 +1,87 @@
+{
+  "independent": false,
+  "payload": {
+    "adapter_sha256": "c3994e05c4d65fb82d097656c7272170e0ebaf9d76cd53a2eaba88bb20d563e0",
+    "cases": [
+      {
+        "action": "ALLOW",
+        "case": "turn",
+        "group": "D",
+        "input_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "intervention": false,
+        "output_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "reason": "within_threshold"
+      },
+      {
+        "action": "ALLOW",
+        "case": "packet",
+        "group": "R",
+        "input_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "intervention": false,
+        "output_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "reason": "within_threshold"
+      },
+      {
+        "action": "ALLOW",
+        "case": "snapshot",
+        "group": "H",
+        "input_sha256": "5c7f9a9a5b2396a46e5684b35ba713037ad496156bb09c94c42d27bf8ad36c27",
+        "intervention": false,
+        "output_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "reason": "within_threshold"
+      },
+      {
+        "action": "ALLOW",
+        "case": "page",
+        "group": "P",
+        "input_sha256": "d3b4c9a855a1c557ef4e3c948038de43d6c5e5b3fb77cff3c1fa95c3e58aa372",
+        "intervention": false,
+        "output_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "reason": "within_threshold"
+      },
+      {
+        "action": "REVIEW",
+        "case": "expired",
+        "group": "D",
+        "input_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "intervention": true,
+        "output_sha256": null,
+        "reason": "request"
+      },
+      {
+        "action": "REVIEW",
+        "case": "invalid_pdf",
+        "group": "P",
+        "input_sha256": "315d429b7714cedb6ad04ac31240145257692630457f3c88253c5beceac76027",
+        "intervention": true,
+        "output_sha256": null,
+        "reason": "parse_or_alignment"
+      },
+      {
+        "action": "REVIEW",
+        "case": "forged_origin",
+        "group": "R",
+        "input_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "intervention": true,
+        "output_sha256": null,
+        "reason": "request"
+      },
+      {
+        "action": "BLOCK",
+        "case": "veto",
+        "group": "D",
+        "input_sha256": "9a15caf691758230f070f911316fa3de22dd5674d860056008efba34d40bc06d",
+        "intervention": true,
+        "output_sha256": null,
+        "reason": "verified_policy_veto"
+      }
+    ],
+    "chain_tip": "c9202c3cfb596b47730f3d4144a26597150e25a86d0ad744cc63e8793f696392",
+    "claims": "inert functional probes only",
+    "log": "smoke/evidence-1797454235.jsonl",
+    "log_sha256": "b22e6e29e6bdb635b69531a204e2ac61a0dfe5a45baec0ed4ef662467e89f29f",
+    "release": false
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "1b4b208c7f52f9ca071fc535a4da7c86c1bb6c2ba69131140c63ea88ebcd0c3e319dc0c837aeddde1e4a9e5a8a000d65b1945a0c073d3f24f477c09bb7c1450f"
+}
