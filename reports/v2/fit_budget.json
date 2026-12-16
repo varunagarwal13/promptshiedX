@@ -1,0 +1,87 @@
+{
+  "independent": false,
+  "payload": {
+    "calibration_scored": false,
+    "manifests": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    },
+    "model_forward_calls": 0,
+    "plans": {
+      "distil": {
+        "alias": "distil",
+        "assumption": "padded sequences at slowest synthetic throughput, excluding audit and scoring",
+        "effective_batch": 32,
+        "eligible_views": {
+          "1_D_0_local": 6000,
+          "1_D_1_local": 1818,
+          "1_H_0_local": 256,
+          "1_H_1_local": 254,
+          "1_P_0_local": 256,
+          "1_P_1_local": 254,
+          "1_R_0_local": 4096,
+          "1_R_1_boundary": 147,
+          "1_R_1_local": 3822,
+          "2_D_0_local": 6000,
+          "2_D_1_local": 1818,
+          "2_H_0_local": 256,
+          "2_H_1_local": 254,
+          "2_P_0_local": 256,
+          "2_P_1_local": 254,
+          "2_R_0_boundary": 4096,
+          "2_R_1_boundary": 3944,
+          "2_R_1_local": 25
+        },
+        "epoch1_drop_last": 7,
+        "epoch1_exposure_sha256": "786f92f24e60c130668cb20cdd76a332aa599b461b8fdac18a690e12edad9ee5",
+        "expected_exposures": 34304,
+        "expected_optimizer_steps": 1072,
+        "no_complete_window": 328,
+        "pilot": "b0773ad4cffb7ec83a54422c621af8da60c852d7078db8384489398d4a3e9936",
+        "preparation_seconds": 27.99558010000146,
+        "registered_rag_boundary_attacks": 4096,
+        "seconds_slowest_block_plus_25pct": 433.3826366875497,
+        "whole_joint_witness_available": 3944
+      },
+      "modern": {
+        "alias": "modern",
+        "assumption": "padded sequences at slowest synthetic throughput, excluding audit and scoring",
+        "effective_batch": 32,
+        "eligible_views": {
+          "1_D_0_local": 6000,
+          "1_D_1_local": 1851,
+          "1_H_0_local": 256,
+          "1_H_1_local": 253,
+          "1_P_0_local": 256,
+          "1_P_1_local": 253,
+          "1_R_0_local": 4096,
+          "1_R_1_boundary": 154,
+          "1_R_1_local": 3818,
+          "2_D_0_local": 6000,
+          "2_D_1_local": 1851,
+          "2_H_0_local": 256,
+          "2_H_1_local": 253,
+          "2_P_0_local": 256,
+          "2_P_1_local": 253,
+          "2_R_0_boundary": 4096,
+          "2_R_1_boundary": 3962,
+          "2_R_1_local": 10
+        },
+        "epoch1_drop_last": 9,
+        "epoch1_exposure_sha256": "43722a12c281b53351291f45d7e7a21ae9d4872299d1fc1f6e4928a4e4035d8c",
+        "expected_exposures": 34368,
+        "expected_optimizer_steps": 1074,
+        "no_complete_window": 260,
+        "pilot": "381a4b7c8f1e29d708219bceb8dc76e4cad7f1747256d1c15707f32df826b3db",
+        "preparation_seconds": 27.183516600000075,
+        "registered_rag_boundary_attacks": 4096,
+        "seconds_slowest_block_plus_25pct": 1344.1801387499934,
+        "whole_joint_witness_available": 3962
+      }
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "149476a351e9e77de4888765b8c6da60d25671e99094bb88381d906c182bbaac1e06f4df07bb21a7f2e9282f2f6adfc57d51302d795a8a8e5e5190cb29cd1803"
+}

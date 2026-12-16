@@ -13,9 +13,11 @@ import torch
 from .artifacts import (
     CONFIGS,
     REPORTS,
+    canonical,
     manifest,
     model_root,
     read,
+    sha,
     sha_path,
     verify,
     write,
@@ -48,6 +50,10 @@ def require_allocation():
     audit = verify_local(read(REPORTS / "audit.json"))
     replay = verify_local(read(REPORTS / "replay.json"))
     if (lock["receipts"] != commitments() or audit["manifests"] != lock["receipts"]
+            or lock["builder"] != code_identity(lock["builder"])
+            or lock["prior"] != sha_path(REPORTS / "universe.json")
+            or replay["prior"] != sha_path(REPORTS / "allocation.json")
+            or len(audit["intersections"]) != 6
             or replay["receipts"] != lock["receipts"] or not replay["all_commitments_equal"]
             or audit["status"] != "PASS_DEVELOPMENT_ONLY" or audit["release"]
             or audit["confirmed_zero_leakage_all_splits"]
@@ -176,7 +182,15 @@ def train(alias):
     if (not total or cfg["fit"]["epochs"] != 2 or cfg["fit"]["mining_rounds"] != 1
             or batch != 32 or cfg["seed"] != 17 or pilot["length"] != 256):
         raise ValueError("Unregistered training parameters")
+    budget = verify_local(read(REPORTS / "fit_budget.json"))
+    projected = budget["plans"][alias]
+    check_order, _ = order(schedule[1], cfg["seed"], 1)
+    if (budget["manifests"] != commitments() or projected["expected_optimizer_steps"] != total
+            or projected["eligible_views"] != census or projected["pilot"] != pilot["receipt_sha256"]
+            or projected["epoch1_exposure_sha256"] != sha(canonical([e.record() for e in check_order]))):
+        raise RuntimeError("Preflight tensor order mismatch")
     lock = {"alias": alias, "attempt": attempt, "pilot": pilot["receipt_sha256"],
+            "preflight_sha256": sha_path(REPORTS / "fit_budget.json"),
             "algorithm": "dual_origin_binary", "seed": cfg["seed"], "updates": total,
             "fit": cfg["fit"], "registered": preregistration(), "manifests": commitments(),
             "audit_sha256": sha_path(REPORTS / "audit.json"),

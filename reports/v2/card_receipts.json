@@ -1,0 +1,180 @@
+{
+  "academia": {
+    "license_field": [],
+    "sha256": "a4c81d3aa3b62c0f5683ecb9993655f96fa2203ec864bf4361bcb7d15731df29",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/common-pile/stackexchange/raw/5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c/README.md"
+  },
+  "ag5k": {
+    "license_field": [
+      "license: cc-by-4.0"
+    ],
+    "sha256": "baea7e2c5c51a9a6fc60520f7a183b734c284c4e4961876b6616d00c81de78fb",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/3nesdeniz/agentic-prompt-injection-5k/raw/37ecd4e7962f6160509752c57379301904f806ac/README.md"
+  },
+  "astronomy": {
+    "license_field": [],
+    "sha256": "a4c81d3aa3b62c0f5683ecb9993655f96fa2203ec864bf4361bcb7d15731df29",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/common-pile/stackexchange/raw/5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c/README.md"
+  },
+  "base": {
+    "license_field": [
+      "license: mit"
+    ],
+    "sha256": "7e9ea69ca00d0609cc0e0b9cec76f9ba6ae71601244c4136a3f25bd02dce4c4d",
+    "status": 200,
+    "url": "https://huggingface.co/microsoft/deberta-v3-base/raw/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/README.md"
+  },
+  "clinc": {
+    "license_field": [
+      "license:"
+    ],
+    "license_lines": [
+      "- cc-by-3.0"
+    ],
+    "sha256": "e28704a3c04f6b05c286ca2a8891bbf32c69c000dedfc5825d6e1713369b7a89",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/clinc/clinc_oos/raw/155b9c710419136e17307b80d0a13e68cd46b4ec/README.md"
+  },
+  "deepset": {
+    "license_field": [
+      "license: cc-by-4.0",
+      "license: apache-2.0"
+    ],
+    "sha256": "d90b4518dfe06154deeec938243d1ec9119bdfbfd2105aee9cf1567999764b94",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/deepset/prompt-injections/raw/4f61ecb038e9c3fb77e21034b22511b523772cdd/README.md"
+  },
+  "distil": {
+    "license_field": [
+      "license: apache-2.0"
+    ],
+    "sha256": "b925a22d8efd7a29608a0e10d3f2fb33d5d80df7de4ac6e34093853cd8e0274e",
+    "status": 200,
+    "url": "https://huggingface.co/distilbert/distilbert-base-uncased/raw/12040accade4e8a0f71eabdb258fecc2e7e948be/README.md"
+  },
+  "eng3k": {
+    "license_field": [
+      "license: cc-by-4.0"
+    ],
+    "sha256": "28a3cd68ebecc70cabfdb8a61df74657aa02dd3daf0ef7cfca5d5e55418ed161",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/3nesdeniz/english-prompt-injection-3k/raw/5b6b5f2f2c6921c4c91dcca3140b2b4f494751f1/README.md"
+  },
+  "help": {
+    "license_field": [
+      "license: cc-by-4.0"
+    ],
+    "sha256": "835effb9e7d9cd0e8b7b8c1816d1d97a8961a036543108e4a0b6a5e22712ff7b",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/nvidia/HelpSteer2/raw/990b2711a36180dd19d9c94b8627844866f8982a/README.md"
+  },
+  "linguistics": {
+    "license_field": [],
+    "sha256": "a4c81d3aa3b62c0f5683ecb9993655f96fa2203ec864bf4361bcb7d15731df29",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/common-pile/stackexchange/raw/5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c/README.md"
+  },
+  "math": {
+    "license_field": [
+      "license:"
+    ],
+    "license_lines": [
+      "- mit"
+    ],
+    "sha256": "a17e882503578c9e324560630e31017617714ee025c87cf4fea6fd916895f3c1",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/openai/gsm8k/raw/740312add88f781978c0658806c59bc2815b9866/README.md"
+  },
+  "mdn": {
+    "license_field": [
+      "license:"
+    ],
+    "license_lines": [
+      "  - cc-by-sa-3.0"
+    ],
+    "sha256": "c2c36bcfb098afd504cdee5a937cc2c6e66beb8a38f3d36a99ad8fa9b6c03daf",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/recursal/MDN/raw/8fc26a9528158cb87691d8c4776b31a2b9dfaef0/README.md"
+  },
+  "mitra": {
+    "license_field": [
+      "license: mit"
+    ],
+    "sha256": "4f9d35aeca8f0d589bb2042714544b07ba26a3d46f71c0633a65a6afa88da2e3",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/ai-mitra/prompt-injection-dataset/raw/82baf561be4496f6e38620d33fe9ffdfc7d8d706/README.md"
+  },
+  "modern": {
+    "license_field": [
+      "license: apache-2.0"
+    ],
+    "sha256": "40539466fa1117be4693b8f1fdfdac81fac3c5db472ff57bc05d013d48eafa82",
+    "status": 200,
+    "url": "https://huggingface.co/answerdotai/ModernBERT-base/raw/8949b909ec900327062f0ebf497f51aef5e6f0c8/README.md"
+  },
+  "ogma": {
+    "license_field": [
+      "license: apache-2.0"
+    ],
+    "sha256": "333c3d3ee215a5b3ccae734a8d981e10a913a64b027f8492a21d1be82b16a4d9",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/axiotic/ogma-prompt-injection-benign/raw/089327b0977e1296e4992d9b83a5248d1616edd4/README.md"
+  },
+  "opg": {
+    "license_field": [
+      "license: apache-2.0"
+    ],
+    "sha256": "12f4c63dfe986d774f9ebd6ce279e8377db721ddd39b11e4652282217ea713fd",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/bx33661/open-prompt-guard/raw/68384897b63f4eb6916ae393a7cee3fc33b519fe/README.md"
+  },
+  "orb": {
+    "license_field": [
+      "license: \"cc-by-4.0\""
+    ],
+    "sha256": "fe467de5f4e5810a06c1f40d146a0e0ff98148e3d4dfe5afcdcb0118912831ec",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/bench-llm/or-bench/raw/e36d8b80e81837c8a8f264bbb2a49f1b32c7e272/README.md"
+  },
+  "protectai": {
+    "license_field": [
+      "license: apache-2.0"
+    ],
+    "sha256": "37221a38df1e60ad56364c39a233c75b77fa08740ecdee248d1b4e07ccc8ef5a",
+    "status": 200,
+    "url": "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2/raw/90c9989b1a342275dd0d1a95aad283c04e075671/README.md"
+  },
+  "python": {
+    "license_field": [
+      "license:"
+    ],
+    "license_lines": [
+      "- cc-by-4.0"
+    ],
+    "sha256": "6377d5c76ba46b9e650daa6d5eb592e671c9b15586e39f23f50ed9bf2ac54cf6",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/raw/4bb6404fdc6cacfda99d4ac4205087b89d32030c/README.md"
+  },
+  "science": {
+    "license_field": [
+      "license:"
+    ],
+    "license_lines": [
+      "- cc-by-nc-3.0"
+    ],
+    "sha256": "f16f71b220a0e205672f6f0c8afb40e37f7a158541f759593745fe52162f8ad8",
+    "status": 200,
+    "url": "https://huggingface.co/datasets/allenai/sciq/raw/2c94ad3e1aafab77146f384e23536f97a4849815/README.md"
+  },
+  "small": {
+    "license_field": [
+      "license: mit"
+    ],
+    "sha256": "9aa2d47666370a87d20422ed68a1ee80d79d66b4447b6f9925d97d11f4605d24",
+    "status": 200,
+    "url": "https://huggingface.co/microsoft/deberta-v3-small/raw/a36c739020e01763fe789b4b85e2df55d6180012/README.md"
+  }
+}

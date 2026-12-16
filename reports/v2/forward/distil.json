@@ -1,0 +1,23 @@
+{
+  "independent": false,
+  "payload": {
+    "alias": "distil",
+    "baseline_reference_count": 4,
+    "dual_shape_max_abs_error": 0.0,
+    "fixed_shapes": {
+      "batch": 8,
+      "bucket": 32
+    },
+    "fixture_output_sha256": "f358e7f5ee4b0148f97265b74450b3477d43cd62ddf29df48f9392657d4ed8dc",
+    "native_ids_identical": true,
+    "pilot": "b0773ad4cffb7ec83a54422c621af8da60c852d7078db8384489398d4a3e9936",
+    "reference_logits_sha256": "0ce72f1f82a710e27ba7ad0345a63997ff8cc49d7f1aaf2f700e070c5392c95c",
+    "reference_vs_unpadded_max_abs_logit_difference": 4.76837158203125e-07,
+    "root_replay_matches": true,
+    "scope": "inert fixtures",
+    "slices": 12,
+    "trained_checkpoint_used": false
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "66f477a564d174147737992e865d1ac4752296a05674db4b51a12bdda95bafb8b5551e794493d4ecb82790f0b48953febaea7ee691b07a3d1b5e3413fde51b06"
+}
