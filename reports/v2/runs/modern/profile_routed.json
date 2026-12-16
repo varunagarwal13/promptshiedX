@@ -1,0 +1,161 @@
+{
+  "independent": false,
+  "payload": {
+    "alias": "modern",
+    "engine": {
+      "batched_calls": 56,
+      "inference_seconds": 28.39167730000372,
+      "requests": 3991,
+      "uncached": 3687,
+      "uncached_per_second": 129.86200008688874
+    },
+    "forecast_seconds": 2115.478072264629,
+    "frozen_reference": false,
+    "policy": {
+      "alias": "modern",
+      "code": {
+        "artifacts": "9a1df07b56e16643030b96c5aa4459717ac62f8b66b2c70000ffb0aef4aece23",
+        "backbone": "988ab467880ccc75d1b9080e5023938ba351188fb56f1a2f9311014f627b4405",
+        "gateway": "ac6658be5709b01ce32b9b02e03d00d371e34fb940d595d5dc292fc27a5bc253",
+        "inference": "dd45bf60ad5ad2695bf7b6c9408e4e1ece0f36a7cf17942aee2ad8e7372d19f0",
+        "ir": "6a6df047a191c1ace4583a568fef1c953c58fc7fe8734e94cd4908ba5b7aa585",
+        "native": "c5f8103de3253176468d4debbf8d8f32b2d6e038ec1d657d48bf4d795f5f80ae",
+        "observations": "f78d335d477a2e2c973bf0ca2416bdd2bed92a26ad5a4c41e5548ee6a3c789de",
+        "pdf": "73076a997985121c4aea883a6aa3647d50a6860a67424caaba47f504953b63f9",
+        "predict": "4d9209fdb3033d3a6288db508297781f0cf73fd71ca5a55f0d8c660321d6ce45",
+        "protocol": "ebd1231eedb33a7ffd55e943d8a8f3c8c2fbdbae53230be3107b0eafa19d5b47",
+        "render_cache": "f773660a5b428ea27234611f93ddcbde7a46101d9ef81ae5a0ba5b1e13222468",
+        "risk": "068376f7573c7381e74648718f79b18568bbbd7e7263b17e1aefddd40f69a8e7",
+        "scoring": "aececdd1d164131dd4b770a679be02eb7866aa0cffaee30161b7148ac0992a88",
+        "stack": "490f6db67f4d848da4f1760b7b4d92a18c4f87618065202975c18b2b23900fcd",
+        "static_html": "ac06686381a5e76166882f22856d1b526eb00e93dc7fea9658d8e1ea080740a1",
+        "windows": "d738110ba01bd00084bc33b930c57d87504b703514ac6e6fbac271e6dd1079a0"
+      },
+      "commitments": {
+        "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+        "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+        "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+        "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+      },
+      "environment": "2ab5e588a97fc06ecd0f0282bed2c54c70aab2e6e1030ce74afdeb26e7e9a8e3",
+      "reference_model": "9819ff7f8a817f2074cb2484d08e380eda0719c8fda5e8d246b3ec20fed26350",
+      "release": false,
+      "source_model": "21cdc69f377ed261f1735181064605540f08501f4bbae748c91a4dcbfa19a5b5",
+      "stack": "0350718daee9b3be42ca69ff07479ffd9d35c31da2d63daffbc0d8594be1900d",
+      "training": "455fa8bf9946320ecf9beff92fb95e7882cde5a043fd1f980237c08184b2c9a9"
+    },
+    "profiles": {
+      "D": {
+        "cache_read_s": 0.023978999997780193,
+        "counts": {
+          "aligned_atoms": 0,
+          "atoms": 292,
+          "distributed": 83,
+          "failed": 0,
+          "layout_scores": 256,
+          "local": 265,
+          "tokens": 9874
+        },
+        "folds": {
+          "val_fit": 60,
+          "val_select": 196
+        },
+        "forecast_12000_seconds_plus_25pct": 231.47893359379168,
+        "inference_s": 3.853165299999091,
+        "input_sha256": "ac9c6ddc883c9d0808d938c8fc281dddfed27e62dac47180991cca78f173126a",
+        "max_bytes": 4557,
+        "n": 256,
+        "parse_p95_s": 0.00019522499997037812,
+        "parse_s": 0.023978999997780193,
+        "requested": 368,
+        "seconds": 3.9505738000007113,
+        "uncached": 368
+      },
+      "H": {
+        "cache_read_s": 0.01749500000187254,
+        "counts": {
+          "aligned_atoms": 256,
+          "atoms": 256,
+          "boundary": 1,
+          "distributed": 15,
+          "failed": 0,
+          "layout_scores": 257,
+          "local": 259,
+          "tokens": 18546
+        },
+        "folds": {
+          "val_fit": 161,
+          "val_select": 95
+        },
+        "forecast_12000_seconds_plus_25pct": 386.14032421872224,
+        "inference_s": 3.2884099000002607,
+        "input_sha256": "adb03eedfaac38990cab6ac5031c02c39594c6083322dbfec504c8b96dfc21d4",
+        "max_bytes": 985,
+        "n": 256,
+        "parse_p95_s": 0.016135200000917393,
+        "parse_s": 3.1117717000015546,
+        "requested": 293,
+        "seconds": 3.4958514999998442,
+        "uncached": 274
+      },
+      "P": {
+        "cache_read_s": 0.35150659999999334,
+        "counts": {
+          "aligned_atoms": 999,
+          "atoms": 999,
+          "boundary": 1,
+          "distributed": 19,
+          "failed": 0,
+          "layout_scores": 257,
+          "local": 259,
+          "tokens": 19497
+        },
+        "folds": {
+          "val_fit": 180,
+          "val_select": 76
+        },
+        "forecast_12000_seconds_plus_25pct": 420.18015234273065,
+        "inference_s": 3.4241712000002735,
+        "input_sha256": "ffaae770e60b07811f82c7cfa60cfe07afb93d7e8eda87b83bcae0c272c22847",
+        "max_bytes": 985,
+        "n": 256,
+        "parse_p95_s": 0.02246480000030715,
+        "parse_s": 3.541597199982789,
+        "requested": 305,
+        "seconds": 3.9809839999998076,
+        "uncached": 295
+      },
+      "R": {
+        "cache_read_s": 0.052750400005606934,
+        "counts": {
+          "aligned_atoms": 512,
+          "atoms": 512,
+          "boundary": 573,
+          "distributed": 606,
+          "failed": 0,
+          "layout_scores": 823,
+          "local": 1420,
+          "tokens": 69992
+        },
+        "folds": {
+          "val_fit": 40,
+          "val_select": 216
+        },
+        "forecast_12000_seconds_plus_25pct": 1077.6786621093847,
+        "inference_s": 17.825930900004096,
+        "input_sha256": "361833c3937a8d543366d030126ab058c99673787a5d9cb477c985715ccc7636",
+        "max_bytes": 4870,
+        "n": 256,
+        "parse_p95_s": 0.0003965249993598263,
+        "parse_s": 0.052750400005606934,
+        "requested": 3025,
+        "seconds": 18.392382500000167,
+        "uncached": 2750
+      }
+    },
+    "release": false,
+    "scope": "dev scoring and parsing only, without any generation, tools or edits"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "75562edb131d5adc48ba7212a29d8301318815055c4a4f764d80b1c553ba2b19db2b9352a9e747e25d4a8b970b3091c4eccf2520e7bda0855852c41ebce79802"
+}

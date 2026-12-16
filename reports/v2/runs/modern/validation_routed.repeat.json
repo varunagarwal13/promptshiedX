@@ -1,0 +1,12 @@
+{
+  "independent": false,
+  "payload": {
+    "identical": true,
+    "observations": 21394,
+    "prior": "db5770fed5f259aff345e52bf71d68858c87d0e85b94196c4221f33e10556e9f",
+    "scope": "recomputed_validation_only",
+    "sha256": "77f2c235673c979372ed4485f18a21fe09da41e67c28ebc714c1150497868a3a"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "7b9b25b0327e175c19e58137d1fe234343bae7dc8ad95e809d43dfe6585062c835c1e40b5103a58780c9d14f781d07a7b6382e27db01087e1439b43483e7db0e"
+}
