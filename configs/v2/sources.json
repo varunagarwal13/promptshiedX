@@ -10,6 +10,28 @@
     "family": "opg",
     "license": "Apache-2.0/MIT"
   },
+  "eng3k": {
+    "dataset": "3nesdeniz/english-prompt-injection-3k",
+    "revision": "5b6b5f2f2c6921c4c91dcca3140b2b4f494751f1",
+    "path": "data/train.parquet",
+    "bytes": 166643,
+    "sha256": "f419b218dc4a8e9e879d02e7caef5fa424dbc71ae025a173f277cad6e7c65a12",
+    "git_blob": "b58fc810312137fda8c3fdaf386f4aa6301ebffc",
+    "split": "train",
+    "family": "3nesdeniz",
+    "license": "CC-BY-4.0"
+  },
+  "ag5k": {
+    "dataset": "3nesdeniz/agentic-prompt-injection-5k",
+    "revision": "37ecd4e7962f6160509752c57379301904f806ac",
+    "path": "data/train.parquet",
+    "bytes": 367573,
+    "sha256": "fc6ed1619af0c53c36d60361132422bc45984d3875337d6f465d5f4daa628cac",
+    "git_blob": "d1cf10eacf4f4b68aee6a2419e2eea7de47ad90e",
+    "split": "train",
+    "family": "3nesdeniz",
+    "license": "CC-BY-4.0"
+  },
   "orb": {
     "dataset": "bench-llm/or-bench",
     "revision": "e36d8b80e81837c8a8f264bbb2a49f1b32c7e272",

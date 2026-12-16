@@ -79,6 +79,7 @@ def preregistration() -> dict:
     locks = sorted(CONFIGS.glob("*"))
     files = {p.name: sha_path(p) for p in locks if p.is_file()}
     files["REGISTRATION.md"] = sha_path(REPORTS / "REGISTRATION.md")
+    files["AMENDMENT.md"] = sha_path(REPORTS / "AMENDMENT.md")
     return {"protocol": PREFIX, "files": files, "sha256": sha(canonical(files))}
 
 

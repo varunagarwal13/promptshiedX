@@ -1,0 +1,7 @@
+# Phase 2 engineering supply amendment
+
+After acquisition of the initial inputs and before any fit, inference on study data, or split construction, the initial English single-turn OpenPromptGuard direct stream contained 467 complete positive items at 192 ModernBERT content tokens. The published corpus has a substantial long tail. Do not crop positive labels to fit.
+
+Add two training files from one publisher, [English 3k](https://huggingface.co/datasets/3nesdeniz/english-prompt-injection-3k/blob/5b6b5f2f2c6921c4c91dcca3140b2b4f494751f1/README.md) and [Agentic 5k](https://huggingface.co/datasets/3nesdeniz/agentic-prompt-injection-5k/blob/37ecd4e7962f6160509752c57379301904f806ac/README.md), to Train only. Both describe template-generated detectors' training data and use binary injection labels. Treat them as the same upstream series. Keep the positive cap, preserve benign controls, and retain source and row attribution. Their presence limits the deployment interpretation of comparisons against other synthetic data. No other partition, threshold, retry limit, alpha, claim or gate changes.
+
+The first source receipt is preserved in `sources_initial.json`. Sign the revised source list before optimization. Candidate supply may exceed the requested counts for deterministic attrition and capacity planning. Take every eligible independent proxy root up to each allocation cap using hash priority. Keep a separate exclusion reason for cap overflow. No model score is used in selection.
