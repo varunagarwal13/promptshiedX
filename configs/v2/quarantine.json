@@ -1,0 +1,20 @@
+{
+  "phase": 2,
+  "status": "unprovisioned_and_closed",
+  "holdout_read": false,
+  "inference_allowed": false,
+  "reason": "No independent confirmation or external split proof in the engineering study.",
+  "reserved": [
+    "historical_all_test_and_format_suites",
+    "future_direct_turns",
+    "future_plain_rag",
+    "future_native_pdf_ocr",
+    "future_static_html",
+    "authority_pairs",
+    "field_shift",
+    "independent_tool_families",
+    "AgentDojo",
+    "InjecAgent"
+  ],
+  "required_external_proof": "signed component and content-intersection attestations bound to exact development manifests"
+}

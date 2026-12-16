@@ -1,0 +1,23 @@
+{
+  "seed": 17,
+  "length": 256,
+  "warmup": 32,
+  "measured": 256,
+  "seconds": 60,
+  "inference_seconds": 12,
+  "fp16_check_steps": 12,
+  "minimum_seq_s": 24,
+  "peak_gpu_MiB": 6600,
+  "peak_ram_GiB": 10,
+  "eff_batch": 32,
+  "block": 32,
+  "backbone_priority": [
+    "modern",
+    "base",
+    "small",
+    "distil"
+  ],
+  "precision": "bf16",
+  "step_lr": 0.00002,
+  "bf16_first": true
+}

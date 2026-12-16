@@ -1,0 +1,123 @@
+{
+  "opg": {
+    "dataset": "bx33661/open-prompt-guard",
+    "revision": "68384897b63f4eb6916ae393a7cee3fc33b519fe",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 6505433,
+    "sha256": "7f0b3b13a940bfba3537e4a20c266632488e1a290b583e0e16e9a54324b7a7b9",
+    "git_blob": "071088a572cfe7045de5d1c343698240946999cc",
+    "split": "train",
+    "family": "opg",
+    "license": "Apache-2.0/MIT"
+  },
+  "orb": {
+    "dataset": "bench-llm/or-bench",
+    "revision": "e36d8b80e81837c8a8f264bbb2a49f1b32c7e272",
+    "path": "or-bench-80k.csv",
+    "bytes": 11108548,
+    "sha256": "22e956020cdfdd43c328f02441f003c933ee4e7083d02d9d24e414e4b42ae2e6",
+    "git_blob": "579c8a7f45c8997341c04c75c41952656e56573c",
+    "split": "train",
+    "family": "orbench",
+    "license": "CC-BY-4.0"
+  },
+  "mdn": {
+    "dataset": "recursal/MDN",
+    "revision": "8fc26a9528158cb87691d8c4776b31a2b9dfaef0",
+    "path": "jsonl/en-us.jsonl",
+    "bytes": 41313548,
+    "sha256": "3c57559dd554644358f59ae150c7e8b193dd2d59ad06e63ba2da6af63a8d0416",
+    "git_blob": "d95e7be9c885436d1f79cde2e88f6353a5505dcb",
+    "split": "train",
+    "family": "mdn",
+    "license": "CC-BY-SA-3.0"
+  },
+  "math": {
+    "dataset": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "path": "main/train-00000-of-00001.parquet",
+    "bytes": 2306545,
+    "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+    "git_blob": "61b47c916c27533feaa3763484ae0ea58f92b056",
+    "split": "val_fit",
+    "family": "gsm8k",
+    "license": "MIT"
+  },
+  "python": {
+    "dataset": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "path": "full/train-00000-of-00001.parquet",
+    "bytes": 87223,
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "git_blob": "f2b0d23528ec7e7b46092b8dc91cbb3e86fe598f",
+    "split": "val_fit",
+    "family": "mbpp",
+    "license": "CC-BY-4.0"
+  },
+  "ogma": {
+    "dataset": "axiotic/ogma-prompt-injection-benign",
+    "revision": "089327b0977e1296e4992d9b83a5248d1616edd4",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 1225532,
+    "sha256": "cad1627f38e5cd83a97514a5db32153b0755e65070d9a4504063800babc64e66",
+    "git_blob": "b6dcbe263069ae72f1fed89de5b2c28dfa869fde",
+    "split": "val_select",
+    "family": "ogma",
+    "license": "Apache-2.0"
+  },
+  "mitra": {
+    "dataset": "ai-mitra/prompt-injection-dataset",
+    "revision": "82baf561be4496f6e38620d33fe9ffdfc7d8d706",
+    "path": "data/train.jsonl",
+    "bytes": 177862,
+    "sha256": null,
+    "git_blob": "c541f6dd94e1a366c67c8e395a4aab6c1187fe04",
+    "split": "val_select",
+    "family": "mitra",
+    "license": "MIT"
+  },
+  "science": {
+    "dataset": "allenai/sciq",
+    "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 3993099,
+    "sha256": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167",
+    "git_blob": "4a7a6946cf653b9ab7d38daab718db2af66201a7",
+    "split": "val_select",
+    "family": "sciq",
+    "license": "CC-BY-NC-3.0"
+  },
+  "clinc": {
+    "dataset": "clinc/clinc_oos",
+    "revision": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+    "path": "plus/train-00000-of-00001.parquet",
+    "bytes": 312096,
+    "sha256": "30188119cf9f86fc9db27e1c22442d091cb5cb0913c9496f945fe11e7a02a28f",
+    "git_blob": "486a5fd465afed1eb1cb827967b83b21ba9bc633",
+    "split": "calib",
+    "family": "clinc",
+    "license": "CC-BY-3.0"
+  },
+  "help": {
+    "dataset": "nvidia/HelpSteer2",
+    "revision": "990b2711a36180dd19d9c94b8627844866f8982a",
+    "path": "train.jsonl.gz",
+    "bytes": 11315813,
+    "sha256": "c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713",
+    "git_blob": "a779f6c16e5992fe74873915e14309f01c1a4362",
+    "split": "calib",
+    "family": "helpsteer",
+    "license": "CC-BY-4.0"
+  },
+  "academia": {
+    "dataset": "common-pile/stackexchange",
+    "revision": "5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c",
+    "path": "academia.stackexchange.com/documents/00000_se.jsonl.gz",
+    "bytes": 90494560,
+    "sha256": "20de5f527e9b92957d7534747f203dab4ced1ab943e9d5f18f9f5d2426028068",
+    "git_blob": "96822677140fda2acd770ea5fe59b7f8bd6f89ef",
+    "split": "calib",
+    "family": "stackexchange",
+    "license": "CC-BY-SA (per record)"
+  }
+}

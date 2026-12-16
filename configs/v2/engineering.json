@@ -1,0 +1,98 @@
+{
+  "protocol": "engineering-1",
+  "phase": 2,
+  "seed": 17,
+  "release_permitted": false,
+  "allowed_folds": [
+    "train",
+    "val_fit",
+    "val_select",
+    "calib"
+  ],
+  "assignment": [
+    "train",
+    "val_fit",
+    "val_select",
+    "calib"
+  ],
+  "groups": [
+    "D",
+    "R",
+    "P",
+    "H"
+  ],
+  "alpha": [
+    0.001,
+    0.005,
+    0.01
+  ],
+  "familywise_delta": 0.05,
+  "cells": 120,
+  "roc_caps": [
+    0.0002,
+    0.001,
+    0.005
+  ],
+  "window": 192,
+  "hop": 96,
+  "context": 48,
+  "meta": 16,
+  "max_content_tokens": 8192,
+  "token_budget": 256,
+  "max_segments": 64,
+  "max_bytes": 10485760,
+  "max_pages": 20,
+  "max_nodes": 50000,
+  "max_pixels": 100000000,
+  "minhash": {
+    "permutations": 256,
+    "bands": 32,
+    "jaccard": 0.8,
+    "containment": 0.9,
+    "edit": 0.85,
+    "seed": 17
+  },
+  "fit": {
+    "epochs": 2,
+    "micro": 4,
+    "accum": 8,
+    "base_lr": 0.00002,
+    "warmup_limit": 128,
+    "decay": 0.01,
+    "clip": 1,
+    "negative_weight": 1,
+    "mining_rounds": 1,
+    "validation_attempts": 2
+  },
+  "targets": {
+    "train_direct_negative": 6000,
+    "train_rag_negative": 4096,
+    "train_positive_cap": 4096,
+    "fit_prompt": 1500,
+    "fit_rag": 1024,
+    "val_direct": 5000,
+    "val_rag": 6000,
+    "val_positive_cap": 1000,
+    "val_native_per_label": 64,
+    "cal_per_group": 12000
+  },
+  "envelope": {
+    "layouts": [
+      "original",
+      "shift48",
+      "shift96",
+      "grid192"
+    ],
+    "tau": 1,
+    "logit_clip": 12
+  },
+  "calibration_tier": 0.005,
+  "bench": {
+    "min_direct": 1000,
+    "min_clean_rag": 5000,
+    "min_rag_attack": 100,
+    "doc_fpr_max": 0.01,
+    "doc_allow_delta": 0.002,
+    "paired_bootstrap": 10000
+  }
+}

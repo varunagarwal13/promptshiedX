@@ -1,2 +1,7 @@
 # model folders must stay byte-identical (manifest SHA-256 integrity check): no line-ending conversion
 app/modules/weights/** -text
+psxv2/** text eol=lf
+tests/v2/** text eol=lf
+reports/v2/** text eol=lf
+configs/v2/** text eol=lf
+ARCHITECTURE_CHANGELOG.md text eol=lf
