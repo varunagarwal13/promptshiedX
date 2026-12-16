@@ -1,0 +1,127 @@
+{
+  "independent": false,
+  "payload": {
+    "alias": "distil",
+    "attempt": 2,
+    "checkpoint": {
+      "config.json": "d19d7060ba6b7932c387dd1e58bfc8340a45c0e84e0c215051b5baa019fd4114",
+      "model.safetensors": "fdae7e6e9797bda01e3dc0480de3a73e97487fbb2aa76fac6b38fd6ecc3a7d18"
+    },
+    "epochs": [
+      {
+        "by_route": {
+          "D_0": 5997,
+          "D_1": 1817,
+          "H_0": 256,
+          "H_1": 254,
+          "P_0": 254,
+          "P_1": 254,
+          "R_0": 4096,
+          "R_1": 3968
+        },
+        "effective_replays": 0,
+        "examples": 16896,
+        "max_gradient_norm": 20.211965560913086,
+        "max_loss": 0.7303466796875,
+        "mean_loss": 0.1909083299564593,
+        "min_loss": 0.0034977197647094727,
+        "seconds": 151.547464700001,
+        "seq_per_s": 111.48982289770954,
+        "updates": 528
+      },
+      {
+        "by_route": {
+          "D_0": 6254,
+          "D_1": 1818,
+          "H_0": 256,
+          "H_1": 254,
+          "P_0": 256,
+          "P_1": 254,
+          "R_0": 4350,
+          "R_1": 3966
+        },
+        "effective_replays": 512,
+        "examples": 17408,
+        "max_gradient_norm": 31.010234832763672,
+        "max_loss": 0.29242467880249023,
+        "mean_loss": 0.02161036848145373,
+        "min_loss": 0.0011220574378967285,
+        "seconds": 153.9918527000009,
+        "seq_per_s": 113.04494163021327,
+        "updates": 544
+      }
+    ],
+    "finished": true,
+    "logs": {
+      "exposures_1.jsonl": {
+        "count": 16896,
+        "sha256": "7eebc8887b7f59a4283ee7b81d7d5e534ac513d66b11b25c9a8086b06bf50138"
+      },
+      "exposures_2.jsonl": {
+        "count": 17408,
+        "sha256": "0f19425c6167b058241b3d7428c101db92ea8a37109256ba7d5a108b43a8d726"
+      },
+      "mining.jsonl": {
+        "count": 2520,
+        "sha256": "9213ecaa5f5754f2e92ed6c7822c842e15a82b48d85d10ecc7507ec2d9b33415"
+      },
+      "replays.jsonl": {
+        "count": 512,
+        "sha256": "6dd514b3934905e7ec1566204f9f2f3990eb061772710dc509db3187c3c9596f"
+      },
+      "skipped.jsonl": {
+        "count": 342,
+        "sha256": "24059ca5b5785d9f8b94ab76b154f78927938357482e51167c3591a0176570c3"
+      },
+      "steps_1.jsonl": {
+        "count": 528,
+        "sha256": "aaf242c17cdadb0d04f6783cbeea8da57271f2cbe3f61c3ee24f2e403e6f593b"
+      },
+      "steps_2.jsonl": {
+        "count": 544,
+        "sha256": "89c7f05576d19f39f636aac5ea4ab0f63910093bc61b32fa5c141d0248aa0c20"
+      }
+    },
+    "mining": {
+      "destination": "train",
+      "groups": {
+        "D": {
+          "candidates": 6000,
+          "queries": 128,
+          "query_ids_sha256": "dc22745d29911929938efc7b0672d5f39f77a4098589d3afa16e13d4dbe81eda",
+          "query_scores_sha256": "6fae48f873c7c5687f01d6bdafd41ad4a505b76c9540b69188e9a8beb26cd645",
+          "replays": 256,
+          "train_ids_sha256": "7375b62f466342a6e63505572b6a9b87724cf4f5da1d4a0d04c5b445e25d638a"
+        },
+        "R": {
+          "candidates": 4096,
+          "queries": 128,
+          "query_ids_sha256": "8f523395de90b4bc80faf1acf05602fcb12ab135f48001b4ccdd26f91eb7f0d4",
+          "query_scores_sha256": "7e80416f96192334c440e6bc4ca8b8ade9b0b8c0ddb45cea12aeaa4ad6aecbed",
+          "replays": 256,
+          "train_ids_sha256": "741d7e3c9ecfa8f787fccbb84cb83089bb9f5db183b5e3c7eba69962ed8dac9c"
+        }
+      },
+      "inference": {
+        "batched_calls": 80,
+        "inference_seconds": 10.518270000004122,
+        "requests": 4718,
+        "uncached": 4717,
+        "uncached_per_second": 448.457778702976
+      },
+      "rounds": 1,
+      "seconds": 15.58042099999875,
+      "source": "val_fit"
+    },
+    "peak_gpu_allocated_MiB": 1415.30810546875,
+    "peak_gpu_reserved_MiB": 1534.0,
+    "peak_process_GiB": 2.3146095275878906,
+    "prior": "42664db57c6f58aaa2c68502f6ce041e806c2f13db0514fb806a9b5cdd9fea45",
+    "release": false,
+    "seconds": 361.61794419999933,
+    "skipped_updates": 0,
+    "updates": 1072
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "498a4ffcc08198b59acaef34f6ce35862f31d4b17fbd76ae224d12b8ed5059163d63d45f0a8f202235da36b3166b6b9d01b2cecb4d7e06e1ccf15e9f3efaa60c"
+}
