@@ -108,16 +108,16 @@ def active_units(scan, threshold):
             weight = math.exp(c.u - largest) / z
             for unit in units:
                 rank[unit] = max(rank.get(unit, 0.), weight)
-            # Require at least one mapped unit from each side of a proposed joint witness.
+            # Retain the full closure of every proposed joint witness, including
+            # parts which cannot be edited safely. Oversized sets require review.
             if len(c.window.parts) > 1:
-                required.append(tuple(frozenset(a.equivalent for a in doc.overlapping((part.bounds,)))
-                                      for part in c.window.parts))
+                required.append(units)
     choices = sorted((u for u in rank if all(a.reversible for a in aliases[u])),
                      key=lambda u: (-rank[u], min(a.aid for a in aliases[u])))[:6]
     trials = []
     for n in range(1, min(3, len(choices)) + 1):
         for units in combinations(choices, n):
-            if any(not all(piece.intersection(units) for piece in joint) for joint in required):
+            if any(not joint.issubset(units) for joint in required):
                 continue
             size = sum(a.byte_end - a.byte_start for u in units for a in aliases[u])
             trials.append((size, n, tuple(sorted(min(a.aid for a in aliases[u]) for u in units))))

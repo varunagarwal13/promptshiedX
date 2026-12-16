@@ -1,0 +1,71 @@
+{
+  "accumulation": 8,
+  "alias": "distil",
+  "block_rates": [
+    107.7216351340457,
+    115.52884592821002,
+    111.87824552754688,
+    98.94258876576693,
+    114.15599561727046,
+    123.75742529446286,
+    126.29547677807788,
+    126.06137460522305
+  ],
+  "device": {
+    "available": true,
+    "bf16_supported": true,
+    "capability": [
+      12,
+      0
+    ],
+    "compiled_archs": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "runtime": "12.8",
+    "torch": "2.11.0+cu128",
+    "total_MiB": 8150.5625
+  },
+  "effective_batch": 32,
+  "gate_passed": true,
+  "gradient_checkpointing": false,
+  "inference_examples": 5664,
+  "inference_seconds": 12.066947699999218,
+  "inference_sequences_per_s": 469.3813332762159,
+  "input_sha256": "5ffe45b231ab8166e22d0d077f3241f2832e784618989a143798e642cc8dffd5",
+  "length": 256,
+  "max_grad_norm": 30.216646194458008,
+  "max_loss": 0.691162109375,
+  "microbatch": 4,
+  "min_loss": 0.0005810260772705078,
+  "model_lock_sha256": "755c3086af7c830f89d53159672aa66c0514bde946d111107b8384aceb939fcd",
+  "model_receipt_sha256": "63ddaa024a4516ec572c52b160db2e68eac7548e6f588e056b32d49872fff834",
+  "parameters": 66956548,
+  "peak_gpu_allocated_MiB": 1624.3544921875,
+  "peak_gpu_reserved_MiB": 1730.0,
+  "peak_process_GiB": 3.1551246643066406,
+  "pilot_config_sha256": "1dba135d89838f309588e01bc2ce236af61c25750f856b11e900576efd6c2f45",
+  "precision": "bf16",
+  "probe": false,
+  "python": "3.11.7",
+  "restore": {
+    "matches": true,
+    "next_step_loss": 0.0005810260772705078,
+    "original_loss": 0.0005810260772705078,
+    "state_sha256": "41a103c1e68194b552e70d9a04228fd72155a90972cec8b50dcb8827c274888f"
+  },
+  "seconds_at_393216_examples_plus_25pct": 4967.729328000569,
+  "skipped_updates": 0,
+  "stable": true,
+  "timed_train_seconds": 71.3476628999997,
+  "timed_updates": 256,
+  "torch_threads": 4,
+  "train_sequences_per_s": 114.81805664022716,
+  "warmup_seconds": 9.304777100000138,
+  "warmup_updates": 32
+}

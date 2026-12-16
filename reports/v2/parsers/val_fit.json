@@ -1,0 +1,65 @@
+{
+  "independent": false,
+  "payload": {
+    "components": {
+      "ir": "6a6df047a191c1ace4583a568fef1c953c58fc7fe8734e94cd4908ba5b7aa585",
+      "native": "c5f8103de3253176468d4debbf8d8f32b2d6e038ec1d657d48bf4d795f5f80ae",
+      "pdf": "73076a997985121c4aea883a6aa3647d50a6860a67424caaba47f504953b63f9",
+      "render_cache": "f773660a5b428ea27234611f93ddcbde7a46101d9ef81ae5a0ba5b1e13222468",
+      "static_html": "ac06686381a5e76166882f22856d1b526eb00e93dc7fea9658d8e1ea080740a1"
+    },
+    "counts": {
+      "H_atoms": 260,
+      "H_parsed": 260,
+      "H_unmapped": 0,
+      "P_atoms": 942,
+      "P_parsed": 260,
+      "P_unmapped": 0
+    },
+    "failures": {},
+    "fold": "val_fit",
+    "index_sha256": "cd0a11f63c4f8bb42bf18aa86a0b97634b42b5cbf51eba54e85cba4f2ecdc68c",
+    "ir_sha256": "9989bb91386c967d68d5140eddeef2f2ae5d4010dd2069001eef708c738d1e0c",
+    "manifest": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+    "parser": {
+      "browser_sha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4",
+      "chromium_sandbox": true,
+      "environment_sha256": "2ab5e588a97fc06ecd0f0282bed2c54c70aab2e6e1030ce74afdeb26e7e9a8e3",
+      "libxml": [
+        2,
+        11,
+        9
+      ],
+      "network": false,
+      "ocr_models": {
+        "ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+        "ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+        "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      },
+      "pymupdf": "1.27.2",
+      "scripts": false,
+      "version": "159.0.8154.59",
+      "viewport": [
+        1366,
+        768
+      ]
+    },
+    "timings": {
+      "H": {
+        "median_s": 0.011513699999341043,
+        "n": 260,
+        "p95_s": 0.01484704499953295,
+        "seconds": 3.0721977000121115
+      },
+      "P": {
+        "median_s": 0.01131104999967647,
+        "n": 260,
+        "p95_s": 0.01986767999906078,
+        "seconds": 3.225809699983074
+      }
+    },
+    "wall_seconds": 7.427041400000235
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "dac15d3f61e2a3693de895a173818e137b602bf4b3869396f51b8c28bab1754e96e32c7fcec8245dfd7feea674cae865a87004027b65070304d5961900e45b04"
+}

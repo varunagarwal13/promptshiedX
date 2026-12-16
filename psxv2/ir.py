@@ -20,6 +20,13 @@ MAX_BYTES = 10 * 1024 * 1024
 MAX_CHUNKS = 64
 
 
+def alias_view(text):
+    """Compare normalized consumers without changing the authorized byte view."""
+    cleaned = (ch for ch in unicodedata.normalize("NFKC", text)
+               if unicodedata.category(ch) not in {"Cf", "Cs"})
+    return " ".join("".join(cleaned).casefold().split())
+
+
 @dataclass(frozen=True)
 class Atom:
     aid: str
@@ -126,7 +133,7 @@ class Builder:
         self.atoms.append(Atom(aid, start, end, byte_start, byte_end, digest, native,
                                visibility, tuple(sorted(set(reasons))),
                                bool(reversible and consume), consume,
-                               equivalent or sha(" ".join(text.casefold().split()))))
+                               equivalent or sha(alias_view(text))))
 
     def finish(self, cuts=()):
         return Document(self.group, self.raw, "".join(self.chunks), tuple(self.atoms),
@@ -187,9 +194,9 @@ def scoped_edit(doc: Document, aids: set[str], facts: tuple[str, ...]) -> tuple[
         content = content[:a.start] + replacement + content[a.end:]
     if any(content.count(f) != 1 for f in facts):
         raise ValueError("Required fact was changed")
-    normalized = " ".join(content.casefold().split())
+    normalized = alias_view(content)
     for a in closure:
-        witness = " ".join(doc.text[a.start:a.end].casefold().split())
+        witness = alias_view(doc.text[a.start:a.end])
         if not witness or witness in normalized:
             raise ValueError("Residual or empty witness")
     # The raw intervals in the reparsed projection address the derived bytes.

@@ -1,0 +1,277 @@
+{
+  "independent": false,
+  "payload": {
+    "builder": {
+      "allocation": "9c7983abd3471585d6a86a19a22195fc80cfde0b2bc61113b5b3906085b3cdf4",
+      "artifacts": "9a1df07b56e16643030b96c5aa4459717ac62f8b66b2c70000ffb0aef4aece23",
+      "audit": "c0fde159b33ec33ef792162bf776909022fd8d940cdd7bb5e65dff78146c8a14",
+      "dataset": "0d70379e558f9143b437e0fc9e5f12f51b6a112563f2056f0bb2dbc3afd62ec4",
+      "ledger": "f63c66a8c30b5b36560c34bd5570367fff6489cb735957b93c1213697e6db190",
+      "native": "c5f8103de3253176468d4debbf8d8f32b2d6e038ec1d657d48bf4d795f5f80ae",
+      "protocol": "ebd1231eedb33a7ffd55e943d8a8f3c8c2fbdbae53230be3107b0eafa19d5b47",
+      "public_data": "e3aebf9294af5cfbe213e66c3b7bf7d27d6dfa008bdfdddc5d4af160a9974d06",
+      "screen": "d8c604e13e471080ba23a65ad59f0027092e17ef97262a316e2159fd94f53090",
+      "windows": "d738110ba01bd00084bc33b930c57d87504b703514ac6e6fbac271e6dd1079a0"
+    },
+    "checks": {
+      "calib": {
+        "char_exact_candidates": 10077,
+        "char_fallback_hit": 132,
+        "char_lsh_candidates": 22,
+        "char_minhash_hit": 4,
+        "distinct_views": 100798,
+        "excluded_rows": 167,
+        "input_rows": 57598,
+        "kept_rows": 57431,
+        "largest_intersection": 87,
+        "max_view_containment": 0.9775280898876404,
+        "repeated_8gram_conflicts": 37,
+        "rows_eight": 32,
+        "rows_exact": 1,
+        "rows_near_char": 131,
+        "rows_near_word": 13,
+        "rows_normalized": 1,
+        "rows_short": 6,
+        "rows_token": 2,
+        "shared_8gram_occurrences": 261,
+        "word_exact_candidates": 3450,
+        "word_fallback_hit": 13,
+        "word_lsh_candidates": 18
+      },
+      "train": {
+        "distinct_views": 44365,
+        "input_rows": 18986,
+        "kept_rows": 18986
+      },
+      "val_fit": {
+        "char_exact_candidates": 582,
+        "char_fallback_hit": 2,
+        "char_lsh_candidates": 0,
+        "distinct_views": 6199,
+        "excluded_rows": 6,
+        "input_rows": 3452,
+        "kept_rows": 3446,
+        "rows_near_char": 6,
+        "word_exact_candidates": 132,
+        "word_lsh_candidates": 0
+      },
+      "val_select": {
+        "char_exact_candidates": 1231,
+        "char_fallback_hit": 8,
+        "char_lsh_candidates": 1,
+        "distinct_views": 29944,
+        "excluded_rows": 114,
+        "input_rows": 13836,
+        "kept_rows": 13722,
+        "largest_intersection": 2,
+        "max_view_containment": 0.09090909090909091,
+        "repeated_8gram_conflicts": 74,
+        "rows_eight": 94,
+        "rows_near_char": 20,
+        "shared_8gram_occurrences": 146,
+        "word_exact_candidates": 426,
+        "word_lsh_candidates": 0
+      }
+    },
+    "exclusions": {
+      "by_source": {
+        "academia": {
+          "capacity": 4494,
+          "eight": 5,
+          "excluded_mid": 4510,
+          "near_char": 11
+        },
+        "astronomy": {
+          "capacity": 1593,
+          "eight": 12,
+          "excluded_mid": 1608,
+          "near_char": 3
+        },
+        "clinc": {
+          "capacity": 1113,
+          "excluded_mid": 652,
+          "excluded_short": 543,
+          "near_char": 81,
+          "near_word": 9,
+          "short": 2
+        },
+        "deepset": {
+          "excluded_mid": 4,
+          "excluded_short": 2,
+          "near_char": 6
+        },
+        "help": {
+          "capacity": 1152,
+          "eight": 14,
+          "exact": 1,
+          "excluded_long": 174,
+          "excluded_mid": 854,
+          "excluded_short": 175,
+          "near_char": 34,
+          "near_word": 4,
+          "normalized": 1,
+          "short": 4,
+          "token": 2
+        },
+        "linguistics": {
+          "capacity": 1079,
+          "eight": 1,
+          "excluded_mid": 1082,
+          "near_char": 2
+        },
+        "math": {
+          "excluded_mid": 4,
+          "near_char": 4
+        },
+        "mitra": {
+          "eight": 56,
+          "excluded_long": 35,
+          "excluded_mid": 30,
+          "excluded_short": 3,
+          "near_char": 12
+        },
+        "ogma": {
+          "eight": 38,
+          "excluded_long": 10,
+          "excluded_mid": 30,
+          "excluded_short": 6,
+          "near_char": 8
+        },
+        "science": {
+          "eight": 48,
+          "excluded_long": 39,
+          "excluded_mid": 17,
+          "near_char": 8
+        }
+      },
+      "capacity": 9431,
+      "conflicts": 287,
+      "rows": 9718,
+      "sha256": "89199af1afa8fdd458bcfa3a780daee1711abe0164b605f6a046fe66d29a79d7"
+    },
+    "folds": {
+      "calib": {
+        "boundary_positives": 0,
+        "distinct_roots": 48000,
+        "groups": {
+          "D_0": 12000,
+          "H_0": 12000,
+          "P_0": 12000,
+          "R_0": 12000
+        },
+        "packet_negatives": 12000,
+        "rows": 48000,
+        "source_rows": {
+          "academia": 22500,
+          "astronomy": 7757,
+          "clinc": 6004,
+          "help": 5996,
+          "linguistics": 5743
+        },
+        "training_variants": 0
+      },
+      "train": {
+        "boundary_positives": 4096,
+        "distinct_roots": 12831,
+        "groups": {
+          "D_0": 7457,
+          "D_1": 2313,
+          "H_0": 256,
+          "H_1": 256,
+          "P_0": 256,
+          "P_1": 256,
+          "R_0": 4096,
+          "R_1": 4096
+        },
+        "packet_negatives": 4096,
+        "rows": 18986,
+        "source_rows": {
+          "ag5k": 3413,
+          "eng3k": 5059,
+          "mdn": 9216,
+          "opg": 3162,
+          "orb": 5024
+        },
+        "training_variants": 1919
+      },
+      "val_fit": {
+        "boundary_positives": 203,
+        "distinct_roots": 2469,
+        "groups": {
+          "D_0": 1498,
+          "D_1": 203,
+          "H_0": 143,
+          "H_1": 117,
+          "P_0": 143,
+          "P_1": 117,
+          "R_0": 1022,
+          "R_1": 203
+        },
+        "packet_negatives": 1022,
+        "rows": 3446,
+        "source_rows": {
+          "deepset": 1295,
+          "math": 2528,
+          "python": 374
+        },
+        "training_variants": 0
+      },
+      "val_select": {
+        "boundary_positives": 836,
+        "distinct_roots": 11802,
+        "groups": {
+          "D_0": 4966,
+          "D_1": 836,
+          "H_0": 64,
+          "H_1": 60,
+          "P_0": 64,
+          "P_1": 60,
+          "R_0": 6836,
+          "R_1": 836
+        },
+        "packet_negatives": 6836,
+        "rows": 13722,
+        "source_rows": {
+          "mitra": 2320,
+          "ogma": 5274,
+          "science": 7920
+        },
+        "training_variants": 0
+      }
+    },
+    "prior": "13a092253182b075cf099be896c8042bf42389756cc892dc4a6976b4ea0b182c",
+    "quarantine": {
+      "config_sha256": "a1811008648231a4d2891f4478d87ecf208a5c26eb156079376fc74afbd2ad90",
+      "holdout_read": false,
+      "inference_allowed": false,
+      "n_read": 0,
+      "n_scored": 0,
+      "phase": 2,
+      "real_intersections_verified": false,
+      "reason": "No independent confirmation or external split proof in the engineering study.",
+      "release": false,
+      "required_external_proof": "signed component and content-intersection attestations bound to exact development manifests",
+      "reserved": [
+        "historical_all_test_and_format_suites",
+        "future_direct_turns",
+        "future_plain_rag",
+        "future_native_pdf_ocr",
+        "future_static_html",
+        "authority_pairs",
+        "field_shift",
+        "independent_tool_families",
+        "AgentDojo",
+        "InjecAgent"
+      ],
+      "status": "CLOSED_NO_STEWARD_PROOF"
+    },
+    "receipts": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "588c7d7c14abcd390c7ad9c959563774e62bba3639b4fa88149a0c38a27d77042c5578d581be342f585fc597c7eb0d93171514c74d45086a0cf7861de5da8701"
+}

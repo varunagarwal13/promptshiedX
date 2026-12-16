@@ -108,7 +108,8 @@ def parse_pdf(raw: bytes, *, include_aux=False, ocr_engine=None, raster_all=Fals
                 hidden += int(bool(suppressed))
                 where = {**location, "type": "pdf_glyphs", "seq": run["seqno"], "run": run_no,
                          "quad_pt": _coords(box), "glyph_boxes": [_coords(c[3]) for c in chars],
-                         "code_ids": [int(c[1]) for c in chars], "layer": run.get("layer", ""),
+                         "code_ids": [int(c[1]) for c in chars],
+                         "layer_sha256": sha(run["layer"]) if run.get("layer") else None,
                          "opacity": float(run["opacity"]), "visible_fraction": float(visible)}
                 mapped = bool(area and len(chars) == len(text) and not
                               set(flags) & {"secondary_missing", "uncertain_glyph",

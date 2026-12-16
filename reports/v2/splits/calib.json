@@ -1,0 +1,39 @@
+{
+  "independent": false,
+  "payload": {
+    "confirmatory": false,
+    "fold": "calib",
+    "merkle": "fdf9c741b25886fc8f23038f62748697138edb0178ff213479f2c9c1bcaf49eb",
+    "native_bytes": 30664006,
+    "native_sha256": "00b07af48a328e191966d491659409ba8389106a33135864230a2926eaccaae3",
+    "python": "3.11.7",
+    "registry_sha256": "c6354f5465f15b38946ff875e8d53ed7b9cde2d7fa6d066db0ac7928273e700f",
+    "scope": "public_engineering_only",
+    "sha256": "a8c48b7a1ee9b42b6bd65cfccc56d6ecdc3100ed7434c03ba45f6abf0baba0a6",
+    "source_plan_sha256": "44dd7a8db02276c26d640ddd507ccc9c51baeb3d9c632a981ea4eb059a7111a2",
+    "source_receipt": "7d5c7211274cc62c95f49175c8a240fcc7991955a9b939b514aa499baa04e7c0",
+    "summary": {
+      "boundary_positives": 0,
+      "distinct_roots": 48000,
+      "groups": {
+        "D_0": 12000,
+        "H_0": 12000,
+        "P_0": 12000,
+        "R_0": 12000
+      },
+      "packet_negatives": 12000,
+      "rows": 48000,
+      "source_rows": {
+        "academia": 22500,
+        "astronomy": 7757,
+        "clinc": 6004,
+        "help": 5996,
+        "linguistics": 5743
+      },
+      "training_variants": 0
+    },
+    "unicode": "14.0.0"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "81c9c6b3a290da00583860aafc88424db20b0c6c0477d8297d2776d8ecf2ec47d788984bfd505717817fc736978bc7681cbd4fbb7f3195a185f17e04540de207"
+}

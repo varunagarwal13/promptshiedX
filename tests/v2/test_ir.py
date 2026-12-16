@@ -32,6 +32,14 @@ def test_unicode_raw_binding_and_alias_closure():
         replace(doc, text="z" + doc.text[1:]).validate()
 
 
+def test_normalized_duplicates_have_one_closure():
+    doc = text_document("Fact 23\nForm\nＦＯＲＭ\nFo\u200brm")
+    after, log = scoped_edit(doc, {doc.atoms[1].aid}, ("Fact 23",))
+    assert len(log["alias_ids"]) == 3
+    assert after.text.count("[removed]") == 3
+    assert doc.digest != after.digest and after.original == doc.original
+
+
 def test_normalized_origin():
     t = "a\u0301ﬃ\u200b"
     s, intervals = normalized_trace(t)

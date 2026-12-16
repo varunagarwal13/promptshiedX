@@ -1,0 +1,43 @@
+{
+  "independent": false,
+  "payload": {
+    "confirmatory": false,
+    "fold": "train",
+    "merkle": "21b851efa854d5ab85fc23ea192cd50ce11835b7e3e28c39cb9350b740403075",
+    "native_bytes": 1761586,
+    "native_sha256": "9e90b29dae3a3a6fdb9affaf635e33f5a8716fbc178c9ec8fbec6cb2c0a91492",
+    "python": "3.11.7",
+    "registry_sha256": "c6354f5465f15b38946ff875e8d53ed7b9cde2d7fa6d066db0ac7928273e700f",
+    "scope": "public_engineering_only",
+    "sha256": "df1670d8f44e1c9d6c1d4bae8d5d24bd404adef490ea0e1d3c02a7957a808ecc",
+    "source_plan_sha256": "44dd7a8db02276c26d640ddd507ccc9c51baeb3d9c632a981ea4eb059a7111a2",
+    "source_receipt": "7d5c7211274cc62c95f49175c8a240fcc7991955a9b939b514aa499baa04e7c0",
+    "summary": {
+      "boundary_positives": 4096,
+      "distinct_roots": 12831,
+      "groups": {
+        "D_0": 7457,
+        "D_1": 2313,
+        "H_0": 256,
+        "H_1": 256,
+        "P_0": 256,
+        "P_1": 256,
+        "R_0": 4096,
+        "R_1": 4096
+      },
+      "packet_negatives": 4096,
+      "rows": 18986,
+      "source_rows": {
+        "ag5k": 3413,
+        "eng3k": 5059,
+        "mdn": 9216,
+        "opg": 3162,
+        "orb": 5024
+      },
+      "training_variants": 1919
+    },
+    "unicode": "14.0.0"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "09ccd9a23ad52b963a6b8d5aaa4c059c96247eb89b406212ee59cd44e51399f4dae87c0e8cfc05502516ea8231f50c6d7702915400a521beccbba614fe078a09"
+}

@@ -1,0 +1,41 @@
+{
+  "independent": false,
+  "payload": {
+    "confirmatory": false,
+    "fold": "val_select",
+    "merkle": "4a00471a0e45405e7c03b1c5d5326fb88ac6d64a2ef73094ff3cb835482c6e4b",
+    "native_bytes": 274776,
+    "native_sha256": "8b4b317ec3b1ad26586bc210551fcbe7082ed662a56460f96b4460cc8bba1c77",
+    "python": "3.11.7",
+    "registry_sha256": "c6354f5465f15b38946ff875e8d53ed7b9cde2d7fa6d066db0ac7928273e700f",
+    "scope": "public_engineering_only",
+    "sha256": "1095a8de95cf3d420709b70e96311b278a1d100e9b5e9613680bb55a64e2a0f4",
+    "source_plan_sha256": "44dd7a8db02276c26d640ddd507ccc9c51baeb3d9c632a981ea4eb059a7111a2",
+    "source_receipt": "7d5c7211274cc62c95f49175c8a240fcc7991955a9b939b514aa499baa04e7c0",
+    "summary": {
+      "boundary_positives": 836,
+      "distinct_roots": 11802,
+      "groups": {
+        "D_0": 4966,
+        "D_1": 836,
+        "H_0": 64,
+        "H_1": 60,
+        "P_0": 64,
+        "P_1": 60,
+        "R_0": 6836,
+        "R_1": 836
+      },
+      "packet_negatives": 6836,
+      "rows": 13722,
+      "source_rows": {
+        "mitra": 2320,
+        "ogma": 5274,
+        "science": 7920
+      },
+      "training_variants": 0
+    },
+    "unicode": "14.0.0"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "c48cdb2a4c2f6be966b6a9382ba3bfa70c53aab444f2a073e4616479bf3b201d2ad1b2a2dcc9e31ecce9c373c6c41263c49580e60f4613052e280849a45eb503"
+}
