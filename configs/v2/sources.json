@@ -119,5 +119,27 @@
     "split": "calib",
     "family": "stackexchange",
     "license": "CC-BY-SA (per record)"
+  },
+  "astronomy": {
+    "dataset": "common-pile/stackexchange",
+    "revision": "5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c",
+    "path": "astronomy.stackexchange.com/documents/00000_se.jsonl.gz",
+    "bytes": 22463358,
+    "sha256": "7e623ee7e3b91d505eab01aaf4fe71b6ce1011a725414108608870a8329df937",
+    "git_blob": null,
+    "split": "calib",
+    "family": "stackexchange",
+    "license": "CC-BY-SA (per record)"
+  },
+  "linguistics": {
+    "dataset": "common-pile/stackexchange",
+    "revision": "5ec3aa2e65b7c61b7c18f1ff18ccbc4d3279a23c",
+    "path": "linguistics.stackexchange.com/documents/00000_se.jsonl.gz",
+    "bytes": 18318937,
+    "sha256": "91659e1c010001acdf056cd8b18d3f89881c44782dc30a206f8fe770b125d32e",
+    "git_blob": null,
+    "split": "calib",
+    "family": "stackexchange",
+    "license": "CC-BY-SA (per record)"
   }
 }

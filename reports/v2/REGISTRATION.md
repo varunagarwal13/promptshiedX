@@ -22,7 +22,9 @@ Status at registration: design only, no fit and no predictions on the new source
 | Train | OpenPromptGuard train, OR-Bench 80K only, English MDN | Native binary training labels, over-refusal controls and technical background. Limit training augmentations to provenance-linked variants of existing examples. |
 | Val-fit | MBPP full train and GSM8K main train | Imperative, coding and word-problem proxy controls. Used for hard negative discovery and development-only scoring choices. |
 | Val-select | Ogma benign train, AI-Mitra train, SciQ train | External benign prompts, independently authored injection corpus, and science support passages. Cases are diagnostic. |
-| Conformal-Calib | CLINC OOS plus train, HelpSteer2 train, Common Pile Stack Exchange Academia | Unreviewed natural-language controls, no toxicity-to-attack relabeling. Separate groups and document IDs. |
+| Conformal-Calib | CLINC OOS plus train, HelpSteer2 train, Common Pile Stack Exchange Academia, Astronomy and Linguistics | Unreviewed natural-language controls, no toxicity-to-attack relabeling. Separate groups and document IDs. |
 | Held-Out-Test | None supplied to this process | Reserved namespaces only. Every release gate fails closed. |
 
 Source revisions and byte digests appear in `configs/v2/sources.json`. Publisher checksums are verified before decoding. Keep archive bytes, license information, derived records, manifests and scores local. No data redistribution is required by this study.
+
+Pre-acquisition addendum. Two additional same-family calibration archives (Astronomy, Linguistics) diversify document backgrounds and provide capacity for exclusions. A single site is never split across folds. This amendment precedes downloading and scoring any new dataset.
