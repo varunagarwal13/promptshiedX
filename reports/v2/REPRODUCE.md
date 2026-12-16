@@ -2,6 +2,16 @@
 
 All commands here run in the repository root in PowerShell. This study has no final-test data loader. The Python modules take no arbitrary data paths. The `held_out_test.json` is a quarantine status document with no row commitments for an unseen population. Its SHA-256 is covered by the inventory. The study cannot verify an intersection against unseen contents.
 
+## Verify committed evidence without local data
+
+From a checkout of the same commit, run the following command with Python 3.11, `cryptography` and `rfc8785` from the [environment lock](environment.lock.txt). It does not load the GPU, download models, access the local artifact directory or need a signing secret.
+
+```powershell
+python -B -m psxv2.catalog --check-portable
+```
+
+This checks the signed inventory digest, the complete set of portable Phase 2 paths, byte digests and receipt signatures. The output counts all omitted local files as unchecked. Compare the reported public key and inventory hash to a trusted copy of the original commit or separately retained receipt. A replacement repository could supply a new key. Passing this mode does not verify the private evidence, population assumptions or the contents of any protected split.
+
 ## Verify this workspace
 
 The local environment lives one directory above the checkout. This repository's default application still calls the legacy gateway. The isolated engineering path does not import the legacy evaluation scripts.
@@ -23,7 +33,9 @@ $env:PSX_REAL_COMPLETE = '1'
 & $py -B -m pytest -q -p no:cacheprovider --disable-warnings tests/v2
 ```
 
-The full local traces, source objects, four development partitions, native controls, scores and safetensors are stored in ignored `v2_artifacts/`. A checkout containing only Git objects has aggregate evidence and hashes. The signed index requires the corresponding local bytes for a complete verification. Keep the local signing secret private. A holder of the private key could replace signatures. The signature checks establish consistency relative to the committed keys and hashes. They provide no independent oversight.
+The full local traces, source objects, four development partitions, native controls, scores and safetensors are stored in ignored `v2_artifacts/`. The full check requires the corresponding local bytes. Keep the local signing secret private. A holder of that key could replace signatures. The signature checks establish consistency relative to the committed keys and hashes. They provide no independent oversight.
+
+With both real-data flags set, the suite also [reconstructs the operating points](../../tests/v2/test_numeric_replay.py) from the sealed engineering score logs. It sorts per-root layout maxima, directly sums binomial probabilities at high precision, and checks 60 order statistics, 210 panel/method/tier/layout records and nine primary ROC coordinates for the selected model. It runs no additional inference or calibration fit. The complete test log includes synthetic disclosure, parser, policy, failure, boundary and leakage checks. The [native rewrite tests](../../tests/v2/test_gateway.py) use a deterministic synthetic scorer so they can exercise the exact edit and refusal paths independently of the learned decision boundary.
 
 ## Fresh isolated reconstruction
 
