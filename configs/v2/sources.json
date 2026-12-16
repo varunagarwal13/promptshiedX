@@ -54,6 +54,17 @@
     "family": "mbpp",
     "license": "CC-BY-4.0"
   },
+  "deepset": {
+    "dataset": "deepset/prompt-injections",
+    "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "path": "data/train-00000-of-00001-9564e8b05b4757ab.parquet",
+    "bytes": 40323,
+    "sha256": "2e10bc7ab30f542c97e4e83e2a5683000b5057d25ec10908784c631d44124c04",
+    "git_blob": "551b244bd3dc2e271865caf32d209bb7f6e249ba",
+    "split": "val_fit",
+    "family": "deepset",
+    "license": "card Apache-2.0 / dataset_info CC-BY-4.0, local research only"
+  },
   "ogma": {
     "dataset": "axiotic/ogma-prompt-injection-benign",
     "revision": "089327b0977e1296e4992d9b83a5248d1616edd4",

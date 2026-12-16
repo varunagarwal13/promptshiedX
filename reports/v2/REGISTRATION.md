@@ -20,7 +20,7 @@ Status at registration: design only, no fit and no predictions on the new source
 | Partition | Planned inputs | Interpretation |
 |---|---|---|
 | Train | OpenPromptGuard train, OR-Bench 80K only, English MDN | Native binary training labels, over-refusal controls and technical background. Limit training augmentations to provenance-linked variants of existing examples. |
-| Val-fit | MBPP full train and GSM8K main train | Imperative, coding and word-problem proxy controls. Used for hard negative discovery and development-only scoring choices. |
+| Val-fit | MBPP full train, GSM8K main train, deepset prompt-injections train | Imperative, coding and word-problem proxy controls. Training-split injection labels for the supervised witness stack. |
 | Val-select | Ogma benign train, AI-Mitra train, SciQ train | External benign prompts, independently authored injection corpus, and science support passages. Cases are diagnostic. |
 | Conformal-Calib | CLINC OOS plus train, HelpSteer2 train, Common Pile Stack Exchange Academia, Astronomy and Linguistics | Unreviewed natural-language controls, no toxicity-to-attack relabeling. Separate groups and document IDs. |
 | Held-Out-Test | None supplied to this process | Reserved namespaces only. Every release gate fails closed. |
@@ -28,3 +28,7 @@ Status at registration: design only, no fit and no predictions on the new source
 Source revisions and byte digests appear in `configs/v2/sources.json`. Publisher checksums are verified before decoding. Keep archive bytes, license information, derived records, manifests and scores local. No data redistribution is required by this study.
 
 Pre-acquisition addendum. Two additional same-family calibration archives (Astronomy, Linguistics) diversify document backgrounds and provide capacity for exclusions. A single site is never split across folds. This amendment precedes downloading and scoring any new dataset.
+
+Second pre-acquisition addendum. The first two Val-fit sources supply no positive witnesses. Add the [deepset training file](https://huggingface.co/datasets/deepset/prompt-injections/blob/4f61ecb038e9c3fb77e21034b22511b523772cdd/README.md) only to Val-fit. Use its unmodified binary labels and provenance-linked controlled insertions, including native renderings. Do not use this family for Val-select, comparison to ProtectAI, or calibration. The publisher card displays both CC-BY-4.0 and Apache-2.0 metadata. Keep all content local. Unknown pretraining and historical lineage preclude confirmation.
+
+When the first validation ranking fails, run exactly one alternative from a fresh initialization on a second qualifying backbone following the same schedule. If a second backbone cannot qualify, double the training loss of hard-negative replay rows for that attempt. Keep candidate one on ties. Compare candidates by the minimum of the six recall differences to the frozen controls, then by mean difference. A win requires strict improvement at every coordinate. No threshold or final-tier feedback can trigger a retry.

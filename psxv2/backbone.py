@@ -26,7 +26,10 @@ def seed_all(seed: int) -> None:
 def load_model(folder: Path, trainable: bool = True):
     cfg = AutoConfig.from_pretrained(folder, local_files_only=True, trust_remote_code=False)
     kind = cfg.model_type
-    cfg.num_labels = 2
+    if trainable:
+        cfg.num_labels = 4
+        cfg.id2label = {0: "D_SAFE", 1: "D_INJECTION", 2: "I_SAFE", 3: "I_INJECTION"}
+        cfg.label2id = {v: k for k, v in cfg.id2label.items()}
     if kind == "modernbert":
         cfg.reference_compile = False
     implementation = "sdpa" if kind in {"modernbert", "distilbert"} else "eager"
@@ -36,6 +39,14 @@ def load_model(folder: Path, trainable: bool = True):
     )
     model.requires_grad_(trainable).train(trainable)
     return model
+
+
+def routed_logits(model, ids, mask, indirect):
+    """One contextual encoder, two independently optimized binary output heads."""
+    out = model(input_ids=ids, attention_mask=mask).logits
+    if out.shape != (len(ids), 4):
+        raise ValueError("Expected a dual-route checkpoint")
+    return torch.where(indirect.bool().unsqueeze(1), out[:, 2:], out[:, :2])
 
 
 def tokenizer(path: Path):

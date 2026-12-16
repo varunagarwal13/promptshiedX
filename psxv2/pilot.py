@@ -12,7 +12,7 @@ import psutil
 import torch
 
 from .artifacts import CONFIGS, REPORTS, read, sha, sha_path, write
-from .backbone import cuda_observation, optimizer, seed_all, seed_model
+from .backbone import cuda_observation, optimizer, routed_logits, seed_all, seed_model
 
 
 def peak_rss() -> int:
@@ -46,6 +46,7 @@ def bench(alias, cfg, precision, micro, checkpointing, probe):
                       (batch, cfg["length"]), device="cuda")
     mask = torch.ones_like(x)
     y = torch.arange(batch, device="cuda") % 2
+    indirect = (torch.arange(batch, device="cuda") % 4) >= 2
     data_hash = sha(x.cpu().numpy().tobytes() + y.cpu().numpy().tobytes())
     norms = []
     losses = []
@@ -56,7 +57,8 @@ def bench(alias, cfg, precision, micro, checkpointing, probe):
         for pos in range(0, batch, micro):
             sl = slice(pos, pos + micro)
             with torch.autocast("cuda", dtype=dtype):
-                loss = model(input_ids=x[sl], attention_mask=mask[sl], labels=y[sl]).loss / steps
+                logits = routed_logits(model, x[sl], mask[sl], indirect[sl])
+                loss = torch.nn.functional.cross_entropy(logits, y[sl]) / steps
             scale.scale(loss).backward()
             loss_sum += loss.detach()
         scale.unscale_(opt)
@@ -73,7 +75,7 @@ def bench(alias, cfg, precision, micro, checkpointing, probe):
 
     def infer():
         with torch.inference_mode(), torch.autocast("cuda", dtype=dtype):
-            return model(input_ids=x[:micro], attention_mask=mask[:micro]).logits
+            return routed_logits(model, x[:micro], mask[:micro], indirect[:micro])
 
     print(f"device={device} model={alias} params={params} {precision=} {micro=}", flush=True)
     warm = cfg["fp16_check_steps"] if probe else cfg["warmup"]
