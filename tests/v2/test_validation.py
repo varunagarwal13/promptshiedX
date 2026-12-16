@@ -25,7 +25,12 @@ def test_rank_diagnostic_matches_paired_cells():
                "provenance": [{"style": "example"}]}
         scores = {"normalized": v.hex(), **{key: b.hex() for key in REFERENCE}}
         panel.append((row, {"views": [{"scores": scores}]}))
-    obs = contrast(panel, [.001])[0]
+    panel[-1][1]["views"][0]["contains_full_support"] = {"local": True}
+    obs = contrast(panel, [.001], {str(i): "shared" for i in range(4)})[0]
+    assert obs["matched_cases"][REFERENCE[0]]["v2_full_support"] == {"control_only": 1}
+    assert obs["matched_cases"][REFERENCE[0]]["largest_positive_component"] == {
+        "control_only": 1, "v2_only": 1}
+    assert obs["matched_cases"][REFERENCE[0]]["shared_fp"] == 0
     assert obs["systems"]["normalized"]["tp"] == 1
     assert obs["matched_cases"][REFERENCE[0]]["v2_only"] == 1
     assert obs["matched_cases"][REFERENCE[0]]["control_only"] == 1

@@ -57,6 +57,8 @@ def test_actual_exposure_ledgers_and_closed_gate():
         assert record["optimizer_replay_matches"] and not record["unmanifested_optimizer_exposures"]
         assert record["updates"] * 32 == record["optimizer_rows"]
         assert record["mine_queries"] and record["train_only_replays_selected"]
+        assert record["mining_order_recomputed_from_saved_scores"] and record["step_summaries_match"]
+        assert 0 < record["distinct_augmented_views"] < record["distinct_views"] <= record["optimizer_rows"]
     frozen = selection()
     for by_group in load_thresholds(frozen).values():
         for tiers in by_group.values():
@@ -67,6 +69,20 @@ def test_actual_exposure_ledgers_and_closed_gate():
                     assert t.alerts(float.fromhex(t.hex_value)) is False
     gate = verify_local(read(REPORTS / "validation.json"))["gates"]
     assert gate["heldout_verified"] is gate["confirmatory_pass"] is gate["phase3_authorized"] is False
+
+
+def test_inconsistent_training_trace_is_rejected():
+    from psxv2.verify import check_steps
+    fit = {"base_lr": .5, "warmup_limit": 2}
+    epoch = {"updates": 3, "examples": 96, "min_loss": 1., "max_loss": 3., "mean_loss": 2.,
+             "max_gradient_norm": 1.}
+    steps = [{"step": k, "lr_hex": lr.hex(), "loss_hex": float(k).hex(),
+              "norm_hex": 1.0.hex(), "scale": 1.} for k, lr in enumerate((.25, .5, .25), start=1)]
+    check_steps(steps, 1, 3, 3, fit, epoch)
+    for change in ({"lr_hex": .1.hex()}, {"step": 4}, {"loss_hex": "inf"}, {"norm_hex": "nan"}):
+        edited = [*steps[:2], {**steps[2], **change}]
+        with pytest.raises(RuntimeError):
+            check_steps(edited, 1, 3, 3, fit, epoch)
 
 
 @pytest.mark.skipif(os.getenv("PSX_REAL_DEVELOPMENT") != "1", reason="needs real tokenizers")

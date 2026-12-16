@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 from collections import Counter
 from itertools import zip_longest
 
@@ -29,6 +30,7 @@ from .ledger import (
     load_fold,
     verify_fold,
 )
+from .mining import select
 from .observations import cases
 from .predict import locations, paired
 from .protocol import (
@@ -43,7 +45,7 @@ from .protocol import (
 from .render_cache import Parsed
 from .results import load_thresholds
 from .schedule import exposures, order, prepare
-from .training import TRAIN_CODE, require_allocation
+from .training import REPLAY_PER_GROUP, TRAIN_CODE, require_allocation
 from .windows import Encoder
 
 
@@ -94,6 +96,25 @@ def development():
             "replay_sha256": sha_path(REPORTS / "replay.json")}
 
 
+def check_steps(records, start, count, total, fit, epoch):
+    """Cross-check the exact scheduled rate, nonnegative finite losses and gradient norms."""
+    require([r["step"] for r in records] == list(range(start, start+count)), "Step mismatch")
+    require(count > 0 and epoch["updates"] == count and epoch["examples"] == count*32, "Epoch size")
+    warmup = min(fit["warmup_limit"], total - 1)
+    losses, norms = [], []
+    for item in records:
+        index = item["step"]
+        factor = index / warmup if index <= warmup else (total-index+1) / (total-warmup+1)
+        require(item["lr_hex"] == float(fit["base_lr"] * factor).hex(), "Unscheduled learning rate")
+        losses.append(float.fromhex(item["loss_hex"]))
+        norms.append(float.fromhex(item["norm_hex"]))
+        require(all(math.isfinite(z) and z >= 0 for z in (losses[-1], norms[-1], item["scale"])),
+                "Invalid training statistics")
+    require(math.isclose(math.fsum(losses) / count, epoch["mean_loss"], rel_tol=1e-12)
+            and (min(losses), max(losses), max(norms)) ==
+            (epoch["min_loss"], epoch["max_loss"], epoch["max_gradient_norm"]), "Wrong training summary")
+
+
 def optimizer_replay(alias):
     base = REPORTS / "runs" / alias
     run = checkpoint_dir(alias).parent
@@ -122,8 +143,17 @@ def optimizer_replay(alias):
     with Parsed("train") as cache:
         schedule, skipped, census = prepare(rows, cache, enc)
     require(census == lock["schedule"], "Training census drift")
+    eligible = {e.row for e in schedule[2] if not e.y}
+    negatives = [r for r in rows if r["id"] in eligible and r["g"] in ("D", "R")]
+    require([(q["id"], q["g"]) for q in queries] ==
+            [(i, r["g"]) for i, r in valid_controls.items()], "Changed mining order")
+    mined, diagnostics = select(negatives, list(valid_controls.values()),
+                                [float.fromhex(q["score_hex"]) for q in queries],
+                                per_group=REPLAY_PER_GROUP)
+    require(mined == replays and diagnostics == history["mining"]["groups"],
+            "Training neighbor order or query scores changed")
     total = 0
-    observed_roots = set()
+    observed_roots, observed_ids = set(), set()
     observations = []
     for epoch in (1, 2):
         population, residual = order(schedule[epoch], lock["seed"], epoch,
@@ -134,12 +164,16 @@ def optimizer_replay(alias):
         equal_rows(exposures(population, epoch, steps + 1),
                    evidence(run / name, history["logs"][name]))
         name = f"steps_{epoch}.jsonl"
-        indices = [v["step"] for v in evidence(run / name, history["logs"][name])]
-        require(indices == list(range(steps + 1, steps + len(population)//32 + 1)), "Step mismatch")
+        trace = list(evidence(run / name, history["logs"][name]))
+        stats = history["epochs"][epoch - 1]
+        check_steps(trace, steps + 1, len(population)//32, lock["updates"], lock["fit"], stats)
+        require(Counter(f"{e.group}_{e.y}" for e in population) == stats["by_route"]
+                and sum(e.replay for e in population) == stats["effective_replays"], "Exposure counts")
         for case in population:
             require(case.row in by_id and case.root in allowed_roots and case.row not in valid_controls,
                     "Unmanifested optimizer item")
             observed_roots.add(case.root)
+            observed_ids.add(case.row)
         total += len(population)
         observations.append({"epoch": epoch, "count": len(population),
                              "replay_exposures": sum(e.replay for e in population)})
@@ -159,6 +193,10 @@ def optimizer_replay(alias):
     size = sum(1 for _ in paired(alias, "val_select", predictions))
     require(size == sum(1 for _ in cases(predictions)), "Unmatched validation panel")
     return {"optimizer_replay_matches": True, "optimizer_roots": len(observed_roots),
+            "distinct_views": len(observed_ids),
+            "distinct_augmented_views": sum(bool(by_id[i].get("augmented")) for i in observed_ids),
+            "skipped_by_reason": dict(Counter(r["reason"] for r in skipped)),
+            "mining_order_recomputed_from_saved_scores": True, "step_summaries_match": True,
             "optimizer_rows": total, "epochs": observations, "updates": history["updates"],
             "mine_queries": len(queries), "train_only_replays_selected": len(replays),
             "witness_windows": dict(supervised), "validation_observations": size,
