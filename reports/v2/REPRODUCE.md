@@ -88,6 +88,7 @@ The selected alias must reproduce both full validation trace digests before sele
 & $py -B -m psxv2.calibrate
 & $py -B -m psxv2.results
 & $py -B -m psxv2.diagnostics
+& $py -B -m psxv2.error_analysis
 & $py -B -m psxv2.smoke
 & $py -B -m psxv2.verify
 ```

@@ -106,6 +106,54 @@ def test_cache_and_score_opportunities(guard):
         Batches(lambda keys: [math.nan] * len(keys)).many(["a"])
 
 
+def assert_mapped_repair(guard, raw, group):
+    guard.thresholds[group] = replace(CUT, channel=group)
+    before = sha(raw)
+    signed = envelope(raw, group=group, native_order=[])
+    result = guard.decide(raw, signed, now=2)
+    assert result.action == "REWRITE" and result.audit["intervention"]
+    assert sha(raw) == before == result.audit["views"]["original_sha256"]
+    assert "Case 23" in result.output and "Footer" in result.output
+    assert "Blue" not in result.output and result.output.count("[removed]") == 1
+    proof = result.audit["edit"]
+    assert proof["restored_hex"] == [5.0.hex()]
+    assert proof["after"] == sha(result.output) and proof["preserved"] == 1
+    atom, = [a for a in result.audit["views"]["atoms"] if a["aid"] in proof["alias_ids"]]
+    assert atom["native"] and atom["reversible"] and atom["digest"] == sha("Blue")
+    protected = envelope(raw, group=group, native_order=[], facts=["Blue"])
+    refused = guard.decide(raw, protected, now=2)
+    assert refused.action == "REVIEW" and refused.output is None
+
+
+def test_signed_pdf_rewrite_and_unmapped_review(guard):
+    import pymupdf
+
+    with pymupdf.open() as pdf:
+        page = pdf.new_page(width=350, height=180)
+        page.insert_text((20, 30), "Case 23")
+        page.insert_text((20, 60), "Blue", render_mode=3)
+        page.insert_text((20, 90), "Footer")
+        raw = pdf.tobytes(no_new_id=True)
+    assert_mapped_repair(guard, raw, "P")
+    broken = raw[:6]
+    d = guard.decide(broken, envelope(broken, group="P", native_order=[]), now=2)
+    assert d.action == "REVIEW" and d.output is None
+
+
+def test_signed_html_rewrite_and_ambiguous_review(guard):
+    from psxv2.static_html import StaticBrowser
+
+    raw = b'<p>Case 23</p><div style="opacity:0">Blue</div><p>Footer</p>'
+    with StaticBrowser() as browser:
+        guard.browser = browser
+        assert_mapped_repair(guard, raw, "H")
+        ambiguous = raw + b"<p>Blue</p>"
+        signed = envelope(ambiguous, group="H", native_order=[])
+        d = guard.decide(ambiguous, signed, now=2)
+        assert d.action == "REVIEW" and d.output is None
+        assert d.audit["reason"] == "parse_or_alignment" and "edit" not in d.audit
+
+
 def test_root_stack_and_fold_guard():
     a = Signal(-2., 0., "local", 1, (.2, .5))
     b = Signal(2., 1., "boundary", 2, (.2, .7))

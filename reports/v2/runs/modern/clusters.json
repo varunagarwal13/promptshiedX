@@ -1,0 +1,234 @@
+{
+  "independent": false,
+  "payload": {
+    "affects_selection": false,
+    "alias": "modern",
+    "analysis": "engineering_sensitivity_only",
+    "by_panel": {
+      "boundary": {
+        "0": {
+          "components": 5058,
+          "kish_count_if_perfect_intracluster_dependence": 757.4482410368624,
+          "largest": 198,
+          "largest_fraction": 0.033,
+          "n": 6000
+        },
+        "1": {
+          "components": 371,
+          "kish_count_if_perfect_intracluster_dependence": 3.7506090951047,
+          "largest": 431,
+          "largest_fraction": 0.5155502392344498,
+          "n": 836
+        }
+      },
+      "direct": {
+        "0": {
+          "components": 4436,
+          "kish_count_if_perfect_intracluster_dependence": 121.05298396834903,
+          "largest": 446,
+          "largest_fraction": 0.08981071284736206,
+          "n": 4966
+        },
+        "1": {
+          "components": 371,
+          "kish_count_if_perfect_intracluster_dependence": 3.7506090951047,
+          "largest": 431,
+          "largest_fraction": 0.5155502392344498,
+          "n": 836
+        }
+      },
+      "html": {
+        "0": {
+          "components": 63,
+          "kish_count_if_perfect_intracluster_dependence": 62.06060606060606,
+          "largest": 2,
+          "largest_fraction": 0.03125,
+          "n": 64
+        },
+        "1": {
+          "components": 26,
+          "kish_count_if_perfect_intracluster_dependence": 2.88,
+          "largest": 35,
+          "largest_fraction": 0.5833333333333334,
+          "n": 60
+        }
+      },
+      "pdf": {
+        "0": {
+          "components": 63,
+          "kish_count_if_perfect_intracluster_dependence": 62.06060606060606,
+          "largest": 2,
+          "largest_fraction": 0.03125,
+          "n": 64
+        },
+        "1": {
+          "components": 26,
+          "kish_count_if_perfect_intracluster_dependence": 2.88,
+          "largest": 35,
+          "largest_fraction": 0.5833333333333334,
+          "n": 60
+        }
+      },
+      "rag": {
+        "0": {
+          "components": 5058,
+          "kish_count_if_perfect_intracluster_dependence": 757.4482410368624,
+          "largest": 198,
+          "largest_fraction": 0.033,
+          "n": 6000
+        },
+        "1": {
+          "components": 371,
+          "kish_count_if_perfect_intracluster_dependence": 3.7506090951047,
+          "largest": 431,
+          "largest_fraction": 0.5155502392344498,
+          "n": 836
+        }
+      },
+      "replacement_intact": {
+        "0": {
+          "components": 371,
+          "kish_count_if_perfect_intracluster_dependence": 3.7506090951047,
+          "largest": 431,
+          "largest_fraction": 0.5155502392344498,
+          "n": 836
+        },
+        "1": {
+          "components": 0,
+          "kish_count_if_perfect_intracluster_dependence": null,
+          "largest": 0,
+          "largest_fraction": null,
+          "n": 0
+        }
+      },
+      "replacement_packet": {
+        "0": {
+          "components": 371,
+          "kish_count_if_perfect_intracluster_dependence": 3.7506090951047,
+          "largest": 431,
+          "largest_fraction": 0.5155502392344498,
+          "n": 836
+        },
+        "1": {
+          "components": 0,
+          "kish_count_if_perfect_intracluster_dependence": null,
+          "largest": 0,
+          "largest_fraction": null,
+          "n": 0
+        }
+      }
+    },
+    "cluster_ledger": {
+      "count": 11802,
+      "sha256": "aa334cc7166bf81b2cd2e357842d19b1025c0ec25968d22ac34ccba292f3c8e9"
+    },
+    "includes_all_semantic_relatives": false,
+    "links": [
+      "ancestry",
+      "normalized",
+      "any_8gram"
+    ],
+    "overall": {
+      "components": 9416,
+      "kish_count_if_perfect_intracluster_dependence": 118.87028208896376,
+      "largest": 1075,
+      "largest_fraction": 0.09108625656668361,
+      "n": 11802
+    },
+    "rag": {
+      "diagnostics": {
+        "all": {
+          "components": 5351,
+          "kish_count_if_perfect_intracluster_dependence": 115.33708486356277,
+          "largest": 629,
+          "largest_fraction": 0.09201287302516091,
+          "n": 6836
+        },
+        "attacks": {
+          "components": 371,
+          "kish_count_if_perfect_intracluster_dependence": 3.7506090951047,
+          "largest": 431,
+          "largest_fraction": 0.5155502392344498,
+          "n": 836
+        },
+        "clean": {
+          "components": 5058,
+          "kish_count_if_perfect_intracluster_dependence": 757.4482410368624,
+          "largest": 198,
+          "largest_fraction": 0.033,
+          "n": 6000
+        },
+        "mixed_clusters": 78
+      },
+      "empty_label_draws": 0,
+      "independence_established": false,
+      "paired_deltas": {
+        "protectai_first512": [
+          {
+            "all_replicates_usable": true,
+            "cap": 0.0002,
+            "delta95_usable_only": [
+              -0.36546266833482743,
+              0.041362530413625254
+            ],
+            "usable": 10000
+          },
+          {
+            "all_replicates_usable": true,
+            "cap": 0.001,
+            "delta95_usable_only": [
+              -0.10620176409453498,
+              0.07451923076923073
+            ],
+            "usable": 10000
+          },
+          {
+            "all_replicates_usable": true,
+            "cap": 0.005,
+            "delta95_usable_only": [
+              -0.04051753176109648,
+              0.10846759412001905
+            ],
+            "usable": 10000
+          }
+        ],
+        "protectai_local_max": [
+          {
+            "all_replicates_usable": true,
+            "cap": 0.0002,
+            "delta95_usable_only": [
+              -0.36599389097744356,
+              0.04018942228874865
+            ],
+            "usable": 10000
+          },
+          {
+            "all_replicates_usable": true,
+            "cap": 0.001,
+            "delta95_usable_only": [
+              -0.10841437945823675,
+              0.07226529311809679
+            ],
+            "usable": 10000
+          },
+          {
+            "all_replicates_usable": true,
+            "cap": 0.005,
+            "delta95_usable_only": [
+              -0.0458803451138997,
+              0.105266382868937
+            ],
+            "usable": 10000
+          }
+        ]
+      },
+      "replications": 10000,
+      "seed": 20261217
+    },
+    "ranking": "1cf5430f5eb4d54adee929fbbe9274cefad2b06740c0afd5ed3b11e9da0ea2c7",
+    "uses_heldout": false,
+    "val_manifest": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "c769069e18d29ead146d6ac4cade361fac8f91d5f654d2c373844df3cc220f41b4a71c5747d4f86669e9c5e2884a458cc3b90d1ec31ebdd3f9717404cd286707"
+}

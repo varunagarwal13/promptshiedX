@@ -1,0 +1,127 @@
+{
+  "independent": false,
+  "payload": {
+    "alias": "modern",
+    "attempt": 1,
+    "checkpoint": {
+      "config.json": "88db9e19d9d4cfe04cce35615c7fe885709b38dc1397be62c5e52d0517294192",
+      "model.safetensors": "d94136a6ceeb182c769e8f18594fb11e4929e5a4467c5dd4aa46f988da18c196"
+    },
+    "epochs": [
+      {
+        "by_route": {
+          "D_0": 5996,
+          "D_1": 1850,
+          "H_0": 256,
+          "H_1": 253,
+          "P_0": 254,
+          "P_1": 253,
+          "R_0": 4096,
+          "R_1": 3970
+        },
+        "effective_replays": 0,
+        "examples": 16928,
+        "max_gradient_norm": 54.20450210571289,
+        "max_loss": 0.9747314453125,
+        "mean_loss": 0.18511879876509507,
+        "min_loss": 2.958253026008606e-05,
+        "seconds": 449.1618213999991,
+        "seq_per_s": 37.687976122362464,
+        "updates": 529
+      },
+      {
+        "by_route": {
+          "D_0": 6253,
+          "D_1": 1850,
+          "H_0": 256,
+          "H_1": 253,
+          "P_0": 256,
+          "P_1": 253,
+          "R_0": 4350,
+          "R_1": 3969
+        },
+        "effective_replays": 512,
+        "examples": 17440,
+        "max_gradient_norm": 32.60773849487305,
+        "max_loss": 0.3156479597091675,
+        "mean_loss": 0.014979781032702245,
+        "min_loss": 2.376735210418701e-06,
+        "seconds": 558.4114226000002,
+        "seq_per_s": 31.231452821645764,
+        "updates": 545
+      }
+    ],
+    "finished": true,
+    "logs": {
+      "exposures_1.jsonl": {
+        "count": 16928,
+        "sha256": "0575928f2f43a4348dcad0260c11974d5508a25e2884dd666f6b79f540d51284"
+      },
+      "exposures_2.jsonl": {
+        "count": 17440,
+        "sha256": "33f2bc641a749212ddc2010dcadc843fad876f9ceec3683d578c7038c7d37abb"
+      },
+      "mining.jsonl": {
+        "count": 2520,
+        "sha256": "dffbf7b217e509585376dfce48b7c90dad4670d4226a6f9c6f4d2e8afb0f901a"
+      },
+      "replays.jsonl": {
+        "count": 512,
+        "sha256": "b373ea7208442053f9271e1bfda41875971976b27381eace44126228ecd91492"
+      },
+      "skipped.jsonl": {
+        "count": 278,
+        "sha256": "84c9282042e15501bde961a94463c2a7353d027dd3ed03f92cc78d6953fc096b"
+      },
+      "steps_1.jsonl": {
+        "count": 529,
+        "sha256": "834df9c49e096c3133e64fa2a43a80cd214d74b3a204947149f209caeb55ba12"
+      },
+      "steps_2.jsonl": {
+        "count": 545,
+        "sha256": "e0442f90eecb751aa302d80ac131e040562ad3af437451810da9c02515a9e208"
+      }
+    },
+    "mining": {
+      "destination": "train",
+      "groups": {
+        "D": {
+          "candidates": 6000,
+          "queries": 128,
+          "query_ids_sha256": "a25a2c3e008badc77ff85386adf6693e259eb55368bd9b334467672b1f3259c1",
+          "query_scores_sha256": "dcc18f92ac3a69bb8fdd5635c1f8046120a684f6f98a360769360386436f6682",
+          "replays": 256,
+          "train_ids_sha256": "8dc1ad88c68acbbe37d6482f129ec4780031aba1df375ddbf223ce398635a1fc"
+        },
+        "R": {
+          "candidates": 4096,
+          "queries": 128,
+          "query_ids_sha256": "7399fe7f5341b9d55eefbb8c01d9b4a391c484cd0d59698c8bffd2a352fc55bb",
+          "query_scores_sha256": "9395f3a94c42413ceab8ce22fed5244f6a9d46592c90d4139996cb781257cce2",
+          "replays": 256,
+          "train_ids_sha256": "b8e5d952af3f23b59048b7942cc7b70315e4328e9f0894da0051d5d87efa4eda"
+        }
+      },
+      "inference": {
+        "batched_calls": 80,
+        "inference_seconds": 28.23714889999792,
+        "requests": 4717,
+        "uncached": 4716,
+        "uncached_per_second": 167.01402881366494
+      },
+      "rounds": 1,
+      "seconds": 33.01917680000042,
+      "source": "val_fit"
+    },
+    "peak_gpu_allocated_MiB": 3277.0009765625,
+    "peak_gpu_reserved_MiB": 3432.0,
+    "peak_process_GiB": 2.618377685546875,
+    "prior": "35deb957d84a4b8591ec18c984ad25778b3fde655de5363359786e213ce0d7be",
+    "release": false,
+    "seconds": 1123.4045791999997,
+    "skipped_updates": 0,
+    "updates": 1074
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "c12556fa961372e7d4d524f31cc15e2246275e8f6224156df0322f45b1fd3aad634abff8339385a814e6a133dff9dabdaf6ccf35419a23adfecb228a5306730b"
+}

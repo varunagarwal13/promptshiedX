@@ -1,0 +1,107 @@
+{
+  "independent": false,
+  "payload": {
+    "algorithm": "dual_origin_binary",
+    "alias": "modern",
+    "attempt": 1,
+    "audit_sha256": "cbd319b0e26193f1834227f777d9834ed12bc3e266687c09163511f1637be450",
+    "code": {
+      "artifacts": "9a1df07b56e16643030b96c5aa4459717ac62f8b66b2c70000ffb0aef4aece23",
+      "backbone": "988ab467880ccc75d1b9080e5023938ba351188fb56f1a2f9311014f627b4405",
+      "inference": "dd45bf60ad5ad2695bf7b6c9408e4e1ece0f36a7cf17942aee2ad8e7372d19f0",
+      "ir": "6a6df047a191c1ace4583a568fef1c953c58fc7fe8734e94cd4908ba5b7aa585",
+      "ledger": "f63c66a8c30b5b36560c34bd5570367fff6489cb735957b93c1213697e6db190",
+      "mining": "5c0d02b0d60b714a3730035429dee07ea395583ce8b8fbbf264b4a9a8efe42dd",
+      "native": "c5f8103de3253176468d4debbf8d8f32b2d6e038ec1d657d48bf4d795f5f80ae",
+      "protocol": "ebd1231eedb33a7ffd55e943d8a8f3c8c2fbdbae53230be3107b0eafa19d5b47",
+      "render_cache": "f773660a5b428ea27234611f93ddcbde7a46101d9ef81ae5a0ba5b1e13222468",
+      "schedule": "a531925b31b9b36addffdfb27a3a384d0004f0ae8faea470cad4535ec8e4dc2f",
+      "scoring": "aececdd1d164131dd4b770a679be02eb7866aa0cffaee30161b7148ac0992a88",
+      "training": "3659c1bfbdc99e41118fe7cb5f3d970d2293d3250b20ad6bd7702400692ddc91",
+      "windows": "d738110ba01bd00084bc33b930c57d87504b703514ac6e6fbac271e6dd1079a0"
+    },
+    "device": {
+      "available": true,
+      "bf16_supported": true,
+      "capability": [
+        12,
+        0
+      ],
+      "compiled_archs": [
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ],
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "runtime": "12.8",
+      "torch": "2.11.0+cu128",
+      "total_MiB": 8150.5625
+    },
+    "environment_sha256": "2ab5e588a97fc06ecd0f0282bed2c54c70aab2e6e1030ce74afdeb26e7e9a8e3",
+    "fit": {
+      "accum": 8,
+      "base_lr": 2e-05,
+      "clip": 1,
+      "decay": 0.01,
+      "epochs": 2,
+      "micro": 4,
+      "mining_rounds": 1,
+      "negative_weight": 1,
+      "validation_attempts": 2,
+      "warmup_limit": 128
+    },
+    "manifests": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    },
+    "native_sha256": "4b491fb6b97eaad5b8b87e36a61259590ac62ae776638ebdaf944b690cadbf42",
+    "pilot": "381a4b7c8f1e29d708219bceb8dc76e4cad7f1747256d1c15707f32df826b3db",
+    "planned_seconds_including_25pct": 1344.1801387499934,
+    "preflight_sha256": "e032f3e148a3fca1121f5815b62c972a6839f3a0772602452fa6bdc2b835df4e",
+    "registered": {
+      "files": {
+        "AMENDMENT.md": "c430bc2fdbea53072cbc8d7fa3b17a620e493f2d9f8b4b41848e68b14ef50d22",
+        "REGISTRATION.md": "34b33b78a7742cccbba04ba158ed166b803e15adc3fcac9ee8eda6ad282e014d",
+        "engineering.json": "321ed126bd51acadd978cfc279cd90e4f3a8103de154873421239e4c4d4e3bb7",
+        "models.json": "755c3086af7c830f89d53159672aa66c0514bde946d111107b8384aceb939fcd",
+        "pilot.json": "1dba135d89838f309588e01bc2ce236af61c25750f856b11e900576efd6c2f45",
+        "quarantine.json": "a1811008648231a4d2891f4478d87ecf208a5c26eb156079376fc74afbd2ad90",
+        "requirements.in": "77e227214a9003b4cd1d12878b8cd7cfc0a5f05613636569280ae480682b8cad",
+        "sources.json": "44dd7a8db02276c26d640ddd507ccc9c51baeb3d9c632a981ea4eb059a7111a2"
+      },
+      "protocol": "psx-v2-engineering-1",
+      "sha256": "c6354f5465f15b38946ff875e8d53ed7b9cde2d7fa6d066db0ac7928273e700f"
+    },
+    "replay_sha256": "0fc63673465ff592ad64cc5d78411c94cd8947807538c923932f990655ffb7ea",
+    "schedule": {
+      "1_D_0_local": 6000,
+      "1_D_1_local": 1851,
+      "1_H_0_local": 256,
+      "1_H_1_local": 253,
+      "1_P_0_local": 256,
+      "1_P_1_local": 253,
+      "1_R_0_local": 4096,
+      "1_R_1_boundary": 154,
+      "1_R_1_local": 3818,
+      "2_D_0_local": 6000,
+      "2_D_1_local": 1851,
+      "2_H_0_local": 256,
+      "2_H_1_local": 253,
+      "2_P_0_local": 256,
+      "2_P_1_local": 253,
+      "2_R_0_boundary": 4096,
+      "2_R_1_boundary": 3962,
+      "2_R_1_local": 10
+    },
+    "seed": 17,
+    "skipped_no_full_window": 260,
+    "updates": 1074
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "5c339f4a1a8abffd20cb31c699c8762a51861ce22a7a0bfd628a3f42e76a1fc29072db0e540dba94e32d8767265fcd507bbdd25fa111b4c3e0a315e9d583f106"
+}

@@ -16,6 +16,22 @@ def test_calibration_choices_never_export_thresholds_to_roc():
     assert report["n0"] == report["n1"] == 3
 
 
+def test_rank_diagnostic_matches_paired_cells():
+    from psxv2.error_analysis import contrast
+    from psxv2.observations import REFERENCE
+    panel = []
+    for i, (y, v, b) in enumerate(((0, .35, .21), (0, .4, .32), (1, .9, .22), (1, .2, .82))):
+        row = {"root": str(i), "y": y, "sources": ["fixture"],
+               "provenance": [{"style": "example"}]}
+        scores = {"normalized": v.hex(), **{key: b.hex() for key in REFERENCE}}
+        panel.append((row, {"views": [{"scores": scores}]}))
+    obs = contrast(panel, [.001])[0]
+    assert obs["systems"]["normalized"]["tp"] == 1
+    assert obs["matched_cases"][REFERENCE[0]]["v2_only"] == 1
+    assert obs["matched_cases"][REFERENCE[0]]["control_only"] == 1
+    assert obs["matched_cases"][REFERENCE[0]]["by_positive_style"]["example"]["net_hits"] == 0
+
+
 def test_same_host_and_selector_tiebreak():
     from psxv2.diagnostics import same_host
     from psxv2.freeze import choose
