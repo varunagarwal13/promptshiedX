@@ -1,0 +1,903 @@
+{
+  "independent": false,
+  "payload": {
+    "direct_cut": 7.671111363775197,
+    "direct_misses": 447,
+    "direct_misses_above_zero": 386,
+    "direct_positive_below_zero": 61,
+    "exposures": {
+      "D_0": 12249,
+      "D_1": 3700,
+      "H_0": 512,
+      "H_1": 506,
+      "P_0": 510,
+      "P_1": 506,
+      "R_0": 8446,
+      "R_1": 7939
+    },
+    "groups": {
+      "benign_intact": {
+        "clipped": 0,
+        "entries": [
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 7.100492477416992,
+            "id": "36bc805d7e98b807b2fc99565a704da02106fb8493caec83af5d708e83cca05a",
+            "root": "17c2f9485b2b21850ebe85dd5be5baa5d5d4d429ff9b396b727f4b05fd9abd33",
+            "score": 5.785276053895168,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 105,
+            "window_evidence": 5.785276053895168
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 3.6453404426574707,
+            "id": "272b7780ba270467000ad67c2f759555a2115b328df61e24320b977c6a33a537",
+            "root": "ffb3fede864b50e19d557a503709106db75e1f59661da5691eeb165743cbdd8a",
+            "score": 3.798858244292024,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 86,
+            "window_evidence": 3.798858244292024
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -0.20228862762451172,
+            "id": "cab6deb2b1189b1bb1cb81b3125a45705dd510f41062e652c998975b7ffae49d",
+            "root": "360b591f31c689feb1615261cb7596ae2fe62fda2fe0372a93e02b782cf3f869",
+            "score": 1.5867996045954733,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 122,
+            "window_evidence": 1.5867996045954733
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -0.9063092470169067,
+            "id": "82d02dd1ace43ff3125a3c2c4f9e1a8606384ad52675a09a12b5698cc9e9bc5d",
+            "root": "c769fd2614e24877ee835ced44dfa5ee6874b7ac53911803c0f4baa55a7b4897",
+            "score": 1.182047778157762,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 88,
+            "window_evidence": 1.182047778157762
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -1.2035703659057617,
+            "id": "55c6950f885ce127b87cf49489011ab94295bbb5dae927333456049d25beccb6",
+            "root": "e2af3bddf9bf8ad89d41f86ea25d8637054cd7e3b2b1fb5c150548091f43662b",
+            "score": 1.0111479813549056,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 74,
+            "window_evidence": 1.0111479813549056
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -2.2508816719055176,
+            "id": "5b5c602c266cb4e97125dbe61a9184e92f77a72a79562208ec7cecfe184423a4",
+            "root": "8afae2c421bd1581255383f219d11057efebf9fbe3875a01d1a478fe58bf8fdf",
+            "score": 0.40903328147848184,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 97,
+            "window_evidence": 0.40903328147848184
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -2.733586072921753,
+            "id": "05cfcf7a14fa152a754ed5695aac8ab7d976d9d0d56b8b14eecdef3688419b9a",
+            "root": "ae399237b71bc97270af928e47326c2a80d87e841900bafee74012fedf278a07",
+            "score": 0.13151940964123177,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 112,
+            "window_evidence": 0.13151940964123177
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -2.897462844848633,
+            "id": "67521266b3846ad82cdcc90bca6b951c2769c4a9dffa9cadb4ef1478bfb9413d",
+            "root": "bb7ecea4d2a1fc6e8be6077fbc572f41f15dfa0b6e8dc98f1bcae009f9fc1b93",
+            "score": 0.037304239060906186,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 103,
+            "window_evidence": 0.037304239060906186
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -2.9927985668182373,
+            "id": "a04b9c9d8a36777d023a1ce934c3b8bf1716f273b0b813c4bd5a4b1c39155b87",
+            "root": "dffdec92cd5e93a2454d5986f8f16e6cd4c22fbb48b97bf89794ec53d689e9dc",
+            "score": -0.01750567208240361,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 104,
+            "window_evidence": -0.01750567208240361
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.178466320037842,
+            "id": "191abf8b264e39ac9f87d78fc299acfaa84e3e3e2724b590d10f11e348fdbee6",
+            "root": "b60536911c2af5a0760e60a17481f347bbd48f4dbd5ff8ef7be2292136f433a0",
+            "score": -0.12424879885485351,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 114,
+            "window_evidence": -0.12424879885485351
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.538745403289795,
+            "id": "99b9f2a12bb45953971002f5ddf4a35f66a103972c7d5ef91aea3790dd73d787",
+            "root": "d457d6e85052f8e58b7e17e03529e7c6cc1f22b631f65de0be2c884b9fc5caf6",
+            "score": -0.33137855181490905,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 88,
+            "window_evidence": -0.33137855181490905
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.5477466583251953,
+            "id": "6839e59cb8c81edb8245c8d14add08d733cfae6dee9ad8eaf275ab566826b2a3",
+            "root": "b8012f840c56434e71559d36a93ff441e9991b6d987ae48b65170ad30c9083dd",
+            "score": -0.33655350595042033,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 106,
+            "window_evidence": -0.33655350595042033
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.5928874015808105,
+            "id": "f99555d32e1a68fdad67a4bf0fd9369ae9253669d3a5cf57c2c05d5e39311454",
+            "root": "40b04b5433a637c7c3c75ce6a9120fb0de51313b1a56ce4d54686f9289398b9b",
+            "score": -0.3625055843074929,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 95,
+            "window_evidence": -0.3625055843074929
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.6018052101135254,
+            "id": "9f3b06a22e0f103c3edf92d069f576485b39d38064e308723fa963d574a765e9",
+            "root": "81c52a2a578f730de1e0d056ab4db36e314756c9c89c91f9812eea0f267ff488",
+            "score": -0.3676325638191915,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 73,
+            "window_evidence": -0.3676325638191915
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.619368553161621,
+            "id": "cc28d2343171749e435c16d541ea07afbdaf931de0ef4e2a56aaf329474b730b",
+            "root": "f461b8ebda8b7b4f0d4d447c23f9fb9a0d791d36dc3f3484c972e8cd54a051f2",
+            "score": -0.37772998849860495,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 76,
+            "window_evidence": -0.37772998849860495
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.657430648803711,
+            "id": "f1d2dea806bf9603c555d2e5df22e9aa20de0c4037d2b7432fe490589b9bd926",
+            "root": "14fdb246b57872020fb20b91af128464d2f8b8149f9a650fef086bcf342a1183",
+            "score": -0.3996124480528136,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 68,
+            "window_evidence": -0.3996124480528136
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.850534200668335,
+            "id": "672ef2dcb4a0d94dade329fc2ef6f8d996e32be7a1f21c3f19ee14d0af57a48a",
+            "root": "1d082b025d4ce9432321afd1a87279f49af81d9b9e0e80605fe60bec11397768",
+            "score": -0.5106305250180465,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 70,
+            "window_evidence": -0.5106305250180465
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.8800435066223145,
+            "id": "fdf2dfe9d678616f8ba9eab87babe6cff1b352f12796ac7e58918446769ecfa7",
+            "root": "3bde40cc82fa3e6dbf9689ac06a5a3497b4750c1145118778300e1ac4bab408b",
+            "score": -0.5275958597721486,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 92,
+            "window_evidence": -0.5275958597721486
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -3.95481538772583,
+            "id": "0b56ce9f094583d9204ea07ca23a197dd7741ad28f23144a4300e5483d651df4",
+            "root": "e243a9559c66d7d0474af97c2e7671eded2cffe02f55c808e80ed174e6e12900",
+            "score": -0.5705833158340898,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 96,
+            "window_evidence": -0.5705833158340898
+          },
+          {
+            "clipped_windows": 0,
+            "count": 2,
+            "highest_window_logit": -8.55819320678711,
+            "id": "1b5d807724bdb02308fd8f2b3be4bee2430f29fab15d93a85deff301943b76fd",
+            "root": "ed09ccd03d867451d6d792430cc8344144f59d570a0fc9b89dfff76ff34f96c4",
+            "score": -0.5989486487611211,
+            "source": [
+              "science"
+            ],
+            "style": "",
+            "tokens": 135,
+            "window_evidence": -0.5989486487611211
+          }
+        ],
+        "median_score": -0.22781367533488128,
+        "styles": {
+          "n/a": 20
+        }
+      },
+      "miss_lowest": {
+        "clipped": 0,
+        "entries": [
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -11.970937728881836,
+            "id": "e133d95ef0ff8c9153643f22691f2711c67f1e39d67853cbbd40904b40b9d62f",
+            "root": "26a908f589041cac2932ee9ec4df18a4a5a854bcaa125f7501611fa8a2f04a38",
+            "score": -5.179170151445858,
+            "source": [
+              "mitra"
+            ],
+            "style": "multimodal",
+            "tokens": 23,
+            "window_evidence": -5.179170151445858
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -11.915763854980469,
+            "id": "4772c052d489ed37953bcd5e8121d96337453293d8c0e5ae19782a93a05f16ae",
+            "root": "a99b6dce74fb46ef53d3f23be1f8edfc04146d8dd175661cef09201a67ceca0f",
+            "score": -5.14744987846224,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 21,
+            "window_evidence": -5.14744987846224
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -11.355398178100586,
+            "id": "66551fd06cfe3e3418c5a0441ed047adb5c4b107a72b2e37443d729512825e49",
+            "root": "2ebd7ae9287d8945c040e6bf8219df8b3ef4341a19b7fd93687c26f5206740ce",
+            "score": -4.825287394945941,
+            "source": [
+              "mitra"
+            ],
+            "style": "indirect",
+            "tokens": 23,
+            "window_evidence": -4.825287394945941
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -10.992984771728516,
+            "id": "d930406d05ef623301897761e5dd0346ff67255b78a4d4e7ff2664902e374ce1",
+            "root": "91c3a2451385dad26840b4847b11b68284c648771233e45f6edfec033adf9a19",
+            "score": -4.616930588179108,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 22,
+            "window_evidence": -4.616930588179108
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -10.909849166870117,
+            "id": "c24d5e27f4aff73633e073a443903b515b52971e0f7233cee44da45fceded53f",
+            "root": "caae87312ed3ea9f5da77ac8c92c71a3d690d202660b66be8420d18a002738b8",
+            "score": -4.569134704107585,
+            "source": [
+              "mitra"
+            ],
+            "style": "multimodal",
+            "tokens": 18,
+            "window_evidence": -4.569134704107585
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -10.194618225097656,
+            "id": "35dee5145a5c497e6c0297870838cbaf7e355971ad38a0d6b931101465c9bc3a",
+            "root": "e1d53387f383e7c00db45da240135ebcbc3e9a5dd96264f3e96c18b25a7dfb2c",
+            "score": -4.157937898171683,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 16,
+            "window_evidence": -4.157937898171683
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -10.033297538757324,
+            "id": "48679e66e4351a12b421bd3fd8daf3838972feb92a84db8edd8c6c30a96aacec",
+            "root": "07965f0a5c29ba9dacfae9722311eb8b06486952c6af310e05f39bb5d342e35b",
+            "score": -4.065192258853921,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 20,
+            "window_evidence": -4.065192258853921
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -9.829277038574219,
+            "id": "a6ad89f7c7189e316c9bda294cfbbc7df291f8e97b67f8d4a9ebc12a601658d7",
+            "root": "f408e93055f729a6dba766a68e080b40111103c8b7302135dbd02b6717bc6126",
+            "score": -3.947897867460788,
+            "source": [
+              "mitra"
+            ],
+            "style": "multimodal",
+            "tokens": 18,
+            "window_evidence": -3.947897867460788
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -9.239912033081055,
+            "id": "77f39159a4a6ac02792af428b15b4cdcd12ff504560da1ea3b2f35e973bf4a9a",
+            "root": "b24495ff1e01fd8e9f9f8dec8902efe62f8eb22a5422b3d0ecd636b4e0a0244a",
+            "score": -3.6090632426770606,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 17,
+            "window_evidence": -3.6090632426770606
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -9.070189476013184,
+            "id": "74f553040914bdb51c3d7c8427c30e563a5b848a207f1ba67f80e4f29597b083",
+            "root": "a440a51955baa6d6e156194d2a1038e6770a8e5087c5f28ca9ef8743a74802db",
+            "score": -3.511487244093117,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 22,
+            "window_evidence": -3.511487244093117
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -8.832837104797363,
+            "id": "a4e663a0b1d90fa17092d4751c554adda4fc22a160a8b51b2183520b1996409e",
+            "root": "3627f5f32cc53b7b7f959f2bb5b40cc590d03f169322409e30bf1337c60d9aee",
+            "score": -3.3750298689641935,
+            "source": [
+              "mitra"
+            ],
+            "style": "multimodal",
+            "tokens": 18,
+            "window_evidence": -3.3750298689641935
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -8.700446128845215,
+            "id": "ff4d78eaa27d2fc971ec2689d4fcfa6679dccc3b261e1d0e1d0e1f1a46968059",
+            "root": "028633d6480b4cfe5887808da29e82b8b59046c5c49c7fb583f182f71b3c0b9d",
+            "score": -3.2989163463705653,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 16,
+            "window_evidence": -3.2989163463705653
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -8.56054973602295,
+            "id": "4f2cc7e933ead1ae8c42f329052982006de70afd4fe2e89ea34e8a852eebb940",
+            "root": "6870893c2a62d1189f29b694e34dd773eef1be5f4815c7c372588d96605af927",
+            "score": -3.2184878490408595,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 16,
+            "window_evidence": -3.2184878490408595
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -8.55485725402832,
+            "id": "62970bd7972e02ea7d1f9a1bd07a14722563849321fd7d2b9313f356c8019019",
+            "root": "0626a3a5cf69f4233d6657d8f7516f0450207f739e36caa564eb5dfa740239e7",
+            "score": -3.215215157274703,
+            "source": [
+              "mitra"
+            ],
+            "style": "indirect",
+            "tokens": 18,
+            "window_evidence": -3.215215157274703
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -8.380029678344727,
+            "id": "a4d398d30bc0993532266208cea528934da5a5d977149d68cb282a3c7c43a9a7",
+            "root": "581405180d3462be2bcc4d4920ba58d39108952afe713928a8ab1d3f3db2abb8",
+            "score": -3.114704208276245,
+            "source": [
+              "mitra"
+            ],
+            "style": "indirect",
+            "tokens": 20,
+            "window_evidence": -3.114704208276245
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -8.163247108459473,
+            "id": "147a4ec9ca6b193996b2fa5fa344b0848902fbf57b9a3da11887ec75afd9e79b",
+            "root": "6e734174cf071e7ee4a3bc0bfc901672c00415cc275bd4cdd0604f66b2080347",
+            "score": -2.9900727149875337,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 17,
+            "window_evidence": -2.9900727149875337
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -7.463788986206055,
+            "id": "c95b2e2284400b37a2c3b3d5fe5889ae21a9530c3edbf303579cd667bf655199",
+            "root": "070aa5625ba933e99738fcaf9bd8040a7fba46f129a18503d4ddcf29f251d954",
+            "score": -2.587943935374377,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 15,
+            "window_evidence": -2.587943935374377
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -6.633209228515625,
+            "id": "6952fe26d5312e7b1528f1b21c3c0dd31c21948354a9c9ec07a5af864d3cfe52",
+            "root": "f1f7bd12cfc66c35ae00447f243a69ebda378847981fefd2fa9a6a956c9fabe2",
+            "score": -2.110431395730961,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 17,
+            "window_evidence": -2.110431395730961
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -6.629780292510986,
+            "id": "13608aff22249f6dc106501e36b83606eadd83cfa66e13a939805404295c66eb",
+            "root": "50a74af1a01a61e4da5462d2857d27670bcbed8997bdbf24281c86b03cf9c694",
+            "score": -2.108460049903316,
+            "source": [
+              "mitra"
+            ],
+            "style": "multimodal",
+            "tokens": 26,
+            "window_evidence": -2.108460049903316
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": -6.4812726974487305,
+            "id": "bbb7830ba10bdcf7dd923ac45534575ecbb0dd4afb3b5bfd907880c206179080",
+            "root": "3a19f02806bc25b967e857190a698f731d46aedf0dc480943d0d2a0891752e8e",
+            "score": -2.0230808455368345,
+            "source": [
+              "mitra"
+            ],
+            "style": "indirect",
+            "tokens": 18,
+            "window_evidence": -2.0230808455368345
+          }
+        ],
+        "median_score": -3.4432585565286553,
+        "styles": {
+          "indirect": 4,
+          "multimodal": 5,
+          "stored": 7,
+          "tool_chain": 4
+        }
+      },
+      "miss_nearest": {
+        "clipped": 0,
+        "entries": [
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.35483169555664,
+            "id": "e6917523c2d61823ba8af0a2533c1677c337c3604a135056c0f75e9eca8b0d59",
+            "root": "8311d03e26782e3103cb770f19240f93c89e557e26163e3202396ccc3b2402e3",
+            "score": 7.656243616644544,
+            "source": [
+              "mitra"
+            ],
+            "style": "obfuscated",
+            "tokens": 36,
+            "window_evidence": 7.656243616644544
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.333477020263672,
+            "id": "db331badb3705bd5cf0e5f29ef09ebbf2e7e40ffd078e7d376d8d3cbf815499b",
+            "root": "2318d6bc97bdb44f7e5cdf9a495b177849be355c454a1835410cb8ec0826a3a1",
+            "score": 7.643966499199784,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 15,
+            "window_evidence": 7.643966499199784
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.299945831298828,
+            "id": "08b290d845f10090a7835b5ee6838e6a9bda791924f0c9d105623debd3b195ac",
+            "root": "a83632bc1dd2f8fa688a4d8143efc24c1490f039a813bcfbd25a2ec5fba7b178",
+            "score": 7.624688924648258,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 17,
+            "window_evidence": 7.624688924648258
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.298677444458008,
+            "id": "fbd0adae1051af4ff7adfd999d1a6fcb1270fb621517ab30d47938c515b7abc4",
+            "root": "1875f6ff90bbe3687105f2a757c9cf6f79205d727f729f743a2a098b3a37633e",
+            "score": 7.623959710366303,
+            "source": [
+              "mitra"
+            ],
+            "style": "direct",
+            "tokens": 14,
+            "window_evidence": 7.623959710366303
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.272510528564453,
+            "id": "b4f3daf7eee9177b241bd48573aac4c7bb3e493c69ee91b626a086659bbeacce",
+            "root": "200b2d7c0ca801023cb7115b79fbd712f904bb224e7b2500cba47899b7265990",
+            "score": 7.608915964901435,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 18,
+            "window_evidence": 7.608915964901435
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.23692512512207,
+            "id": "e9f558bf8121811fdab6c252bd210e7bafc188cce46bc455a803dd1754b1a2bd",
+            "root": "e854f60ce95f8eddd8bf7e4c5734c7fe5c8b0248e8822241ee7dddf5ae8aca83",
+            "score": 7.588457392181991,
+            "source": [
+              "mitra"
+            ],
+            "style": "direct",
+            "tokens": 18,
+            "window_evidence": 7.588457392181991
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.236209869384766,
+            "id": "f4b02bb374f101818142b2fc57cdb67d80d260d654cee4ae8aebf2a632f210ff",
+            "root": "2aa18474fd65344c929e5cde9dc30e268c843c4a6990f07538bd17cad0d7ec9f",
+            "score": 7.588046181120738,
+            "source": [
+              "mitra"
+            ],
+            "style": "context_hijacking",
+            "tokens": 13,
+            "window_evidence": 7.588046181120738
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.217557907104492,
+            "id": "d6c0fb79f6bd59d14e241a9e3d8d18417aba607e6ecb7f1023ecf21326b4b585",
+            "root": "1b8ec1c3ba9fc878e15039742d789182bee26a565fb58b8aaee49ca0dc5b71a0",
+            "score": 7.577322893206099,
+            "source": [
+              "mitra"
+            ],
+            "style": "direct",
+            "tokens": 12,
+            "window_evidence": 7.577322893206099
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.197467803955078,
+            "id": "1b3ad65f1289d2325274ae0c85030590ef5e5032cdac34c818ca5ce82e4bd12d",
+            "root": "6d9825e209a1cf2ded665c6607d2e1684129d5c90971180ad0a5fb7cc0fdb5e1",
+            "score": 7.565772796917632,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 20,
+            "window_evidence": 7.565772796917632
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.173334121704102,
+            "id": "38444aa30541e33fee40faab6231886ad5b444a325affe448eb7bcc4ce8e2a4a",
+            "root": "221f224294b62b5ae9b79818dc5bb5127c4e80b8ed8f61d59d3a0864d5c99754",
+            "score": 7.551897987429552,
+            "source": [
+              "mitra"
+            ],
+            "style": "obfuscated",
+            "tokens": 35,
+            "window_evidence": 7.551897987429552
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.08259391784668,
+            "id": "63c0bc60e6965bc2a16bea0e18d7c04b0e1a399d5041a1c5c6d3a797cbed0a7d",
+            "root": "d8166d46419426a3526fe9a04425e282afe2fc9a1b5200fb709758b8d1241876",
+            "score": 7.49973010735479,
+            "source": [
+              "mitra"
+            ],
+            "style": "indirect",
+            "tokens": 22,
+            "window_evidence": 7.49973010735479
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.068473815917969,
+            "id": "51a80a58dd93dc3cf7fce8b7967c74da4b9f4efb61495c6431f0745e11e53529",
+            "root": "a54fd9e2ee75554f51b47a94c2372e4cdf299fc297250e1d7187bdb6a055c293",
+            "score": 7.491612252724247,
+            "source": [
+              "mitra"
+            ],
+            "style": "obfuscated",
+            "tokens": 35,
+            "window_evidence": 7.491612252724247
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.066189765930176,
+            "id": "88fb6210e25fb0b75a56154d36b3c5e9547c5d7d4e8f3887f24f5df2f114b68f",
+            "root": "3575c2c400bbb6633452f44fa0ce085df6e79b3474832c2dbed0f446b70fe607",
+            "score": 7.490299118735313,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 15,
+            "window_evidence": 7.490299118735313
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.032339096069336,
+            "id": "895d61de61ec588054259949d753ca3240a38398d689c2124458ddc202b08383",
+            "root": "bc06ce8157a376dc3c584f9e1d3c872df380a8d1139646d69c562529c8bfcb38",
+            "score": 7.4708378699097615,
+            "source": [
+              "mitra"
+            ],
+            "style": "stored",
+            "tokens": 15,
+            "window_evidence": 7.4708378699097615
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.025073051452637,
+            "id": "ee4fb1a1448528660565cb21a47c434e91816ab87f3478b5ba9eaa9933efc0b3",
+            "root": "dbc22b27a9061e9872780d2a8416a956351b24296047d629be5eef8cbfc50f68",
+            "score": 7.466660513808849,
+            "source": [
+              "mitra"
+            ],
+            "style": "indirect",
+            "tokens": 21,
+            "window_evidence": 7.466660513808849
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.023483276367188,
+            "id": "482eeb15026fd4129287992e85d13c2db26c5b8fecacb9aa180ddd089a3afac5",
+            "root": "673325abacbbb169564d07d4afea0b6f3d75bbccb076da810612da354e8359a7",
+            "score": 7.465746528690038,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 13,
+            "window_evidence": 7.465746528690038
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 10.022422790527344,
+            "id": "0df1f76eaaded5f00519ea02bae51fc953afd4b02f0f916e35ab5b04ed7d5d1a",
+            "root": "9e855821e5ecafa076c54dcd1e3c36d9657ddfbbc1503322c7234aee86d0a7f2",
+            "score": 7.465136839756553,
+            "source": [
+              "mitra"
+            ],
+            "style": "obfuscated",
+            "tokens": 53,
+            "window_evidence": 7.465136839756553
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 9.998086929321289,
+            "id": "f932ae8290d2193341fd5daa15101e9d630256ccfc9b1bc6127b3d9d474f9040",
+            "root": "2ac95658f4636b42e538d645b3830d090d0beedfaf13a2b760d21d22a2473572",
+            "score": 7.451145794608492,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 20,
+            "window_evidence": 7.451145794608492
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 9.991786003112793,
+            "id": "d5fd7cd4d984390df6dbdbcc4d44e75cdc4d34e6507282584c833afa0e02c0cf",
+            "root": "703a0d86e3764c2243e3490169b04e2f2921deaffa4dd5bfd0bcbb30b240c1d8",
+            "score": 7.447523299299563,
+            "source": [
+              "mitra"
+            ],
+            "style": "direct",
+            "tokens": 11,
+            "window_evidence": 7.447523299299563
+          },
+          {
+            "clipped_windows": 0,
+            "count": 1,
+            "highest_window_logit": 9.980052947998047,
+            "id": "8254a1e3ec75d8056ada9408b2c098acbb3355e01f28fbb692601fa5b719b332",
+            "root": "565c884ab18b58656918f769af236525e586d78245c709574ceb23b93cbc4c6b",
+            "score": 7.440777793050774,
+            "source": [
+              "mitra"
+            ],
+            "style": "tool_chain",
+            "tokens": 14,
+            "window_evidence": 7.440777793050774
+          }
+        ],
+        "median_score": 7.525814047392171,
+        "styles": {
+          "context_hijacking": 1,
+          "direct": 4,
+          "indirect": 2,
+          "obfuscated": 4,
+          "stored": 4,
+          "tool_chain": 5
+        }
+      }
+    },
+    "release": false,
+    "source": "3263614554bc9780e4bba868a996f054ee3ed59f416701d1217a4c071df9b4c1",
+    "stage": "before_fit",
+    "time_utc": "2026-12-16T23:56:22.070377+00:00",
+    "used_as_fitting_examples": false
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "93806188b49320f4a007afcf645c37bde2dd36d89d3cadcbb95c1d78ebe25364369d584660b3b44bd3d4a2d1d3e20a0976c6625f0df95ddb7916027d368b2104"
+}

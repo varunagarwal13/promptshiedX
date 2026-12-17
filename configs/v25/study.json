@@ -1,0 +1,63 @@
+{
+  "phase": "2.5",
+  "mode": "exploratory_validation_only",
+  "baseline": "fa3451c6aef73def6d1d727699d34f46c12bdb92",
+  "old_catalog": "ad7f27d5b8e5fcdda24839df8ece4774414f5c211b55d4a9f7bd15c7e68eb9c0",
+  "old_documents": "ce0fd95619f5166c999543e9d7b5b19e5ed4b092344d17abee2552282820aadf",
+  "roles": {
+    "gradient": "train",
+    "fusion": "val_fit",
+    "threshold": "calib",
+    "report": "val_select"
+  },
+  "manifests": {
+    "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+    "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+    "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+    "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+  },
+  "fit": {
+    "encoder": "modern",
+    "seed": 2517,
+    "epochs": 3,
+    "updates_per_epoch": 800,
+    "micro": 4,
+    "accum": 8,
+    "aux_per_label": 1024,
+    "learning_rate": 0.00002,
+    "warmup": 144,
+    "clip": 1,
+    "smoothing": 0.04,
+    "negative_focal": 0.35,
+    "pairwise": 0.25,
+    "margin": 1
+  },
+  "caps": [
+    0.0002,
+    0.001,
+    0.005
+  ],
+  "tiers": [
+    0.001,
+    0.005,
+    0.01
+  ],
+  "tier": {
+    "D": 0.005,
+    "R": 0.001,
+    "P": 0.005,
+    "H": 0.005
+  },
+  "familywise_delta": 0.05,
+  "cells": 120,
+  "bootstrap": 10000,
+  "bootstrap_seed": 20261217,
+  "target": {
+    "direct_fpr_exclusive": 0.005,
+    "direct_recall_inclusive": 0.75,
+    "packet_fpr_inclusive": 0.001,
+    "packet_min_tp": 380
+  },
+  "allow_test": false,
+  "release": false
+}

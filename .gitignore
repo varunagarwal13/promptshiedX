@@ -50,6 +50,8 @@ hf_cache/
 # Phase 2 local immutable inputs, checkpoints and individual scores.
 # Small SHA-256 commitments and aggregate reports live under reports/v2.
 /v2_artifacts/
+# Isolated Phase 2.5 weights, replay ledgers and per-root scores.
+/v25_artifacts/
 
 # Model Weights & Git LFS Handling
 # Production models are tracked via Git LFS pointers; untracked caches stay local
