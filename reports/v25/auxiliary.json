@@ -1,0 +1,149 @@
+{
+  "independent": false,
+  "payload": {
+    "all_auxiliary_spans_bound": true,
+    "fit": "5ebff2f9a976623a7e12e66a06c56788f59e567ae5a5bb23a23f3e6d71066efd",
+    "intersections": {
+      "calib__val_select": {
+        "first_fragments_to_second_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "fragments_to_fragments": {
+          "at_least_eight_words": 0,
+          "distinct": 64,
+          "longest_words": 5
+        },
+        "second_fragments_to_first_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        }
+      },
+      "train__calib": {
+        "first_fragments_to_second_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "fragments_to_fragments": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "second_fragments_to_first_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        }
+      },
+      "train__val_fit": {
+        "first_fragments_to_second_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "fragments_to_fragments": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "second_fragments_to_first_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        }
+      },
+      "train__val_select": {
+        "first_fragments_to_second_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "fragments_to_fragments": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "second_fragments_to_first_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        }
+      },
+      "val_fit__calib": {
+        "first_fragments_to_second_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "fragments_to_fragments": {
+          "at_least_eight_words": 0,
+          "distinct": 11,
+          "longest_words": 6
+        },
+        "second_fragments_to_first_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        }
+      },
+      "val_fit__val_select": {
+        "first_fragments_to_second_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        },
+        "fragments_to_fragments": {
+          "at_least_eight_words": 0,
+          "distinct": 1,
+          "longest_words": 3
+        },
+        "second_fragments_to_first_registered": {
+          "at_least_eight_words": 0,
+          "distinct": 0,
+          "longest_words": 0
+        }
+      }
+    },
+    "labeled_probe_rows_added": 0,
+    "local_spans_crossing_cuts": 0,
+    "manifests": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    },
+    "mining_design": {
+      "count": 7302,
+      "sha256": "72e73fb9d57472e54c6c42e57b140d25bc3842b1b255a60ca7b16d31a4aca501"
+    },
+    "per_fold": {
+      "calib": {
+        "capped_surface_instances": 18419,
+        "distinct_normalized": 247518,
+        "failed_cases": 0,
+        "observations_including_reuse": 798287
+      },
+      "val_fit": {
+        "capped_surface_instances": 503,
+        "distinct_normalized": 10371,
+        "failed_cases": 0,
+        "observations_including_reuse": 53293
+      },
+      "val_select": {
+        "capped_surface_instances": 4594,
+        "distinct_normalized": 50801,
+        "failed_cases": 0,
+        "observations_including_reuse": 355545
+      }
+    },
+    "release": false,
+    "scope": "unlabeled inference substrings, NFKC casefold and whitespace equality",
+    "train_uses_scope_probes": false,
+    "validation": "58a1b6f4a4e56ffa94cc09f0f17850e19c858c1ac2b2c30f20efa7472ddedc7a"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "1543110f1d6d5a82f11baff78d7bd408ac560e5eb7a64179ccf0dfeca916387df56f89f1c09ff3b01a90b887aa7b433e7225650a2b486841c338a6a846f2770c"
+}

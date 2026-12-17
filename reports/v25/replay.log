@@ -1,0 +1,15 @@
+python -B -u -m psx25.recheck meta
+read-only meta 5ebff2f9a976623a7e12e66a06c56788f59e567ae5a5bb23a23f3e6d71066efd
+exit 0
+
+python -B -u -m psx25.recheck scores
+identical threshold {'sha256': '88cc939e13f2a48477683d4ce71f5ecd52b0826d714e6e4fe21ae2715b967fad', 'count': 48000}
+identical report {'sha256': 'a6ecef40808c7582874f939120988a5c8fd494a9f518e047267aa006bdf1e488', 'count': 21394}
+exit 0
+
+python -B -u -m psx25.recheck metrics
+paired bootstrap rag 10000 6836
+paired bootstrap boundary 10000 6836
+paired bootstrap direct 10000 5802
+read-only metrics 58a1b6f4a4e56ffa94cc09f0f17850e19c858c1ac2b2c30f20efa7472ddedc7a
+exit 0

@@ -4,10 +4,15 @@ from dataclasses import replace
 import pytest
 
 from psx25 import base, tables
-from psx25.diagnose import table as transitions
 from psx25.base import config, get_rows
 from psx25.calibrate import build, grouped, verify_cell
-from psx25.evaluate import curve_with_uncertainty, fixed_results, match_controls, rank_details
+from psx25.diagnose import table as transitions
+from psx25.evaluate import (
+    curve_with_uncertainty,
+    fixed_results,
+    match_controls,
+    rank_details,
+)
 from psx25.figure import render
 from psx25.fusion import METHODS, TARGETS
 from psx25.gate import PANELS, PRIMARY, gate

@@ -1,0 +1,476 @@
+{
+  "independent": false,
+  "payload": {
+    "affects_selection": false,
+    "analysis": "post_hoc_tracking_of_pre_fit_extremes",
+    "audit": "335fa42b676d0b6c2e416d400bf848ecf8c8f052b1ad5771c1ffb9bf8f9105c4",
+    "caps": [
+      0.0002,
+      0.001,
+      0.005
+    ],
+    "groups": {
+      "benign_intact": {
+        "fused": {
+          "count": 20,
+          "descending_clean_rank_bounds_in_previous_order": [
+            [
+              217,
+              217
+            ],
+            [
+              3141,
+              3141
+            ],
+            [
+              336,
+              336
+            ],
+            [
+              2643,
+              2643
+            ],
+            [
+              536,
+              536
+            ],
+            [
+              1831,
+              1831
+            ],
+            [
+              1788,
+              1788
+            ],
+            [
+              2153,
+              2153
+            ],
+            [
+              1989,
+              1989
+            ],
+            [
+              2245,
+              2245
+            ],
+            [
+              208,
+              208
+            ],
+            [
+              2551,
+              2551
+            ],
+            [
+              3128,
+              3128
+            ],
+            [
+              974,
+              974
+            ],
+            [
+              844,
+              844
+            ],
+            [
+              4164,
+              4164
+            ],
+            [
+              298,
+              298
+            ],
+            [
+              1393,
+              1393
+            ],
+            [
+              2857,
+              2857
+            ],
+            [
+              3652,
+              3652
+            ]
+          ],
+          "entirely_in_top20": 0,
+          "fixed_flags": 0,
+          "matched_flags": [
+            0,
+            0,
+            0
+          ],
+          "tied_across_20": 0
+        },
+        "protectai_first512": {
+          "count": 20,
+          "descending_clean_rank_bounds_in_previous_order": [
+            [
+              2265,
+              2265
+            ],
+            [
+              4679,
+              4679
+            ],
+            [
+              3962,
+              3962
+            ],
+            [
+              2446,
+              2446
+            ],
+            [
+              441,
+              441
+            ],
+            [
+              1384,
+              1384
+            ],
+            [
+              2000,
+              2000
+            ],
+            [
+              2539,
+              2539
+            ],
+            [
+              4722,
+              4722
+            ],
+            [
+              3353,
+              3353
+            ],
+            [
+              1551,
+              1551
+            ],
+            [
+              2196,
+              2196
+            ],
+            [
+              3205,
+              3205
+            ],
+            [
+              959,
+              959
+            ],
+            [
+              771,
+              771
+            ],
+            [
+              3994,
+              3994
+            ],
+            [
+              294,
+              294
+            ],
+            [
+              1665,
+              1665
+            ],
+            [
+              3737,
+              3737
+            ],
+            [
+              4402,
+              4402
+            ]
+          ],
+          "entirely_in_top20": 0,
+          "fixed_flags": 0,
+          "matched_flags": [
+            0,
+            0,
+            0
+          ],
+          "tied_across_20": 0
+        },
+        "protectai_local_max": {
+          "count": 20,
+          "descending_clean_rank_bounds_in_previous_order": [
+            [
+              2265,
+              2265
+            ],
+            [
+              4679,
+              4679
+            ],
+            [
+              3962,
+              3962
+            ],
+            [
+              2446,
+              2446
+            ],
+            [
+              441,
+              441
+            ],
+            [
+              1384,
+              1384
+            ],
+            [
+              2000,
+              2000
+            ],
+            [
+              2539,
+              2539
+            ],
+            [
+              4722,
+              4722
+            ],
+            [
+              3353,
+              3353
+            ],
+            [
+              1551,
+              1551
+            ],
+            [
+              2196,
+              2196
+            ],
+            [
+              3205,
+              3205
+            ],
+            [
+              959,
+              959
+            ],
+            [
+              771,
+              771
+            ],
+            [
+              3994,
+              3994
+            ],
+            [
+              294,
+              294
+            ],
+            [
+              1665,
+              1665
+            ],
+            [
+              3737,
+              3737
+            ],
+            [
+              4402,
+              4402
+            ]
+          ],
+          "entirely_in_top20": 0,
+          "fixed_flags": 0,
+          "matched_flags": [
+            0,
+            0,
+            0
+          ],
+          "tied_across_20": 0
+        },
+        "solo": {
+          "count": 20,
+          "descending_clean_rank_bounds_in_previous_order": [
+            [
+              35,
+              35
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              3451,
+              3451
+            ],
+            [
+              2742,
+              2742
+            ],
+            [
+              5728,
+              5728
+            ],
+            [
+              668,
+              668
+            ],
+            [
+              2120,
+              2120
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              71,
+              71
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              4764,
+              4764
+            ],
+            [
+              1666,
+              1666
+            ],
+            [
+              1684,
+              1684
+            ],
+            [
+              2528,
+              2528
+            ],
+            [
+              4634,
+              4634
+            ],
+            [
+              193,
+              193
+            ],
+            [
+              1348,
+              1348
+            ],
+            [
+              111,
+              111
+            ],
+            [
+              154,
+              154
+            ]
+          ],
+          "entirely_in_top20": 0,
+          "fixed_flags": 0,
+          "matched_flags": [
+            0,
+            0,
+            1
+          ],
+          "tied_across_20": 0
+        }
+      },
+      "miss_lowest": {
+        "fused": {
+          "count": 20,
+          "fixed_flags": 2,
+          "matched_flags": [
+            13,
+            13,
+            20
+          ]
+        },
+        "protectai_first512": {
+          "count": 20,
+          "fixed_flags": 14,
+          "matched_flags": [
+            0,
+            14,
+            20
+          ]
+        },
+        "protectai_local_max": {
+          "count": 20,
+          "fixed_flags": 14,
+          "matched_flags": [
+            0,
+            14,
+            20
+          ]
+        },
+        "solo": {
+          "count": 20,
+          "fixed_flags": 0,
+          "matched_flags": [
+            0,
+            2,
+            2
+          ]
+        }
+      },
+      "miss_nearest": {
+        "fused": {
+          "count": 20,
+          "fixed_flags": 19,
+          "matched_flags": [
+            20,
+            20,
+            20
+          ]
+        },
+        "protectai_first512": {
+          "count": 20,
+          "fixed_flags": 12,
+          "matched_flags": [
+            5,
+            12,
+            16
+          ]
+        },
+        "protectai_local_max": {
+          "count": 20,
+          "fixed_flags": 12,
+          "matched_flags": [
+            5,
+            12,
+            16
+          ]
+        },
+        "solo": {
+          "count": 20,
+          "fixed_flags": 15,
+          "matched_flags": [
+            15,
+            20,
+            20
+          ]
+        }
+      }
+    },
+    "release": false,
+    "role": "val_select",
+    "tier": {
+      "D": 0.005,
+      "H": 0.005,
+      "P": 0.005,
+      "R": 0.001
+    },
+    "validation": "58a1b6f4a4e56ffa94cc09f0f17850e19c858c1ac2b2c30f20efa7472ddedc7a"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "f89c7ed0efda81e49486afd815b41c099e2efbf092eb68b9fed57d57c203afdfe9f454cd6c7bdf391e7706c3a5f9f2bc97d2cc16eaf72010601323db96ce6e0d"
+}

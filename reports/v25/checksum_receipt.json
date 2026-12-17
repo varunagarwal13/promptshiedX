@@ -1,0 +1,23 @@
+{
+  "independent": false,
+  "payload": {
+    "catalog_sha256": "23bb31f57a79d483e552b1803d062011d23fe355f652904ac222893212786ff9",
+    "files": 113,
+    "includes_heldout": false,
+    "local_artifacts": 24,
+    "phase3_authorized": false,
+    "prior": {
+      "archived_changelog": "ce0fd95619f5166c999543e9d7b5b19e5ed4b092344d17abee2552282820aadf",
+      "catalog": "ad7f27d5b8e5fcdda24839df8ece4774414f5c211b55d4a9f7bd15c7e68eb9c0",
+      "local": 88,
+      "public": 136,
+      "signed_reports": 44
+    },
+    "public_files": 89,
+    "release": false,
+    "scope": "Phase 2.5 code, inputs, engineering results and local evidence",
+    "verified_signatures": 36
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "2d9f0e1aa0ab7487a6d26c4e02be32bef7927d17aa465e70287c24cf8d0e5efd3c8e8598976eec6c733ab5ca2c252dc20500296e9bc66fd3b2c10883dbe3c809"
+}

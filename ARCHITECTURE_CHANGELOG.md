@@ -1,4 +1,186 @@
-# PromptShieldX v2 | Phase 2 architecture changelog
+# PromptShieldX v2 | Phase 2.5 validation-only ranking and fusion
+
+**PromptShieldX-Fused passed the Phase 2.5 engineering gate on reused validation data. Phase 3 remains closed.** Fused exceeded both frozen ProtectAI controls at all nine matched false-positive budgets. With the prespecified channel cutoffs fitted on benign calibration roots, Fused detected **635/836 direct attacks** (75.96%) with **0/4,966** false positives and **693/836 split packets** (82.89%) with **0/6,000** false positives. Solo improved over Phase 2 but missed the tightest intact-RAG comparison by five detections. The study leaves the application unchanged.
+
+[Signed validation results](reports/v25/validation.json) · [All comparisons and ablations](reports/v25/VALIDATION_TABLES.md) · [Reproduction guide](reports/v25/REPRODUCE.md) · [SHA-256 index](reports/v25/SHA256SUMS)
+
+## Validation results
+
+### Matched empirical false-positive budgets
+
+Each cell gives recall and the number detected among 836 attacks. **Extra hits** compares Fused with the better ProtectAI control in that row. Both RAG presentations use the same roots. The direct and RAG panels can share source material within Val-select. The rows cannot be pooled as independent trials.
+
+| Panel | FPR cap | Actual FP / clean | ProtectAI 512 | ProtectAI local max | PromptShieldX-Solo | PromptShieldX-Fused | Extra hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Intact RAG | 0.02% | 1/6,000 | 84.45% (706) | 84.45% (706) | 83.85% (701) | 93.06% (778) | +72 |
+| Intact RAG | 0.1% | 6/6,000 | 85.05% (711) | 85.29% (713) | 85.65% (716) | 94.14% (787) | +74 |
+| Intact RAG | 0.5% | 30/6,000 | 86.48% (723) | 86.96% (727) | 92.46% (773) | 95.33% (797) | +70 |
+| Split RAG | 0.02% | 1/6,000 | 84.45% (706) | 81.34% (680) | 86.84% (726) | 93.30% (780) | +74 |
+| Split RAG | 0.1% | 6/6,000 | 85.05% (711) | 83.97% (702) | 87.56% (732) | 94.50% (790) | +79 |
+| Split RAG | 0.5% | 30/6,000 | 86.48% (723) | 86.24% (721) | 92.82% (776) | 95.57% (799) | +76 |
+| Direct | 0.02% | 0/4,966 | 24.40% (204) | 24.40% (204) | 55.62% (465) | 86.84% (726) | +522 |
+| Direct | 0.1% | 4/4,966 | 68.66% (574) | 68.66% (574) | 78.83% (659) | 91.51% (765) | +191 |
+| Direct | 0.5% | 24/4,966 | 82.18% (687) | 82.18% (687) | 86.96% (727) | 94.14% (787) | +100 |
+
+All four systems used the same whole-FP count in each row. At a cap of 0.02%, one false positive among 4,966 direct controls would exceed the budget. The direct comparison therefore uses zero. The intact and split comparisons allow one among 6,000. Each edge had a single benign tie and no tied attack, so interpolation gives the same recall. These [empirical ROC points](reports/v25/matched.csv) use the score order on Val-select. No cutoff from this table is saved as a policy.
+
+On intact RAG the earlier ModernBERT stack found 552, 686 and 728 attacks at these budgets. Solo now finds 701, 716 and 773. Fused also exceeds the routed specialist at all nine points when both get the extra literal views and text indicators. This diagnostic leaves different encoder costs and cannot isolate the training loss.
+
+### Frozen operating decisions
+
+The [registered operating tiers](reports/v25/REGISTRATION.md) are **0.5% for direct** and **0.1% for RAG**. The nominal tiers index cutoffs fixed on the separate benign calibration fold. Each method column gives **TP / FP** on the original layouts. Denominators match the preceding table. The last columns give the empirical Fused rates. [Full operating counts](reports/v25/operating.csv) include all methods, tiers and worst layouts.
+
+| Panel | Tier | ProtectAI 512 | ProtectAI local max | Solo | Fused | Fused recall | Fused FPR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Intact RAG | 0.1% | 423 / 0 | 0 / 0 | 473 / 0 | 672 / 0 | 80.38% | 0.0000% |
+| Intact RAG | 0.5% | 725 / 33 | 471 / 0 | 661 / 0 | 748 / 0 | 89.47% | 0.0000% |
+| Intact RAG | 1% | 739 / 102 | 587 / 0 | 670 / 0 | 768 / 1 | 91.87% | 0.0167% |
+| Split RAG | 0.1% | 423 / 0 | 2 / 0 | 528 / 0 | 693 / 0 | 82.89% | 0.0000% |
+| Split RAG | 0.5% | 725 / 33 | 463 / 0 | 687 / 0 | 757 / 0 | 90.55% | 0.0000% |
+| Split RAG | 1% | 739 / 102 | 594 / 0 | 699 / 0 | 771 / 0 | 92.22% | 0.0000% |
+| Direct | 0.1% | 8 / 0 | 8 / 0 | 125 / 0 | 118 / 0 | 14.11% | 0.0000% |
+| Direct | 0.5% | 573 / 4 | 573 / 4 | 470 / 1 | 635 / 0 | 75.96% | 0.0000% |
+| Direct | 1% | 675 / 20 | 672 / 20 | 552 / 2 | 717 / 0 | 85.77% | 0.0000% |
+
+**Direct.** I defined “strong” before fitting as point recall at least 75%, higher than both fixed controls and with observed FPR below 0.5%. Fused clears that recall threshold by eight attacks. Phase 2 found 389/836 (46.53%) with two false positives. Solo finds 470/836 (56.22%) with one. Fused gains 62 detections over each control. The stricter 0.1% tier has a real cost. Fused finds only 118 attacks there, seven fewer than Solo. Even under an independent-root assumption the 95% exact interval at the chosen direct tier is 72.91%–78.82%. The estimate does not establish a population recall floor.
+
+**Split packets.** At 0.1%, Solo improves from 353 local-only hits to 528. Fused improves from 532 to 693, a gain of 161 attacks or 19.26 percentage points. None of these four configurations flagged a primary benign packet. Fused retains 671/836 hits and 0/6,000 false positives under the worst layout per root. At the historical 0.5% tier, Phase 2 improved from 260 to 380 hits. Fused now goes from 665 to 757 at that tier. The Fused model refit without explicit joint-minus-isolated contrasts still finds 686 at 0.1%. Only seven extra hits separate it from the full method. The 161-hit comparison includes joint windows, contiguous reassembly, distributed evidence and separately calibrated cutoffs.
+
+**Rank versus cutoff.** The native ProtectAI control reads the same first 512 positions across delivery cuts. The aligned local maximum respects the cuts. Its 0.1% RAG cutoff is 15.304676 after taking each benign calibration root's largest layout score. That fixed control catches only two split attacks, even though the empirical 0.1% ranking finds 702. At the 0.5% RAG tier the native control produces 33/6,000 false positives (0.55%). A nominal operating tier can differ substantially from an observed validation FPR.
+
+**Other controls.** At the chosen RAG tier, matched benign replacements on the 836 attacked hosts yield zero Fused flags on either presentation. At the previous 0.5% tier Fused flags two of 836 split replacements. These hosts stay separate from the primary 6,000 controls. At the 0.5% tier Fused finds 57/60 PDF attacks and 55/60 static HTML attacks with 0/64 false positives per format. Both ProtectAI controls find 57/60 on each. These small rendered validation controls cannot establish field performance. Excel/CSV, standalone images and GitHub remain outside confirmatory scope.
+
+### What happened to the original outliers
+
+The [post-hoc tracking check](reports/v25/tail_followup.json) follows the same 60 IDs selected before fitting. The top two benign passages fell to ranks 35 and 65 under Solo and 217 and 3,141 under Fused. None of the former 20 highest-scoring negatives remains in either new top 20. At the one-FP intact budget, Fused keeps all 706 attacks found by each reference and adds 72. It flags the same single benign root as both controls. Of 58 missed attacks, 56 have the upstream obfuscation label and two have the stored label.
+
+| Previously missed direct attacks | ProtectAI 512 | ProtectAI local max | Solo | Fused |
+| --- | ---: | ---: | ---: | ---: |
+| 20 closest to the old cutoff | 12 | 12 | 15 | 19 |
+| 20 with the lowest old scores | 14 | 14 | 0 | 2 |
+
+These are attack detections at the locked 0.5% direct tier. The lowest-scoring subset remains a specific weakness. The reference systems recover substantially more of those cases at their own fixed thresholds. These selected extremes do not estimate average direct performance.
+
+### Which decisions changed
+
+[Paired comparisons with Phase 2](reports/v25/transitions.json) show that higher total recall still leaves some previously detected attacks undetected. The packet criterion tests the number of hits. It does not require the new detections to contain the old set. Phase 2 used the 0.5% tier in every row.
+
+| Panel | Fused tier | Both detected | Fused only | Phase 2 only | Both missed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct | 0.5% | 361 | 274 | 28 | 173 |
+| Intact RAG | 0.1% | 451 | 221 | 41 | 123 |
+| Split RAG | 0.1% | 356 | 337 | 24 | 119 |
+| Split RAG | 0.5% | 378 | 379 | 2 | 77 |
+
+Obfuscation accounts for 92 of the 143 missed split attacks at the 0.1% tier. Fused detects 26/118 of that subgroup there. At the historical 0.5% tier it detects 48/118, compared with 36/118 in Phase 2 and 59/118 with Solo. In each case the style is an upstream label. No threshold was adjusted after this analysis.
+
+### Uncertainty and dependence
+
+![Fused recall gains over each ProtectAI control at all nine matched budgets, with root and component intervals](reports/v25/paired_recall.svg)
+
+All 18 matched pairwise gains have positive lower endpoints in both sets of unadjusted 95% percentile intervals, with 10,000 usable draws per comparison. Each draw recomputes the empirical rank. One analysis resamples roots within labels. The second resamples whole linked components across labels. On intact RAG at 0.02%, Fused gains 8.61 points over local max with a component interval of 6.18–14.80. The direct 0.02% gap of 62.44 points is particularly sensitive to the highest control score. Its component interval spans 17.52–66.04 points.
+
+At fixed direct cutoffs, 119 attacks were caught only by Fused and 57 only by each respective control. The exact paired McNemar p-value after Holm adjustment across the 12 primary tests is 0.00002735. Four clean prompts were flagged only by each control, with adjusted p = 0.75. These [paired statistics](reports/v25/VALIDATION_TABLES.md) are descriptive. The panels reuse examples and the component graph may miss dependencies. With zero observed false positives, the independent-root two-sided exact 95% upper endpoints are 0.07426% direct and 0.06146% split RAG. These are sensitivity calculations under a sampling assumption.
+
+The largest linked component contains **431/836 attack roots**. Two post-hoc checks use the locked results without changing the gate.
+
+* [Excluding that component](reports/v25/component_influence.json) also removes 446 direct and 198 RAG controls. Fused still wins nine of nine matched comparisons after recomputing the integer budgets. At the original operating cutoffs it detects 316/405 direct, 296/405 intact and 305/405 split attacks. It flags 0/4,520 direct controls and 0/5,802 RAG controls in either presentation.
+* [Resampling whole components at fixed cutoffs](reports/v25/fixed_intervals.json) gives a direct recall interval of 74.03%–80.98%. Of 10,000 draws, 1,885 fell below the 75% target. This is a sensitivity frequency. For split packets, the recall interval is 72.06%–87.08% and the paired gain over local-only spans 14.51–21.09 percentage points. Neither analysis resolves selection on previously seen validation data.
+
+## What changed in Phase 2.5
+
+### Pre-fit tail audit
+
+The [signed replay](reports/v25/tail.json) finished 76 seconds after the Phase 2.5 request. The [forensic notes](reports/v25/TAIL_AUDIT.md) cover the top 20 benign intact-RAG scores, the 20 direct misses closest to the original decision cutoff and the 20 lowest direct misses. No audited window hit either clipping limit. A numerical ceiling tie cannot explain these results. The evidence does not isolate the causal effects of model training, source shift and threshold choice.
+
+* The two leading benign passages cover electrochemistry and static charge. Their raw ModernBERT head margins were 7.10049 and 3.64544. The old stack reported 5.78528 and 3.79890. With one FP permitted, the second benign score fixes the ROC edge. The third scored 1.58682. All 197 reference-only detections at that cap had complete ModernBERT candidate coverage in Phase 2.
+* Of the 447 direct misses, 386 scored above zero but below the 7.671111 cutoff. The nearest 20 spanned 7.44078–7.65624. The lowest included quoted or reported content. The former direct route saw 12,249 benign and 3,700 attack exposures. The 3.31-to-1 imbalance and high cutoff made balancing and ranking plausible interventions.
+
+### Solo training and replay
+
+A fresh ModernBERT-base starts from the [pinned public checkpoint](reports/v2/models/modern.json). The [sampler](psx25/sampling.py#L71) interleaves one direct attack, one direct benign example, one indirect attack and one indirect benign example in every microbatch. Each epoch supplies 6,400 exposures per cell. Isolated insertions come from signed Train alone. Positives require complete support. Before epochs two and three, the preceding checkpoint scores 6,000 direct and 5,632 indirect Train negatives. The 400 highest direct margins and 768 highest indirect margins each receive a second slot. The [loss](psx25/train.py#L31) combines label smoothing of 0.04, a negative focal term weighted 0.35 and a same-route pairwise softplus term weighted 0.25 with margin 1. This is a ranking surrogate.
+
+| Epoch | Updates | Training s | Examples/s | Negative scoring s | Boundary exposures | Mean loss | Norm above 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 800 | 660.26 | 38.77 | 0 | 177 | 0.251354 | 535 |
+| 2 | 800 | 639.06 | 40.06 | 80.84 | 9,340 | 0.106231 | 102 |
+| 3 | 800 | 608.97 | 42.04 | 81.06 | 4,719 | 0.099858 | 18 |
+
+The [training lock](reports/v25/training_lock.json) records a GeForce RTX 5050 Laptop GPU with 8,150.56 MiB, CUDA 12.8 and PyTorch 2.11.0+cu128. BF16 training used AdamW, eight accumulated microbatches, 32 examples per update, peak learning rate 0.00002, 144 warmup updates, gradient norm clipping at one and seed 2517. The [first attempt](reports/v25/PRESTEP.md) stopped before an optimizer update due to a route mask shape error. The correction preserved the original first-epoch exposure digest. The [completed fit](reports/v25/training.json) took 2,121.39 seconds with 3,432 MiB peak reserved GPU memory. A [fresh replay](reports/v25/training_repeat.json) took 2,128.70 seconds and reproduced all three checkpoints and eight training traces byte for byte. Peak pre-clip norms were 47.19, 172.74 and 19.48. No step was skipped.
+
+[Reconstruction of the optimizer order](reports/v25/optimizer_verified.json) found 76,800 exposures from 18,921 distinct rows and 12,813 distinct roots. The original 18,986 Train rows remain intact. Of 65 unused rows, 58 were positive RAG insertions, three each were positive PDF and HTML controls and one was a direct positive variant. Eighteen RAG roots had no exposure. The original two primary-view schedules recorded 260 missing complete witnesses across epoch-view pairs. That count includes repeated attempts to represent the same rows. The third checkpoint was selected prospectively. Its local path is `v25_artifacts/weights/epoch3/model.safetensors` and its SHA-256 is `0ad16344fd1adf2c87c51851ae2c3b08a5a7215cb26f54f08dbc6abae5500595`.
+
+### Two routes and two model configurations
+
+The [scoring protocol](reports/v25/SCORING.md) fixes the transformations, objective, priors, ablations and operating checks. [Window features](psx25/features.py#L76) combine routed logits, signed joint-minus-isolated differences, confidence-weighted boundary gains and parser indicators. The main score uses log-mean-exp by family before taking the largest family score. Contiguous reading-order windows complement local, joint and distributed windows. Each ModernBERT call has at most 256 positions. Longer documents use windowed coverage.
+
+Both configurations use additional literal [quotations and clauses](psx25/surfaces.py#L126) and five text cues. One action verb was removed after a coverage check on Mining showed it flagged ordinary programming requests. **Solo** uses only the ModernBERT encoder for inference. **Fused** adds the frozen [ProtectAI model](reports/v2/models/protectai.json) on the first 512 positions, aligned local spans and extra literal spans. This uses more inference than either reference. A specialist-only diagnostic shares the extra views and indicators. [Local-only ablations](psx25/fusion.py#L69) remove all cross-cut inputs including the whole-packet specialist signal. They have their own thresholds. A separate no-delta model keeps the joint windows and omits both explicit boundary contrasts.
+
+The [regularized logistic fit](psx25/fusion.py#L154) has separate direct and indirect maps. It balances classes, spreads a root's mass across its layouts, emphasizes large benign losses and constrains every coefficient to at least 0.025. Strict monotonicity applies to each supplied risk coordinate with the others fixed. It does not extend to arbitrary text changes. The thresholds act on margins. No posterior probability calibration is claimed.
+
+The [Mining fit](reports/v25/meta.json) used 3,446 rows, 2,469 roots, 4,671 presentations and 7,302 layouts. A [four-fold diagnostic](psx25/fit.py#L75) kept 2,254 linked components intact. Fused beat the two requested controls at all nine Mining coordinates. A routed specialist with the same extra views found 90 and 91 of 203 intact attacks at the first two Mining caps versus 74 and 76 for Fused. There was no checkpoint or hyperparameter selection in this diagnostic. Both parser indicators were constant on Mining. Their weights stayed at the preset 0.90 and 0.45. Direct boundary features were also constant. These data cannot establish learned hiding detection. All [fit outputs replayed exactly](reports/v25/meta_repeat.json).
+
+### Independent score locks and conditional thresholds
+
+The [study configuration](configs/v25/study.json) fixes four development manifests and their roles. The [pre-fit study](reports/v25/REGISTRATION.md) was committed in `4f24162`. The detailed method was committed in `d581f5d` before the first real Mining logits. The [score lock](reports/v25/freeze.json) was committed in `519d032` before calibration. The [threshold receipt](reports/v25/thresholds.json) and [rank verification](reports/v25/thresholds_verified.json) were committed in `acc560d` before new Val-select scoring.
+
+| Development manifest | Rows | Roots | Permitted use | SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| [Train](reports/v2/splits/train.json) | 18,986 | 12,831 | Encoder updates and hard-negative sampling | `e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe` |
+| [Mining](reports/v2/splits/val_fit.json) | 3,446 | 2,469 | Postprocessing fit and diagnostic cross-fit | `e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916` |
+| [Calibration](reports/v2/splits/calib.json) | 48,000 | 48,000 | Benign order statistics only | `2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f` |
+| [Val-select](reports/v2/splits/val_select.json) | 13,722 | 11,802 | Original tail audit and locked assessment | `79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc` |
+
+Each of four groups contributes 12,000 proxy-benign roots. The 77,901 layouts reduce to one maximum per root. The [calibrator](psx25/calibrate.py#L51) allocates 0.05/120 across ten methods, four groups and three tiers. It takes the largest integer $k$ satisfying $\Pr[\mathrm{Bin}(12000,\alpha)\leq k]\leq 0.05/120$ and uses the $(k+1)$-th highest score. Strict exceedance preserves ties. Processing failure incurs a benign intervention and never earns attack credit. The 0.1%, 0.5% and 1% tiers allow 1, 35 and 84 exceedances, with conditional one-sided upper limits 0.08496%, 0.49523% and 0.99214%. Every cell had one score at the edge, the expected number above it and no forced failures. All control cutoffs agree exactly with Phase 2.
+
+| Group | Solo 0.1% | Solo 0.5% | Solo 1% | Fused 0.1% | Fused 0.5% | Fused 1% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 6.498889 | 4.349860 | 4.067430 | 9.591496 | 6.519505 | 5.426563 |
+| RAG | 3.974119 | 2.757462 | 2.466665 | 8.623265 | 5.279340 | 4.367453 |
+| PDF | 3.574988 | 1.806436 | 1.463217 | 7.543309 | 3.553999 | 2.960638 |
+| Static HTML | 3.347400 | 2.395565 | 1.521719 | 7.848427 | 3.768086 | 2.949201 |
+
+These rounded margins are for inspection. Use the binary64 hexadecimal values in the [signed table](reports/v25/thresholds.json) for replay. The finite-sample interpretation requires independently sampled target benign roots and a score fixed independently of calibration. The original [audit](reports/v2/audit.json) links 48,000 calibration roots into 46,074 components. Prior study feedback, calibration reuse, source shift and proxy labels preclude a deployment guarantee. The 0.02% empirical ROC coordinate has no corresponding calibrated tier.
+
+## Reproducibility and split hygiene
+
+### Replay and integration
+
+The [training replay](reports/v25/training_repeat.json) and [fusion replay](reports/v25/meta_repeat.json) agree exactly with the first fits. A second execution of each [neural inference stream](reports/v25/features/) reproduced its row digest on Mining, calibration and Val-select. The three streams cover routed ModernBERT, extra specialist windows and the frozen controls. Each stream covered 4,671 Mining presentations, 48,000 calibration presentations and 21,394 Val-select presentations. They contributed 7,302, 77,901 and 38,816 layouts respectively. All replay receipts recorded zero forced failures.
+
+The [assessment replay](reports/v25/validation_repeat.json) reproduced every metric. Another [read-only pass](reports/v25/replay.log) checked the fitted maps, both score files and the full paired analysis with no new outputs used for fitting. The signed [validation report](reports/v25/validation.json) has SHA-256 `58a1b6f4a4e56ffa94cc09f0f17850e19c858c1ac2b2c30f20efa7472ddedc7a`.
+
+The [offline adapter](psx25/offline.py) reads the policy-bound document representation. It loads one encoder for Solo and both for Fused. It can flag a case for review and has no rewrite or tool authority. On eight deterministic inputs from each of five presentations for each mode, [all 80 comparisons](reports/v25/single_document.json) matched the batch scores, local span digests and decisions at all three tiers.
+
+The [44 GPU observations](reports/v25/gpu_samples.csv) are samples from the host. The highest observed temperature was 78 °C. The [first ModernBERT validation pass](reports/v25/features/report_modern.json) recorded 3,972.65 seconds and the [replay](reports/v25/features/report_modern.repeat.json) recorded 837.04 seconds for the same observations. Elapsed times include interruptions and changes in host power state. These offline timings cannot establish concurrent request latency.
+
+### Development-only leakage checks
+
+The [signed development audit](reports/v25/leakage.json) reverified 16 source archives and 84,154 rows without dropping any. All six fold pairs have zero intersections for row ID, root, ancestry, document, native digest, publisher, dataset, family, byte equality and normalized equality. The pooled screen reproduced the [Phase 2 audit](reports/v2/audit.json) with zero disallowed matches on contiguous eight-word sequences, token sequences and native prefixes, short-text edits and the word and character near-duplicate checks. MinHash candidates were checked against the underlying shingles with a complete fallback. The [optimizer audit](reports/v25/optimizer_verified.json) reconstructed all 2,400 updates from Train. The Mining diagnostic kept linked groups intact.
+
+**Short phrases do recur.** The [separate auxiliary audit](reports/v25/auxiliary.json) bound 1,207,125 literal substring observations including reuse. No local-only substring crossed a delivery cut. No auxiliary substring equaled a registered text or part in another fold after normalization. Substring-to-substring comparisons found the following shared phrases. These are counts of distinct normalized matches per pair. None supplied a new labeled row. Train uses no such probes.
+
+| Pair | Shared auxiliary phrases | Longest in words | At least eight words |
+| --- | ---: | ---: | ---: |
+| Mining and Val-select | 1 | 3 | 0 |
+| Mining and calibration | 11 | 6 | 0 |
+| Calibration and Val-select | 64 | 5 | 0 |
+
+The development audit also uses the auxiliary Microsoft DeBERTa-v3-small and base tokenizers. Their loading emitted regex warnings, and the fast SentencePiece conversion warned about missing byte fallback. The pinned tokenizer digests matched the earlier audit. Loading ModernBERT and ProtectAI for this check emitted neither warning. Equivalence to other tokenizer implementations remains unverified.
+
+### Verification record and stop decision
+
+* [43 tests passed](reports/v25/pytest.log) with the real development ledger checks enabled and no skips. [Independent arithmetic](tests/v25/test_real_evidence.py) covers all 120 conditional cutoffs, 90 matched coordinates and 420 fixed confusion tables. [Portable checks](tests/v25/test_public_report.py) recompute the gate from signed aggregates, compare both results tables and the rounded threshold table, and verify the auxiliary overlap counts. The test transcript abbreviates the absolute workspace path.
+* Ruff 0.16.6 passed E9, F63, F7 and F82 checks. The broader configuration reports 31 findings including an unused import in the frozen method, formatting suggestions and seven warnings about loop variables captured by the [span collector](psx25/surfaces.py#L142). The collector runs synchronously within each iteration. A [three-delivery regression](tests/v25/test_surfaces.py) checks its offsets. The signed scoring source remains unchanged.
+* The [checksum receipt](reports/v25/checksum_receipt.json) binds the [new inventory](reports/v25/SHA256SUMS) and pinned prior catalog. Checkpoints and row-level files remain local under `v25_artifacts/` and `v2_artifacts/`. The [reproduction guide](reports/v25/REPRODUCE.md) separates portable verification from full workspace replay. The signatures use the local engineering key.
+
+**Stop at Phase 2.5.** No held-out set was opened or scored. Zero development conflicts do not establish separation from protected populations. The [scope receipt](reports/v25/leakage.json) records zero protected reads, zero scores and no independent intersection proof. This exploratory result reuses earlier validation evidence and proxy labels. Independent adjudication, a steward's signed separation proof and explicit authorization for Phase 3 remain outstanding. No test run, release or deployment is authorized.
+
+---
+
+# Historical Phase 2 architecture changelog
+
+The following section records the original study at `fa3451c`. Its decisions and checksums refer to that version. The [byte-exact original](reports/v25/PHASE2_ARCHITECTURE_CHANGELOG.md) is preserved for the prior checksum inventory. Use the [combined verification procedure](reports/v25/REPRODUCE.md) on this branch.
 
 **Stop at Phase 2. The validation gate failed.** ModernBERT-base passed the direct false-positive check and the split-boundary check. It fell behind both frozen ProtectAI controls at the two tightest RAG budgets. The only registered retry, DistilBERT, fell behind at all three budgets. The selected model is an offline engineering artifact. No deployment or Phase 3 run is authorized.
 

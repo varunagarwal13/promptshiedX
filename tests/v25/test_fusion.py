@@ -4,8 +4,17 @@ import numpy as np
 import pytest
 from scipy.optimize import approx_fprime
 
-from psx25.fusion import (PARAMS, TrainingRow, coordinates, fit_model, logit,
-                           objective, predict, recipe, weights_by_root)
+from psx25.fusion import (
+    PARAMS,
+    TrainingRow,
+    coordinates,
+    fit_model,
+    logit,
+    objective,
+    predict,
+    recipe,
+    weights_by_root,
+)
 from psxv2.observations import REFERENCE
 
 

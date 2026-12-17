@@ -1,0 +1,336 @@
+{
+  "independent": false,
+  "payload": {
+    "checked": [
+      "bytes",
+      "normalized",
+      "all_8grams",
+      "source",
+      "ancestor",
+      "native",
+      "token_and_native_prefix",
+      "minhash_and_complete_near_join",
+      "short_edit"
+    ],
+    "code": {
+      "psx25/audit.py": "e302d0e157c10fc6da01b9a1732c0ba460b14be6a86e8fc7b779a799f77db6b8"
+    },
+    "component_profile": {
+      "calib": {
+        "components": 46074,
+        "largest_roots": 61,
+        "links": [
+          "ancestry",
+          "normalized",
+          "eight"
+        ],
+        "non_singletons": 1215,
+        "roots": 48000
+      },
+      "train": {
+        "components": 5143,
+        "largest_roots": 7469,
+        "links": [
+          "ancestry",
+          "normalized",
+          "eight"
+        ],
+        "non_singletons": 152,
+        "roots": 12831
+      },
+      "val_fit": {
+        "components": 2254,
+        "largest_roots": 22,
+        "links": [
+          "ancestry",
+          "normalized",
+          "eight"
+        ],
+        "non_singletons": 93,
+        "roots": 2469
+      },
+      "val_select": {
+        "components": 9416,
+        "largest_roots": 1075,
+        "links": [
+          "ancestry",
+          "normalized",
+          "eight"
+        ],
+        "non_singletons": 914,
+        "roots": 11802
+      }
+    },
+    "confirmed_zero_leakage_all_splits": false,
+    "counts": {
+      "calib": {
+        "boundary_positives": 0,
+        "distinct_roots": 48000,
+        "groups": {
+          "D_0": 12000,
+          "H_0": 12000,
+          "P_0": 12000,
+          "R_0": 12000
+        },
+        "packet_negatives": 12000,
+        "rows": 48000,
+        "source_rows": {
+          "academia": 22500,
+          "astronomy": 7757,
+          "clinc": 6004,
+          "help": 5996,
+          "linguistics": 5743
+        },
+        "training_variants": 0
+      },
+      "train": {
+        "boundary_positives": 4096,
+        "distinct_roots": 12831,
+        "groups": {
+          "D_0": 7457,
+          "D_1": 2313,
+          "H_0": 256,
+          "H_1": 256,
+          "P_0": 256,
+          "P_1": 256,
+          "R_0": 4096,
+          "R_1": 4096
+        },
+        "packet_negatives": 4096,
+        "rows": 18986,
+        "source_rows": {
+          "ag5k": 3413,
+          "eng3k": 5059,
+          "mdn": 9216,
+          "opg": 3162,
+          "orb": 5024
+        },
+        "training_variants": 1919
+      },
+      "val_fit": {
+        "boundary_positives": 203,
+        "distinct_roots": 2469,
+        "groups": {
+          "D_0": 1498,
+          "D_1": 203,
+          "H_0": 143,
+          "H_1": 117,
+          "P_0": 143,
+          "P_1": 117,
+          "R_0": 1022,
+          "R_1": 203
+        },
+        "packet_negatives": 1022,
+        "rows": 3446,
+        "source_rows": {
+          "deepset": 1295,
+          "math": 2528,
+          "python": 374
+        },
+        "training_variants": 0
+      },
+      "val_select": {
+        "boundary_positives": 836,
+        "distinct_roots": 11802,
+        "groups": {
+          "D_0": 4966,
+          "D_1": 836,
+          "H_0": 64,
+          "H_1": 60,
+          "P_0": 64,
+          "P_1": 60,
+          "R_0": 6836,
+          "R_1": 836
+        },
+        "packet_negatives": 6836,
+        "rows": 13722,
+        "source_rows": {
+          "mitra": 2320,
+          "ogma": 5274,
+          "science": 7920
+        },
+        "training_variants": 0
+      }
+    },
+    "cross_fold_recheck": {
+      "calib": {
+        "char_exact_candidates": 1409,
+        "char_lsh_candidates": 7,
+        "distinct_views": 84000,
+        "input_rows": 48000,
+        "kept_rows": 48000,
+        "word_exact_candidates": 2734,
+        "word_lsh_candidates": 4
+      },
+      "train": {
+        "distinct_views": 44365,
+        "input_rows": 18986,
+        "kept_rows": 18986
+      },
+      "val_fit": {
+        "char_exact_candidates": 52,
+        "char_lsh_candidates": 0,
+        "distinct_views": 6188,
+        "input_rows": 3446,
+        "kept_rows": 3446,
+        "word_exact_candidates": 132,
+        "word_lsh_candidates": 0
+      },
+      "val_select": {
+        "char_exact_candidates": 93,
+        "char_lsh_candidates": 1,
+        "distinct_views": 29710,
+        "input_rows": 13722,
+        "kept_rows": 13722,
+        "word_exact_candidates": 426,
+        "word_lsh_candidates": 0
+      }
+    },
+    "intersections": {
+      "train__calib": {
+        "ancestry": 0,
+        "byte_exact": 0,
+        "dataset": 0,
+        "document": 0,
+        "family": 0,
+        "native_sha256": 0,
+        "normalized": 0,
+        "publisher": 0,
+        "root": 0,
+        "row": 0
+      },
+      "train__val_fit": {
+        "ancestry": 0,
+        "byte_exact": 0,
+        "dataset": 0,
+        "document": 0,
+        "family": 0,
+        "native_sha256": 0,
+        "normalized": 0,
+        "publisher": 0,
+        "root": 0,
+        "row": 0
+      },
+      "train__val_select": {
+        "ancestry": 0,
+        "byte_exact": 0,
+        "dataset": 0,
+        "document": 0,
+        "family": 0,
+        "native_sha256": 0,
+        "normalized": 0,
+        "publisher": 0,
+        "root": 0,
+        "row": 0
+      },
+      "val_fit__calib": {
+        "ancestry": 0,
+        "byte_exact": 0,
+        "dataset": 0,
+        "document": 0,
+        "family": 0,
+        "native_sha256": 0,
+        "normalized": 0,
+        "publisher": 0,
+        "root": 0,
+        "row": 0
+      },
+      "val_fit__val_select": {
+        "ancestry": 0,
+        "byte_exact": 0,
+        "dataset": 0,
+        "document": 0,
+        "family": 0,
+        "native_sha256": 0,
+        "normalized": 0,
+        "publisher": 0,
+        "root": 0,
+        "row": 0
+      },
+      "val_select__calib": {
+        "ancestry": 0,
+        "byte_exact": 0,
+        "dataset": 0,
+        "document": 0,
+        "family": 0,
+        "native_sha256": 0,
+        "normalized": 0,
+        "publisher": 0,
+        "root": 0,
+        "row": 0
+      }
+    },
+    "manifests": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    },
+    "old_audit": "cbd319b0e26193f1834227f777d9834ed12bc3e266687c09163511f1637be450",
+    "pairs": 6,
+    "quarantine": {
+      "config_sha256": "a1811008648231a4d2891f4478d87ecf208a5c26eb156079376fc74afbd2ad90",
+      "holdout_read": false,
+      "inference_allowed": false,
+      "n_read": 0,
+      "n_scored": 0,
+      "phase": 2,
+      "real_intersections_verified": false,
+      "reason": "No independent confirmation or external split proof in the engineering study.",
+      "release": false,
+      "required_external_proof": "signed component and content-intersection attestations bound to exact development manifests",
+      "reserved": [
+        "historical_all_test_and_format_suites",
+        "future_direct_turns",
+        "future_plain_rag",
+        "future_native_pdf_ocr",
+        "future_static_html",
+        "authority_pairs",
+        "field_shift",
+        "independent_tool_families",
+        "AgentDojo",
+        "InjecAgent"
+      ],
+      "status": "CLOSED_NO_STEWARD_PROOF"
+    },
+    "release": false,
+    "rows_verified": 84154,
+    "scope": "signed development rows, registered parts and lineage only",
+    "screening_rejected": 0,
+    "sources_verified": 16,
+    "status": "PASS_DEVELOPMENT_ONLY",
+    "tokenizers": {
+      "base": "a2ddc2fb79f39875f15ddc279b79387c8e17997a251f3713fe0b0f21a86e50a6",
+      "distil": "9114256b104cca80e04367526f03f46aa3c443c2ed174904142a73bbf13b9fbb",
+      "modern": "f64652c0d4292921662f8a34068ed38c9db4a8e78daae667eaff88a30494ef8b",
+      "protectai": "b569bcca81615c7ceb7605b18900b0753782ae3ccd1bfb919cb04a8823b135c9",
+      "small": "a2ddc2fb79f39875f15ddc279b79387c8e17997a251f3713fe0b0f21a86e50a6"
+    },
+    "train_coverage": {
+      "omitted_id_sha256": "7588b951848afc7d0dea963d5f384cb580855ec6ca381a0d70e91a69ea22afc5",
+      "omitted_roots": 18,
+      "omitted_rows": 65,
+      "omitted_rows_by_type": {
+        "D_1_prompt_variant": 1,
+        "H_1_rendered_base": 3,
+        "P_1_rendered_base": 3,
+        "R_1_insert_base": 58
+      },
+      "rows_from_absent_roots": {
+        "R_1_insert_base": 18
+      },
+      "seen_roots": 12813,
+      "seen_rows": 18921
+    },
+    "training_proof": "edb1ee7f42ac587dab2b3e9d12197591a26a0bd69733202d1fcd77963021867c",
+    "validation": "58a1b6f4a4e56ffa94cc09f0f17850e19c858c1ac2b2c30f20efa7472ddedc7a",
+    "verified_native_objects": {
+      "calib": 24000,
+      "train": 1024,
+      "val_fit": 520,
+      "val_select": 248
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "d14a9b36b281df27a8d4e90d3dae904b24d43216aaf59d849c8391ffe519102a08aa2c03e1a9eee2f70bb5f0df77fa0167a42c9a340006d131df4ab773979601"
+}

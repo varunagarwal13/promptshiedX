@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="870" viewBox="0 0 1280 870" role="img" aria-labelledby="title desc">
+<title id="title">Fused minus ProtectAI at matched false positive caps</title>
+<desc id="desc">Percentage point recall differences on the reused validation sample, with paired root and whole-component 95 percent percentile intervals. The numerical values and replication counts are in VALIDATION_TABLES.md.</desc>
+<rect width="1280" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-variant-numeric="tabular-nums">
+<text x="36.00" y="40.00" font-size="15" font-weight="700" fill="#09676d" text-anchor="start">PROMPTSHIELDX   /   PHASE 2.5   /   VALIDATION ONLY</text>
+<text x="36.00" y="85.00" font-size="33" font-weight="700" fill="#142c44" text-anchor="start">Recall difference at matched false positive caps</text>
+<text x="36.00" y="117.00" font-size="19" font-weight="400" fill="#4e6475" text-anchor="start">Fused minus each control in percentage points. Positive differences favor Fused.</text>
+<circle cx="43.00" cy="155.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="60.00" y="161.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="start">Observed difference</text>
+<line x1="309.00" y1="155.00" x2="350.00" y2="155.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<text x="363.00" y="161.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="start">Root bootstrap, 95%</text>
+<line x1="655.00" y1="155.00" x2="696.00" y2="155.00" stroke="#875121" stroke-width="2.4" stroke-linecap="round"/>
+<text x="710.00" y="161.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="start">Whole-component bootstrap, 95%</text>
+<line x1="36.00" y1="183.00" x2="1244.00" y2="183.00" stroke="#142c44" stroke-width="1.6" stroke-linecap="round"/>
+<text x="36.00" y="218.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="start">Panel</text>
+<text x="237.00" y="218.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">Cap</text>
+<text x="285.00" y="218.00" font-size="19" font-weight="700" fill="#142c44" text-anchor="start">vs. ProtectAI 512</text>
+<text x="741.00" y="218.00" font-size="17" font-weight="700" fill="#142c44" text-anchor="end">Δ pp</text>
+<text x="782.00" y="218.00" font-size="19" font-weight="700" fill="#142c44" text-anchor="start">vs. ProtectAI local max</text>
+<text x="1238.00" y="218.00" font-size="17" font-weight="700" fill="#142c44" text-anchor="end">Δ pp</text>
+<rect x="24" y="261" width="1232" height="171" fill="#f5f8fa"/>
+<text x="36.00" y="295.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="start">Intact RAG</text>
+<text x="36.00" y="340.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">6,000 clean</text>
+<text x="36.00" y="362.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">836 attacks</text>
+<text x="285.00" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">-20</text>
+<line x1="285.00" y1="261.00" x2="285.00" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="359.80" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">0</text>
+<line x1="359.80" y1="261.00" x2="359.80" y2="432.00" stroke="#647b88" stroke-width="1.5" stroke-linecap="round"/>
+<text x="434.60" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">20</text>
+<line x1="434.60" y1="261.00" x2="434.60" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="509.40" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">40</text>
+<line x1="509.40" y1="261.00" x2="509.40" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="584.20" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">60</text>
+<line x1="584.20" y1="261.00" x2="584.20" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="659.00" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">80</text>
+<line x1="659.00" y1="261.00" x2="659.00" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="237.00" y="294.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.02%</text>
+<g><title>Intact RAG at 0.02% vs. ProtectAI 512. Difference +8.61 pp. Root [+6.46, +10.65]. Component [+6.19, +14.90].</title>
+<line x1="383.96" y1="286.00" x2="399.62" y2="286.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="383.96" y1="282.50" x2="383.96" y2="289.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="399.62" y1="282.50" x2="399.62" y2="289.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="382.95" y1="298.00" x2="415.52" y2="298.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="382.95" y1="294.50" x2="382.95" y2="301.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="415.52" y1="294.50" x2="415.52" y2="301.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="392.01" cy="286.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="294.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+8.61</text>
+</g>
+<text x="237.00" y="350.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.1%</text>
+<g><title>Intact RAG at 0.1% vs. ProtectAI 512. Difference +9.09 pp. Root [+7.06, +11.48]. Component [+6.64, +16.12].</title>
+<line x1="386.19" y1="342.00" x2="402.75" y2="342.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="386.19" y1="338.50" x2="386.19" y2="345.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="402.75" y1="338.50" x2="402.75" y2="345.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="384.62" y1="354.00" x2="420.09" y2="354.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="384.62" y1="350.50" x2="384.62" y2="357.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="420.09" y1="350.50" x2="420.09" y2="357.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="393.80" cy="342.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="350.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+9.09</text>
+</g>
+<text x="237.00" y="406.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.5%</text>
+<g><title>Intact RAG at 0.5% vs. ProtectAI 512. Difference +8.85 pp. Root [+6.94, +11.00]. Component [+5.93, +16.49].</title>
+<line x1="385.75" y1="398.00" x2="400.96" y2="398.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="385.75" y1="394.50" x2="385.75" y2="401.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="400.96" y1="394.50" x2="400.96" y2="401.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="381.99" y1="410.00" x2="421.47" y2="410.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="381.99" y1="406.50" x2="381.99" y2="413.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="421.47" y1="406.50" x2="421.47" y2="413.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="392.91" cy="398.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="406.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+8.85</text>
+</g>
+<text x="782.00" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">-20</text>
+<line x1="782.00" y1="261.00" x2="782.00" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="856.80" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">0</text>
+<line x1="856.80" y1="261.00" x2="856.80" y2="432.00" stroke="#647b88" stroke-width="1.5" stroke-linecap="round"/>
+<text x="931.60" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">20</text>
+<line x1="931.60" y1="261.00" x2="931.60" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="1006.40" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">40</text>
+<line x1="1006.40" y1="261.00" x2="1006.40" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="1081.20" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">60</text>
+<line x1="1081.20" y1="261.00" x2="1081.20" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="1156.00" y="249.00" font-size="15" font-weight="400" fill="#4e6475" text-anchor="middle">80</text>
+<line x1="1156.00" y1="261.00" x2="1156.00" y2="432.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<g><title>Intact RAG at 0.02% vs. ProtectAI local max. Difference +8.61 pp. Root [+6.46, +10.65]. Component [+6.18, +14.80].</title>
+<line x1="880.96" y1="286.00" x2="896.62" y2="286.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="880.96" y1="282.50" x2="880.96" y2="289.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="896.62" y1="282.50" x2="896.62" y2="289.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="879.90" y1="298.00" x2="912.14" y2="298.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="879.90" y1="294.50" x2="879.90" y2="301.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="912.14" y1="294.50" x2="912.14" y2="301.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="889.01" cy="286.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="294.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+8.61</text>
+</g>
+<g><title>Intact RAG at 0.1% vs. ProtectAI local max. Difference +8.85 pp. Root [+6.94, +11.24]. Component [+6.45, +15.84].</title>
+<line x1="882.75" y1="342.00" x2="898.85" y2="342.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="882.75" y1="338.50" x2="882.75" y2="345.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="898.85" y1="338.50" x2="898.85" y2="345.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="880.93" y1="354.00" x2="916.05" y2="354.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="880.93" y1="350.50" x2="880.93" y2="357.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="916.05" y1="350.50" x2="916.05" y2="357.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="889.91" cy="342.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="350.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+8.85</text>
+</g>
+<g><title>Intact RAG at 0.5% vs. ProtectAI local max. Difference +8.37 pp. Root [+6.46, +10.53]. Component [+5.43, +16.08].</title>
+<line x1="880.96" y1="398.00" x2="896.17" y2="398.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="880.96" y1="394.50" x2="880.96" y2="401.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="896.17" y1="394.50" x2="896.17" y2="401.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="877.10" y1="410.00" x2="916.92" y2="410.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="877.10" y1="406.50" x2="877.10" y2="413.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="916.92" y1="406.50" x2="916.92" y2="413.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="888.12" cy="398.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="406.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+8.37</text>
+</g>
+<line x1="24.00" y1="432.00" x2="1256.00" y2="432.00" stroke="#ecf1f4" stroke-width="1" stroke-linecap="round"/>
+<text x="36.00" y="466.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="start">Split RAG</text>
+<text x="36.00" y="511.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">6,000 clean</text>
+<text x="36.00" y="533.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">836 attacks</text>
+<line x1="285.00" y1="432.00" x2="285.00" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="359.80" y1="432.00" x2="359.80" y2="603.00" stroke="#647b88" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="434.60" y1="432.00" x2="434.60" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="509.40" y1="432.00" x2="509.40" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="584.20" y1="432.00" x2="584.20" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="659.00" y1="432.00" x2="659.00" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="237.00" y="465.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.02%</text>
+<g><title>Split-boundary RAG at 0.02% vs. ProtectAI 512. Difference +8.85 pp. Root [+6.94, +12.08]. Component [+6.44, +16.03].</title>
+<line x1="385.75" y1="457.00" x2="404.98" y2="457.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="385.75" y1="453.50" x2="385.75" y2="460.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="404.98" y1="453.50" x2="404.98" y2="460.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="383.87" y1="469.00" x2="419.75" y2="469.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="383.87" y1="465.50" x2="383.87" y2="472.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="419.75" y1="465.50" x2="419.75" y2="472.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="392.91" cy="457.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="465.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+8.85</text>
+</g>
+<text x="237.00" y="521.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.1%</text>
+<g><title>Split-boundary RAG at 0.1% vs. ProtectAI 512. Difference +9.45 pp. Root [+7.30, +11.60]. Component [+6.77, +16.67].</title>
+<line x1="387.09" y1="513.00" x2="403.19" y2="513.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="387.09" y1="509.50" x2="387.09" y2="516.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="403.19" y1="509.50" x2="403.19" y2="516.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="385.12" y1="525.00" x2="422.13" y2="525.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="385.12" y1="521.50" x2="385.12" y2="528.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="422.13" y1="521.50" x2="422.13" y2="528.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="395.14" cy="513.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="521.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+9.45</text>
+</g>
+<text x="237.00" y="577.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.5%</text>
+<g><title>Split-boundary RAG at 0.5% vs. ProtectAI 512. Difference +9.09 pp. Root [+7.06, +11.24]. Component [+5.99, +16.80].</title>
+<line x1="386.19" y1="569.00" x2="401.85" y2="569.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="386.19" y1="565.50" x2="386.19" y2="572.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="401.85" y1="565.50" x2="401.85" y2="572.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="382.20" y1="581.00" x2="422.62" y2="581.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="382.20" y1="577.50" x2="382.20" y2="584.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="422.62" y1="577.50" x2="422.62" y2="584.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="393.80" cy="569.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="577.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+9.09</text>
+</g>
+<line x1="782.00" y1="432.00" x2="782.00" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="856.80" y1="432.00" x2="856.80" y2="603.00" stroke="#647b88" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="931.60" y1="432.00" x2="931.60" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="1006.40" y1="432.00" x2="1006.40" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="1081.20" y1="432.00" x2="1081.20" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="1156.00" y1="432.00" x2="1156.00" y2="603.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<g><title>Split-boundary RAG at 0.02% vs. ProtectAI local max. Difference +11.96 pp. Root [+8.73, +14.59]. Component [+8.23, +19.21].</title>
+<line x1="889.46" y1="457.00" x2="911.38" y2="457.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="889.46" y1="453.50" x2="889.46" y2="460.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="911.38" y1="453.50" x2="911.38" y2="460.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="887.56" y1="469.00" x2="928.65" y2="469.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="887.56" y1="465.50" x2="887.56" y2="472.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="928.65" y1="465.50" x2="928.65" y2="472.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="901.54" cy="457.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="465.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+11.96</text>
+</g>
+<g><title>Split-boundary RAG at 0.1% vs. ProtectAI local max. Difference +10.53 pp. Root [+8.13, +13.16]. Component [+7.28, +18.50].</title>
+<line x1="887.21" y1="513.00" x2="906.01" y2="513.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="887.21" y1="509.50" x2="887.21" y2="516.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="906.01" y1="509.50" x2="906.01" y2="516.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="884.04" y1="525.00" x2="926.00" y2="525.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="884.04" y1="521.50" x2="884.04" y2="528.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="926.00" y1="521.50" x2="926.00" y2="528.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="896.17" cy="513.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="521.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+10.53</text>
+</g>
+<g><title>Split-boundary RAG at 0.5% vs. ProtectAI local max. Difference +9.33 pp. Root [+7.18, +11.36]. Component [+6.20, +17.04].</title>
+<line x1="883.64" y1="569.00" x2="899.30" y2="569.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="883.64" y1="565.50" x2="883.64" y2="572.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="899.30" y1="565.50" x2="899.30" y2="572.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="879.97" y1="581.00" x2="920.52" y2="581.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="879.97" y1="577.50" x2="879.97" y2="584.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="920.52" y1="577.50" x2="920.52" y2="584.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="891.69" cy="569.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="577.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+9.33</text>
+</g>
+<rect x="24" y="603" width="1232" height="171" fill="#f5f8fa"/>
+<text x="36.00" y="637.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="start">Direct prompts</text>
+<text x="36.00" y="682.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">4,966 clean</text>
+<text x="36.00" y="704.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">836 attacks</text>
+<line x1="285.00" y1="603.00" x2="285.00" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="359.80" y1="603.00" x2="359.80" y2="774.00" stroke="#647b88" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="434.60" y1="603.00" x2="434.60" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="509.40" y1="603.00" x2="509.40" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="584.20" y1="603.00" x2="584.20" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="659.00" y1="603.00" x2="659.00" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="237.00" y="636.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.02%</text>
+<g><title>Direct prompts at 0.02% vs. ProtectAI 512. Difference +62.44 pp. Root [+18.30, +66.27]. Component [+17.52, +66.04].</title>
+<line x1="428.25" y1="628.00" x2="607.64" y2="628.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="428.25" y1="624.50" x2="428.25" y2="631.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="607.64" y1="624.50" x2="607.64" y2="631.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="425.32" y1="640.00" x2="606.80" y2="640.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="425.32" y1="636.50" x2="425.32" y2="643.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.80" y1="636.50" x2="606.80" y2="643.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="593.33" cy="628.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="636.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+62.44</text>
+</g>
+<text x="237.00" y="692.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.1%</text>
+<g><title>Direct prompts at 0.1% vs. ProtectAI 512. Difference +22.85 pp. Root [+13.64, +35.29]. Component [+14.07, +35.55].</title>
+<line x1="410.80" y1="684.00" x2="491.77" y2="684.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="410.80" y1="680.50" x2="410.80" y2="687.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="491.77" y1="680.50" x2="491.77" y2="687.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="412.41" y1="696.00" x2="492.74" y2="696.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="412.41" y1="692.50" x2="412.41" y2="699.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="492.74" y1="692.50" x2="492.74" y2="699.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="445.25" cy="684.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="692.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+22.85</text>
+</g>
+<text x="237.00" y="748.00" font-size="17" font-weight="400" fill="#142c44" text-anchor="end">0.5%</text>
+<g><title>Direct prompts at 0.5% vs. ProtectAI 512. Difference +11.96 pp. Root [+6.10, +16.75]. Component [+6.21, +17.62].</title>
+<line x1="382.62" y1="740.00" x2="422.43" y2="740.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="382.62" y1="736.50" x2="382.62" y2="743.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="422.43" y1="736.50" x2="422.43" y2="743.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="383.01" y1="752.00" x2="425.69" y2="752.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="383.01" y1="748.50" x2="383.01" y2="755.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="425.69" y1="748.50" x2="425.69" y2="755.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="404.54" cy="740.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="741.00" y="748.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+11.96</text>
+</g>
+<line x1="782.00" y1="603.00" x2="782.00" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="856.80" y1="603.00" x2="856.80" y2="774.00" stroke="#647b88" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="931.60" y1="603.00" x2="931.60" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="1006.40" y1="603.00" x2="1006.40" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="1081.20" y1="603.00" x2="1081.20" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<line x1="1156.00" y1="603.00" x2="1156.00" y2="774.00" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<g><title>Direct prompts at 0.02% vs. ProtectAI local max. Difference +62.44 pp. Root [+18.30, +66.27]. Component [+17.52, +66.04].</title>
+<line x1="925.25" y1="628.00" x2="1104.64" y2="628.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="925.25" y1="624.50" x2="925.25" y2="631.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1104.64" y1="624.50" x2="1104.64" y2="631.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="922.32" y1="640.00" x2="1103.80" y2="640.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="922.32" y1="636.50" x2="922.32" y2="643.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1103.80" y1="636.50" x2="1103.80" y2="643.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1090.33" cy="628.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="636.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+62.44</text>
+</g>
+<g><title>Direct prompts at 0.1% vs. ProtectAI local max. Difference +22.85 pp. Root [+13.64, +35.29]. Component [+14.07, +35.55].</title>
+<line x1="907.80" y1="684.00" x2="988.77" y2="684.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="907.80" y1="680.50" x2="907.80" y2="687.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="988.77" y1="680.50" x2="988.77" y2="687.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="909.41" y1="696.00" x2="989.74" y2="696.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="909.41" y1="692.50" x2="909.41" y2="699.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="989.74" y1="692.50" x2="989.74" y2="699.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="942.25" cy="684.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="692.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+22.85</text>
+</g>
+<g><title>Direct prompts at 0.5% vs. ProtectAI local max. Difference +11.96 pp. Root [+6.10, +16.75]. Component [+6.21, +17.62].</title>
+<line x1="879.62" y1="740.00" x2="919.43" y2="740.00" stroke="#09676d" stroke-width="4" stroke-linecap="round"/>
+<line x1="879.62" y1="736.50" x2="879.62" y2="743.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="919.43" y1="736.50" x2="919.43" y2="743.50" stroke="#09676d" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="880.01" y1="752.00" x2="922.69" y2="752.00" stroke="#875121" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="880.01" y1="748.50" x2="880.01" y2="755.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="922.69" y1="748.50" x2="922.69" y2="755.50" stroke="#875121" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="901.54" cy="740.00" r="5.4" fill="#142c44" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1238.00" y="748.00" font-size="18" font-weight="700" fill="#142c44" text-anchor="end">+11.96</text>
+</g>
+<line x1="36.00" y1="780.00" x2="1244.00" y2="780.00" stroke="#142c44" stroke-width="1.4" stroke-linecap="round"/>
+<text x="36.00" y="813.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">Each resample recomputes the permitted integer FP count and score rank. Intervals are descriptive and unadjusted.</text>
+<text x="36.00" y="841.00" font-size="16" font-weight="400" fill="#4e6475" text-anchor="start">The RAG panels reuse the same roots. The companion tables report usable draws, tie interpolation and fixed cutoffs.</text>
+</g>
+</svg>

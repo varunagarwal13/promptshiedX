@@ -5,7 +5,8 @@ import argparse
 import re
 
 from psxv2.artifacts import REPORTS, ROOT, atomic, read, sha, sha_path, write
-from psxv2.catalog import INDEX as PREVIOUS_INDEX, SEAL as PREVIOUS_SEAL
+from psxv2.catalog import INDEX as PREVIOUS_INDEX
+from psxv2.catalog import SEAL as PREVIOUS_SEAL
 from psxv2.catalog import inventory as previous_inventory
 from psxv2.protocol import sign_local, verify_local
 

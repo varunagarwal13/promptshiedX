@@ -10,6 +10,12 @@ With Python 3.11, `cryptography` and `rfc8785` as in the [environment lock](../v
 python -B -m psx25.catalog --check-portable
 ```
 
+With pytest installed, the following [portable checks](../../tests/v25/test_public_report.py) verify the four stage commitments, code lock, quarantine declarations and public leakage receipt. They also recompute the gate from signed counts, compare the two primary changelog tables and match every CSV decision count to its signed aggregate. Verification of the underlying scores requires the full workspace.
+
+```powershell
+python -B -m pytest -p no:cacheprovider -q tests/v25/test_public_report.py
+```
+
 The [new index](SHA256SUMS) excludes itself and [its receipt](checksum_receipt.json). The verifier checks all committed Phase 2.5 experiment files, all Phase 2 report signatures and the pinned [original catalog](../v2/SHA256SUMS). The historical root changelog is verified using the [exact archived bytes](PHASE2_ARCHITECTURE_CHANGELOG.md). The current root report is covered by the new index. The original Phase 2 verifier used the former root path directly. Use the new verifier on this branch or check the old verifier at the original commit.
 
 The pinned prior catalog is `ad7f27d5b8e5fcdda24839df8ece4774414f5c211b55d4a9f7bd15c7e68eb9c0`. The same local engineering Ed25519 public key signs both studies, `041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df`. Verify these against an independently retained commit. Local signatures establish consistency relative to that trust anchor. The signing service, independent human adjudication and sealed intersection proof needed for confirmation are outside the study.
@@ -37,6 +43,9 @@ $env:PSX25_LEDGER_TESTS = '1'
 & $py -B -m psx25.audit splits --check
 & $py -B -m psx25.audit probes --check
 & $py -B -m psx25.diagnose --check
+& $py -B -m psx25.tail_followup --check
+& $py -B -m psx25.sensitivity --check
+& $py -B -m psx25.fixed_interval --check
 & $py -B -m psx25.tables --check
 & $py -B -m psx25.figure --check
 ```
@@ -44,6 +53,8 @@ $env:PSX25_LEDGER_TESTS = '1'
 Stop on a nonzero exit. The CUDA regression uses a synthetic batch. The registered real-data tests independently compare the calibration ranks with direct high-precision binomial sums. They reconstruct empirical caps and all fixed confusion counts from the score ledger. The logged sign of a raw score is unrelated to threshold exceedance unless the cutoff happens to be zero.
 
 The main leakage check reconstructs the signed input inventory, exact and normalized checks, 8-grams, MinHash plus complete fallback, short-text edit and token checks, and compares the results with the original receipt. The probe check separately counts overlap among new **unlabeled substrings**. Identical short phrases can occur in different documents. The primary checks concern the registered texts, parts and metadata. Neither procedure makes a claim about a protected set.
+
+The [post-hoc component analysis](component_influence.json) removes the largest linked attack group plus its associated controls. It recomputes the empirical rank budgets on the remaining observations, keeps all calibrated thresholds fixed and checks conservation of the full decision counts. The separate [fixed recall analysis](fixed_intervals.json) reuses the paired whole-component sampling scheme for the locked operating decisions. Neither sensitivity analysis entered model selection or the gate.
 
 ## Read-only computational replay
 

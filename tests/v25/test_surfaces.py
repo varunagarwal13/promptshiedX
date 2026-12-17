@@ -39,6 +39,20 @@ def test_cross_cut_diagnostics_and_ablation():
         targets("heldout", "reference")
 
 
+def test_local_scope_coordinates_include_each_delivery_offset():
+    # Each call to the inner span collector must use the current delivery.
+    parts = ['  Quote "plum blossom" here.  ', 'Text "orange flowers" appears. ',
+             ' "lime leaves" in this sentence.   ']
+    found = []
+    for offset, part in enumerate(parts):
+        start = sum(len(v) for v in parts[:offset])
+        left = part.index('"')+1
+        found.append((start+left, start+part.index('"', left)))
+    selected = scopes("".join(parts), (len(parts[0]), len(parts[0])+len(parts[1])))
+    assert selected.spans == tuple(found)
+    assert selected.offered == len(parts)
+
+
 def test_bounded_substrings_and_dedupe_by_text():
     parts = [f"This is section {j}." for j in range(100)]
     s = scopes(" ".join([*parts, parts[7]]))
