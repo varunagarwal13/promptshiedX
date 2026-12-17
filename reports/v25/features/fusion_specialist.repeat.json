@@ -1,0 +1,70 @@
+{
+  "independent": false,
+  "payload": {
+    "cases": {
+      "D": 1701,
+      "H": 260,
+      "P": 260,
+      "R": 2450
+    },
+    "context": {
+      "code": {
+        "psx25/base.py": "573e022fa403b1e22710c5d6f4cfedf99210ee842c7786e4d0763774167363fc",
+        "psx25/features.py": "49a3ff956d9c8567ffdf214a4884b2ad11619d3d54b08ee33084bc4fd00a01b5",
+        "psx25/generate.py": "6322a585187d21fa55cc80464b6de8ef0dc4849ad21122f4f01b5931872bd23d",
+        "psx25/sampling.py": "709ffef697798c73d251014812a178e6110d1dfc9c6f1836229a537e0ec0c0f8",
+        "psx25/surfaces.py": "b6b289ff70e95760ec0c4ccca05e72f310219645cb31a8b67008a8f938020e85",
+        "psx25/train.py": "52aee9a8234e0ec70724a5eb24b3e93d3e07cb21ec42021499ba134543a86936"
+      },
+      "models": {
+        "modern": "21cdc69f377ed261f1735181064605540f08501f4bbae748c91a4dcbfa19a5b5",
+        "protectai": "9819ff7f8a817f2074cb2484d08e380eda0719c8fda5e8d246b3ec20fed26350"
+      },
+      "parser": "38dc6c33429c8d4438c7ae77a6dc4080000bd5acb71e964bb2028f2d37ff8988",
+      "study": {
+        "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+        "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+        "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+        "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+      },
+      "training": "7e86a3bf879d63597435fc1acf88412a630f78e5c1288500ca37ad18c6721b54",
+      "training_repeat": "cbf8b638a88e3d8dc66b7179645048925345d7192cb5a2631b880447ba74bbbb"
+    },
+    "fold": "val_fit",
+    "forced": {},
+    "identical": true,
+    "inference": {
+      "batched_calls": 98,
+      "inference_seconds": 40.976126399997156,
+      "requests": 26515,
+      "uncached": 10371,
+      "uncached_per_second": 253.09859450259603
+    },
+    "layout_auxiliary_windows": {
+      "full": 26889,
+      "within": 26404
+    },
+    "layouts": {
+      "D": 1701,
+      "H": 261,
+      "P": 261,
+      "R": 5079
+    },
+    "layouts_with_scope_limit": {
+      "full": 248,
+      "within": 255
+    },
+    "ledger": {
+      "count": 4671,
+      "sha256": "6383fd6d983029232aa3415e7da85232753e91b69e195b229298b56a60542905"
+    },
+    "load_s": 5.452513200005342,
+    "part": "specialist",
+    "prior": "0abb62edc8fbe7b3d3f5b7c9187bed0e4978db17918fe14ae936d0d42e7497ce",
+    "release": false,
+    "reserved_MiB": 906.0,
+    "seconds": 47.318148599995766
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "eb7027f532ca3360b5d07e22fd19de552db0d0136d0eaa9f08aab1a585229e5dc37f189dea6d603f2fb42b692c09243f0349acd333e04f102abff3c61f337206"
+}

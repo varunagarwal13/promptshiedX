@@ -1,0 +1,190 @@
+{
+  "independent": false,
+  "payload": {
+    "code": {
+      "psx25/base.py": "573e022fa403b1e22710c5d6f4cfedf99210ee842c7786e4d0763774167363fc",
+      "psx25/calibrate.py": "bbb138917e2552d6ec2ad828519fb1eeaa6bf38f4299a1063aea037afa6747d6",
+      "psx25/evaluate.py": "267bb25fd882500be1f20d6bb9a759b0c6705ccb08d147c9769d2740e00a4c45",
+      "psx25/features.py": "49a3ff956d9c8567ffdf214a4884b2ad11619d3d54b08ee33084bc4fd00a01b5",
+      "psx25/fit.py": "386216f3abc032d913bed72eea4510cd3eb6b9da04902fc67d70e520eea03870",
+      "psx25/freeze.py": "3adad9288024ca3765a3abe2a04a97a7a495f6ab60e331b1ab0a35fd22929157",
+      "psx25/fusion.py": "9c1c394e66d5cc2144ed7897536a8ae3b64ae127fe06bc4f6bd8e8ffd53dcfd6",
+      "psx25/gate.py": "d5ba464fbcc9c23c1a832f945b1dc8431f3e13516099a44d856f3da2b187828f",
+      "psx25/generate.py": "6322a585187d21fa55cc80464b6de8ef0dc4849ad21122f4f01b5931872bd23d",
+      "psx25/offline.py": "9c2e6b42b19f3a840455764b7eb02cbd4f555e78e2e4ab865a1f5fa5f6d37c02",
+      "psx25/sampling.py": "709ffef697798c73d251014812a178e6110d1dfc9c6f1836229a537e0ec0c0f8",
+      "psx25/scored.py": "5d1fe1f8bef1535ca94a9e670418c64ce6b43753c084f05a14104ff0ddbf89cc",
+      "psx25/surfaces.py": "b6b289ff70e95760ec0c4ccca05e72f310219645cb31a8b67008a8f938020e85",
+      "psx25/train.py": "52aee9a8234e0ec70724a5eb24b3e93d3e07cb21ec42021499ba134543a86936"
+    },
+    "confirmatory": false,
+    "frozen": true,
+    "inputs": {
+      "configs/v25/fusion.json": "a9c37dba66a9af0c7fd4de41c44012bd38ab05ebd2c906340dd151cc37b642c3",
+      "reports/v2/audit.json": "cbd319b0e26193f1834227f777d9834ed12bc3e266687c09163511f1637be450",
+      "reports/v2/calibration.json": "0e38cad9d36d209e72e2aa5b3c84a8621266896cde171d73ebf702fe9718b4b3",
+      "reports/v2/runs/modern/calibration_reference.json": "775d5fe37b9cc07e54ca3d68ed6be1ce0c6f34336885e537b5c636d4bbccd3b2",
+      "reports/v2/runs/modern/validation_reference.json": "60ef733537a44bc76c2ad2bbb4acd86bb2c7be7bab93aa7f60f32d26a371994a",
+      "reports/v2/selection.json": "ab03e09f9f45b426bb1976a161ae8612e1fdefac4c62567b7dc1f5331cb41c3c",
+      "reports/v25/SCORING.md": "727912d72673973fd4cfd43f584506ae5b4df72e7f99cf1af0243eacf4f71080",
+      "reports/v25/meta.json": "5ebff2f9a976623a7e12e66a06c56788f59e567ae5a5bb23a23f3e6d71066efd",
+      "reports/v25/meta_repeat.json": "4546cd5df622e61bb278e06e7cd1ed8504949d22d667dd593062837002960db9",
+      "reports/v25/training.json": "7e86a3bf879d63597435fc1acf88412a630f78e5c1288500ca37ad18c6721b54",
+      "reports/v25/training_lock.json": "24b663b82268a85faa941b84671147ef79ad8d57067d983452f512bcec96bce7",
+      "reports/v25/training_repeat.json": "cbf8b638a88e3d8dc66b7179645048925345d7192cb5a2631b880447ba74bbbb"
+    },
+    "local_uses_coefficients_of": {
+      "fused_local": "fused",
+      "solo_local": "solo"
+    },
+    "manifests": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    },
+    "method_sha256": {
+      "fused": "b6f9087e48a012aac4dfc044f6afc184ca391497b9dc1d816698790f27bc2000",
+      "fused_core": "6c878a35a9751a800747ddc3618c36377eba1379b0214b6cf3ff3c2d1d32e502",
+      "fused_local": "a9f29761041a9d76cb7b210768d274b3072ffa998b4f79ca21715e06434e573f",
+      "fused_no_delta": "3f6a5a4cc8019448620321c3aabd080ce7fa10bf5c7e72c9f4da574826eea969",
+      "protectai_first512": "fdcca9ee2ab503d9750b5b18147cae37fa447a56b7ccc38ca3e9f4d3a73143d3",
+      "protectai_local_max": "3daf4a62aa55c989fbb3e8033434c253b89da040f51c43300c74c5a5cb69443d",
+      "solo": "a8d7620e4d4ee9549dcaa052248f2aa473865bf5513711810c897de052d7060f",
+      "solo_core": "ae0f67bb5676288a2461b952343f1a9217c982c40174bde09345a8cf3ccdb6a5",
+      "solo_local": "b547055a150827d1705ad820f934a566164acb6269ffdf19eae0813cbd53e939",
+      "specialist_routed": "395979edb024056b3d9dd9b2d3549cd2963cf9a59182f76f04d139f9814a5dd1"
+    },
+    "origin": {
+      "manifests": {
+        "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+        "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+        "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+        "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+      },
+      "prior": "ad7f27d5b8e5fcdda24839df8ece4774414f5c211b55d4a9f7bd15c7e68eb9c0",
+      "release": false,
+      "schema": "f820642f776b9bad19442966a3afbc4d0f0c5349d38c05787baadc2c086735cf",
+      "study": {
+        "configs/v25/study.json": "826f602b952669623e261a2b789f58fc3f76de2bd6693f00a5955f8cd0d205cc",
+        "reports/v25/PHASE2_ARCHITECTURE_CHANGELOG.md": "ce0fd95619f5166c999543e9d7b5b19e5ed4b092344d17abee2552282820aadf",
+        "reports/v25/REGISTRATION.md": "44bae1805dd88f0003b9b6395d8d8b87bb7530e9c1f031bf8fb7adf79b0e9892",
+        "reports/v25/TAIL_AUDIT.md": "d10b08edbb3956daadda674a96cfa3562b689c7222afcf21b81f5f6467a93843",
+        "reports/v25/tail.json": "335fa42b676d0b6c2e416d400bf848ecf8c8f052b1ad5771c1ffb9bf8f9105c4"
+      }
+    },
+    "primary": [
+      "fused",
+      "solo",
+      "protectai_first512",
+      "protectai_local_max"
+    ],
+    "quarantine": {
+      "config_sha256": "a1811008648231a4d2891f4478d87ecf208a5c26eb156079376fc74afbd2ad90",
+      "holdout_read": false,
+      "inference_allowed": false,
+      "n_read": 0,
+      "n_scored": 0,
+      "phase": 2,
+      "real_intersections_verified": false,
+      "reason": "No independent confirmation or external split proof in the engineering study.",
+      "release": false,
+      "required_external_proof": "signed component and content-intersection attestations bound to exact development manifests",
+      "reserved": [
+        "historical_all_test_and_format_suites",
+        "future_direct_turns",
+        "future_plain_rag",
+        "future_native_pdf_ocr",
+        "future_static_html",
+        "authority_pairs",
+        "field_shift",
+        "independent_tool_families",
+        "AgentDojo",
+        "InjecAgent"
+      ],
+      "status": "CLOSED_NO_STEWARD_PROOF"
+    },
+    "release": false,
+    "study": {
+      "allow_test": false,
+      "baseline": "fa3451c6aef73def6d1d727699d34f46c12bdb92",
+      "bootstrap": 10000,
+      "bootstrap_seed": 20261217,
+      "caps": [
+        0.0002,
+        0.001,
+        0.005
+      ],
+      "cells": 120,
+      "familywise_delta": 0.05,
+      "fit": {
+        "accum": 8,
+        "aux_per_label": 1024,
+        "clip": 1,
+        "encoder": "modern",
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "margin": 1,
+        "micro": 4,
+        "negative_focal": 0.35,
+        "pairwise": 0.25,
+        "seed": 2517,
+        "smoothing": 0.04,
+        "updates_per_epoch": 800,
+        "warmup": 144
+      },
+      "manifests": {
+        "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+        "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+        "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+        "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+      },
+      "mode": "exploratory_validation_only",
+      "old_catalog": "ad7f27d5b8e5fcdda24839df8ece4774414f5c211b55d4a9f7bd15c7e68eb9c0",
+      "old_documents": "ce0fd95619f5166c999543e9d7b5b19e5ed4b092344d17abee2552282820aadf",
+      "phase": "2.5",
+      "release": false,
+      "roles": {
+        "fusion": "val_fit",
+        "gradient": "train",
+        "report": "val_select",
+        "threshold": "calib"
+      },
+      "target": {
+        "direct_fpr_exclusive": 0.005,
+        "direct_recall_inclusive": 0.75,
+        "packet_fpr_inclusive": 0.001,
+        "packet_min_tp": 380
+      },
+      "tier": {
+        "D": 0.005,
+        "H": 0.005,
+        "P": 0.005,
+        "R": 0.001
+      },
+      "tiers": [
+        0.001,
+        0.005,
+        0.01
+      ]
+    },
+    "systems": [
+      "solo",
+      "fused",
+      "solo_core",
+      "fused_core",
+      "specialist_routed",
+      "fused_no_delta",
+      "fused_local",
+      "solo_local",
+      "protectai_first512",
+      "protectai_local_max"
+    ],
+    "weights": {
+      "config.json": "88db9e19d9d4cfe04cce35615c7fe885709b38dc1397be62c5e52d0517294192",
+      "model.safetensors": "0ad16344fd1adf2c87c51851ae2c3b08a5a7215cb26f54f08dbc6abae5500595"
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "9daa8cbb915efa4af2b1461538e45c4c9477a5412425b25bf0f1f21f92d2b681c788b8579f1f3c7dba397060b1111ecdabc538842be65990299b46ce969f950b"
+}
