@@ -3,7 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from psx25 import base
+from psx25 import base, tables
+from psx25.diagnose import table as transitions
 from psx25.base import config, get_rows
 from psx25.calibrate import build, grouped, verify_cell
 from psx25.evaluate import curve_with_uncertainty, fixed_results, match_controls, rank_details
@@ -112,7 +113,7 @@ def test_gate_includes_zero_fp_cap_and_rejects_ties():
     assert not gate(points, fixed, cfg)["packet"]["pass"]
 
 
-def test_end_to_end_metrics_on_artificial_logits():
+def test_end_to_end_metrics_on_artificial_logits(tmp_path, monkeypatch):
     cfg = {**config(), "bootstrap": 80}
     panels = {}
     for name, group in PANELS.items():
@@ -143,3 +144,18 @@ def test_end_to_end_metrics_on_artificial_logits():
     assert a == curve_with_uncertainty(panel, clusters, cfg)
     assert a["paired_bootstrap"]["solo"][0]["delta95"] == [0., 0.]
     assert rank_details(panel, cfg["caps"])[0]["paired"]["solo"]["both"] == 3
+    report = {"fixed": result, "paired_mcnemar": tests, "matched_hosts": observed,
+              "rankings": dict.fromkeys(PRIMARY, a)}
+    extra = {"fixed": {key: {"pre_fit_audit": {}} for key in PRIMARY}}
+    manifest = tmp_path / "synthetic.txt"
+    manifest.write_text("fixture", encoding="utf-8")
+    monkeypatch.setattr(tables, "VALIDATION", manifest)
+    monkeypatch.setattr(tables, "DESTINATION", manifest)
+    assert len(list(tables.roc_rows(report))) == 90
+    op = list(tables.operating_rows(report, cfg))
+    assert len(op) == 420 and len(tables.csv_bytes(op).splitlines()) == 421
+    summary = tables.detail(report, extra, cfg)
+    assert b"ProtectAI local max" in summary and b"0.02%" in summary
+    assert transitions({"a": True, "b": False}, {"a": False, "b": True})["current_only"] == 1
+    with pytest.raises(ValueError):
+        transitions({"extra": True}, {"unknown": True})

@@ -57,7 +57,8 @@ def check_steps(lines, epoch, cfg):
         loss.append(float.fromhex(row["loss"]))
         norm.append(float.fromhex(row["norm"]))
     check(all(math.isfinite(v) and v >= 0 for v in loss + norm), "Optimizer divergence")
-    return {"loss": math.fsum(loss)/steps, "peak_norm_before_clip": max(norm), "steps": steps}
+    return {"loss": math.fsum(loss)/steps, "peak_norm_before_clip": max(norm),
+            "norm_above_clip": sum(v > cfg["clip"] for v in norm), "steps": steps}
 
 
 def hard_trace(lines, views):
