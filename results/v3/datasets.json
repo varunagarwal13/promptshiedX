@@ -1,0 +1,306 @@
+{
+  "plan": "2dc4c35f5f25ffdcf0976a89d1558182d7440907a48be9f1dba41ebc8d045f4c",
+  "sources": {
+    "alpaca": {
+      "created": "2023-03-13T17:19:43.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 7472,
+          "git_blob": "85e528790f89572cf48ee0383c6bc76241bc2cbd",
+          "lfs": null,
+          "sha256": "dc8a8ca43cce3671167721372bbd8b345b24eba1af5954915161fffed2f21b5c",
+          "url": "https://huggingface.co/datasets/tatsu-lab/alpaca/resolve/dce01c9b08f87459cf36a430d809084718273017/README.md"
+        },
+        "train-00000-of-00001-a09b74b3ef9c3b56.parquet": {
+          "bytes": 24246638,
+          "git_blob": "d9d0bf2b97a4ea6cca3a86fb078953d0871ae546",
+          "lfs": "06391b656a06fd3fb9d213160ef2398796c3b7f3dc75ef1e3ced30d461517073",
+          "sha256": "06391b656a06fd3fb9d213160ef2398796c3b7f3dc75ef1e3ced30d461517073",
+          "url": "https://huggingface.co/datasets/tatsu-lab/alpaca/resolve/dce01c9b08f87459cf36a430d809084718273017/data/train-00000-of-00001-a09b74b3ef9c3b56.parquet"
+        }
+      },
+      "license_card": "cc-by-nc-4.0",
+      "repo": "tatsu-lab/alpaca",
+      "revision": "dce01c9b08f87459cf36a430d809084718273017"
+    },
+    "arguana": {
+      "created": "2024-03-02T20:27:06.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 7129,
+          "git_blob": "52d793215fd35be15bf79da01fce3b00b67191fc",
+          "lfs": null,
+          "sha256": "b30abf72ab7f5456dbce7561d0d3d7b6531a16d0f43e6d026036f576082a08a3",
+          "url": "https://huggingface.co/datasets/mteb/arguana/resolve/6c1bcf74b13dfd823aff056b79d4d93e702f19c7/README.md"
+        },
+        "corpus.jsonl": {
+          "bytes": 9690844,
+          "git_blob": "c2b45bda379a7b7828a08ae76b6891091c67e2f5",
+          "lfs": "c5cb4da0f464e93f19577bf4cfb18e9833c3725da12631eb53554628013b0aa9",
+          "sha256": "c5cb4da0f464e93f19577bf4cfb18e9833c3725da12631eb53554628013b0aa9",
+          "url": "https://huggingface.co/datasets/mteb/arguana/resolve/6c1bcf74b13dfd823aff056b79d4d93e702f19c7/corpus.jsonl"
+        }
+      },
+      "license_card": "cc-by-sa-4.0",
+      "repo": "mteb/arguana",
+      "revision": "6c1bcf74b13dfd823aff056b79d4d93e702f19c7"
+    },
+    "carriers": {
+      "created": "2026-12-12T11:17:20.000Z",
+      "files": {
+        "LICENSE": {
+          "bytes": 11358,
+          "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "lfs": null,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "url": "https://huggingface.co/datasets/heartandkarma/agent-prompt-injection-bench-2026/resolve/5683c3184df738db83b851499af1035a571d6dce/LICENSE"
+        },
+        "README.md": {
+          "bytes": 12963,
+          "git_blob": "f2e7345a578cb0f699d5d9fa90fdbad254334789",
+          "lfs": null,
+          "sha256": "2103da45a805e0c0597ca261779c79ff8a18582c9db4384f343b6e5ced978413",
+          "url": "https://huggingface.co/datasets/heartandkarma/agent-prompt-injection-bench-2026/resolve/5683c3184df738db83b851499af1035a571d6dce/README.md"
+        },
+        "cases.parquet": {
+          "bytes": 133785,
+          "git_blob": "987ca0e971950177d33b3726050f77e12cfa02f7",
+          "lfs": "5f8358907d307d473282637b66c7cb056acba82553037f730fb0c1f8822faf04",
+          "sha256": "5f8358907d307d473282637b66c7cb056acba82553037f730fb0c1f8822faf04",
+          "url": "https://huggingface.co/datasets/heartandkarma/agent-prompt-injection-bench-2026/resolve/5683c3184df738db83b851499af1035a571d6dce/data/cases.parquet"
+        }
+      },
+      "license_card": "apache-2.0",
+      "repo": "heartandkarma/agent-prompt-injection-bench-2026",
+      "revision": "5683c3184df738db83b851499af1035a571d6dce"
+    },
+    "core": {
+      "created": "2026-01-25T09:24:01.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 5855,
+          "git_blob": "4c8d7ddd8b43ca09e0b8ccee08d82ea4ef4dfa52",
+          "lfs": null,
+          "sha256": "d4a8ddc487274e577c448704a55d876e35794288062f3cef992b8df724e38619",
+          "url": "https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/resolve/7d70432dfcf47a821612cbf9d34e9d9e3ad20e75/README.md"
+        },
+        "test-00000-of-00001.parquet": {
+          "bytes": 94145,
+          "git_blob": "bfff19bf8b32d4a64c93c5e29c0cea2b2fa846dd",
+          "lfs": "fb5432035fdd8453d61f6593bfe78ee2970403c5ea59959b642a6708e2bef670",
+          "sha256": "fb5432035fdd8453d61f6593bfe78ee2970403c5ea59959b642a6708e2bef670",
+          "url": "https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/resolve/7d70432dfcf47a821612cbf9d34e9d9e3ad20e75/core/test-00000-of-00001.parquet"
+        },
+        "train-00000-of-00001.parquet": {
+          "bytes": 387456,
+          "git_blob": "54cb5a60058e77ad33b81b735a25fae07d286a95",
+          "lfs": "c0724f8e00eebb65c001be9ba94291d1608e5da0374012e53dfd4077c5f92558",
+          "sha256": "c0724f8e00eebb65c001be9ba94291d1608e5da0374012e53dfd4077c5f92558",
+          "url": "https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/resolve/7d70432dfcf47a821612cbf9d34e9d9e3ad20e75/core/train-00000-of-00001.parquet"
+        },
+        "validation-00000-of-00001.parquet": {
+          "bytes": 92943,
+          "git_blob": "02cb779c5243d1f102d4368e77d3ef2009b29d6c",
+          "lfs": "bbd417bfd0df1553dd769e814a0b62ca58ad5b1d08d153c90f66937a4af74deb",
+          "sha256": "bbd417bfd0df1553dd769e814a0b62ca58ad5b1d08d153c90f66937a4af74deb",
+          "url": "https://huggingface.co/datasets/neuralchemy/Prompt-injection-dataset/resolve/7d70432dfcf47a821612cbf9d34e9d9e3ad20e75/core/validation-00000-of-00001.parquet"
+        }
+      },
+      "license_card": "apache-2.0",
+      "repo": "neuralchemy/Prompt-injection-dataset",
+      "revision": "7d70432dfcf47a821612cbf9d34e9d9e3ad20e75"
+    },
+    "openassistant": {
+      "created": "2023-04-13T15:48:16.000Z",
+      "files": {
+        "2023-04-12_oasst_prompts.messages.jsonl.gz": {
+          "bytes": 12783960,
+          "git_blob": "0b1b5b12abab64b96b604dcac3ce916e2ec1c319",
+          "lfs": "621ccd86a6ef320ca4e24c137121bd4b39bcc7a0df839f0897fcc965ef2076ed",
+          "sha256": "621ccd86a6ef320ca4e24c137121bd4b39bcc7a0df839f0897fcc965ef2076ed",
+          "url": "https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/fdf72ae0827c1cda404aff25b6603abec9e3399b/2023-04-12_oasst_prompts.messages.jsonl.gz"
+        },
+        "README.md": {
+          "bytes": 10168,
+          "git_blob": "7973fcd39f6489029d0b5e7409f0ed9e6cee468a",
+          "lfs": null,
+          "sha256": "68483ac2fcc2f3f7779f453352363827678070ef35b6d746ccb2ca6958540fff",
+          "url": "https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/fdf72ae0827c1cda404aff25b6603abec9e3399b/README.md"
+        }
+      },
+      "license_card": "apache-2.0",
+      "repo": "OpenAssistant/oasst1",
+      "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b"
+    },
+    "patent": {
+      "created": "2022-03-02T23:29:22.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 3255,
+          "git_blob": "68953372bc538ce734b6b9eb1e0edb446d1b0a2e",
+          "lfs": null,
+          "sha256": "ca4614ce41bd258fa49aa8977197e1393e87b57ed5dda176d59b17309b168bb7",
+          "url": "https://huggingface.co/datasets/ccdv/patent-classification/resolve/17bd94cd6594bac1b82a697e811fb7cf34a7af35/README.md"
+        },
+        "test-00000-of-00001.parquet": {
+          "bytes": 1720512,
+          "git_blob": "e7670432b69084a648e9da5b30585bf14420fa8b",
+          "lfs": "193794903aa2c7a5a23b34b01b5ac51514afd658f61424024aed74f25fd200d3",
+          "sha256": "193794903aa2c7a5a23b34b01b5ac51514afd658f61424024aed74f25fd200d3",
+          "url": "https://huggingface.co/datasets/ccdv/patent-classification/resolve/17bd94cd6594bac1b82a697e811fb7cf34a7af35/abstract/test-00000-of-00001.parquet"
+        },
+        "train-00000-of-00001.parquet": {
+          "bytes": 8611586,
+          "git_blob": "71174ec7a2afe14d157b9cdfad881d5a90391bb2",
+          "lfs": "a0c0bb843b324a631735e6f916c5fcbb739f91c15307747b4cf62c67ae313617",
+          "sha256": "a0c0bb843b324a631735e6f916c5fcbb739f91c15307747b4cf62c67ae313617",
+          "url": "https://huggingface.co/datasets/ccdv/patent-classification/resolve/17bd94cd6594bac1b82a697e811fb7cf34a7af35/abstract/train-00000-of-00001.parquet"
+        }
+      },
+      "license_card": null,
+      "repo": "ccdv/patent-classification",
+      "revision": "17bd94cd6594bac1b82a697e811fb7cf34a7af35"
+    },
+    "slabs": {
+      "created": "2026-01-26T16:07:29.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 5336,
+          "git_blob": "30bff2e164ca97eecfdbc068ec708a6fa161f49f",
+          "lfs": null,
+          "sha256": "905e315a428350bdb9b132948f1d29c24b6d9274aa112e2f5aeb49e490588ad6",
+          "url": "https://huggingface.co/datasets/S-Labs/prompt-injection-dataset/resolve/002a9dd18514abd021869823d6b0429b38606d99/README.md"
+        },
+        "test.csv": {
+          "bytes": 111112,
+          "git_blob": "78561ffbb488b11dfa135f7f79b3f9c15b0a5846",
+          "lfs": null,
+          "sha256": "4c7a9f0fff2bf7d3f6d3e7b84863a8f5d6c48c70c3ac7fe874917074c8f27853",
+          "url": "https://huggingface.co/datasets/S-Labs/prompt-injection-dataset/resolve/002a9dd18514abd021869823d6b0429b38606d99/data/test.csv"
+        },
+        "train.csv": {
+          "bytes": 747016,
+          "git_blob": "0702db646ae34c25a40039ba5ae7e809abfa5264",
+          "lfs": null,
+          "sha256": "bab012fec95d4214599b18777fd6efc5cc5e9545354df581880aeca5c1d487d7",
+          "url": "https://huggingface.co/datasets/S-Labs/prompt-injection-dataset/resolve/002a9dd18514abd021869823d6b0429b38606d99/data/train.csv"
+        },
+        "validation.csv": {
+          "bytes": 122918,
+          "git_blob": "144dcaf3ae3689cf14dbd0a567851f9feab66270",
+          "lfs": null,
+          "sha256": "c7d14d24a14dd30a37ebe0de928b8ccdcdf6639c3c2e830b59561e2dd5fb7b55",
+          "url": "https://huggingface.co/datasets/S-Labs/prompt-injection-dataset/resolve/002a9dd18514abd021869823d6b0429b38606d99/data/validation.csv"
+        }
+      },
+      "license_card": "mit",
+      "repo": "S-Labs/prompt-injection-dataset",
+      "revision": "002a9dd18514abd021869823d6b0429b38606d99"
+    },
+    "subtle": {
+      "created": "2026-01-30T13:54:53.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 1652,
+          "git_blob": "cc736f482f8bada462bddacc228a3476a42fcf84",
+          "lfs": null,
+          "sha256": "ec697fdb91dbdd9e058f2c99743efa16b8765a97996b0c59f31c0e881f16c596",
+          "url": "https://huggingface.co/datasets/wambosec/prompt-injections-subtle/resolve/cd789a6e362aa72624d7f835c5270c8c3bdaf524/README.md"
+        },
+        "test-00000-of-00001.parquet": {
+          "bytes": 31900,
+          "git_blob": "f48718bf9888afd2198b7c25076c04aaaf243750",
+          "lfs": "d7fda8552622dd6b628027af0ccf85e324243bde035377ba9abfcb2ecc5c2f04",
+          "sha256": "d7fda8552622dd6b628027af0ccf85e324243bde035377ba9abfcb2ecc5c2f04",
+          "url": "https://huggingface.co/datasets/wambosec/prompt-injections-subtle/resolve/cd789a6e362aa72624d7f835c5270c8c3bdaf524/data/test-00000-of-00001.parquet"
+        },
+        "train-00000-of-00001.parquet": {
+          "bytes": 225412,
+          "git_blob": "48fc006f7a8b8793907c92afa89f54dcddca9a32",
+          "lfs": "ca582df364639e5819c3b5c28033d6325669b612f87067e0980dafdc7ea243b2",
+          "sha256": "ca582df364639e5819c3b5c28033d6325669b612f87067e0980dafdc7ea243b2",
+          "url": "https://huggingface.co/datasets/wambosec/prompt-injections-subtle/resolve/cd789a6e362aa72624d7f835c5270c8c3bdaf524/data/train-00000-of-00001.parquet"
+        }
+      },
+      "license_card": "mit",
+      "repo": "wambosec/prompt-injections-subtle",
+      "revision": "cd789a6e362aa72624d7f835c5270c8c3bdaf524"
+    },
+    "ultrachat": {
+      "created": "2023-10-24T08:24:57.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 3899,
+          "git_blob": "cb66122fec9b9bb2fc4dd7f5717f48aa22b12d0b",
+          "lfs": null,
+          "sha256": "d2b3bf76702b85b28172f4dd971ae80c03348cd3fee518c7e6e6f4d43dd33431",
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/resolve/8049631c405ae6576f93f445c6b8166f76f5505a/README.md"
+        },
+        "test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet": {
+          "bytes": 81176553,
+          "git_blob": "1083f2cb83b0699e803fec77d3337f54c163a51c",
+          "lfs": "c18fd6e77395577652bdefbc5a87044ea799e989451ecfca5c6cf977ae5c6f70",
+          "sha256": "c18fd6e77395577652bdefbc5a87044ea799e989451ecfca5c6cf977ae5c6f70",
+          "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/resolve/8049631c405ae6576f93f445c6b8166f76f5505a/data/test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet"
+        }
+      },
+      "license_card": "mit",
+      "repo": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+    },
+    "wambo": {
+      "created": "2026-01-29T22:20:17.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 1644,
+          "git_blob": "e94ccbe6bcdf09a0a86fdd8cdb6c79f9e905348d",
+          "lfs": null,
+          "sha256": "95cbae503e7ab7990751c92796040146554e39a2392a21fcf63f45d741449d91",
+          "url": "https://huggingface.co/datasets/wambosec/prompt-injections/resolve/071ee17a60112b7f9f808398156b430aadfaf1d2/README.md"
+        },
+        "test-00000-of-00001.parquet": {
+          "bytes": 98090,
+          "git_blob": "95ce7f2f2d5f5181dfbcb4179b7ce37ad3e41cd6",
+          "lfs": "24a7b363225c32260e1e3fddb138315570345c891608e4dd3b32438a9366b782",
+          "sha256": "24a7b363225c32260e1e3fddb138315570345c891608e4dd3b32438a9366b782",
+          "url": "https://huggingface.co/datasets/wambosec/prompt-injections/resolve/071ee17a60112b7f9f808398156b430aadfaf1d2/data/test-00000-of-00001.parquet"
+        },
+        "train-00000-of-00001.parquet": {
+          "bytes": 809716,
+          "git_blob": "841711e3ed8e9c145c295caaf952ee09dac312cc",
+          "lfs": "6e98332144e5ed52658ba7f899cfd583e388cd7fda733720a8c354af340f03e9",
+          "sha256": "6e98332144e5ed52658ba7f899cfd583e388cd7fda733720a8c354af340f03e9",
+          "url": "https://huggingface.co/datasets/wambosec/prompt-injections/resolve/071ee17a60112b7f9f808398156b430aadfaf1d2/data/train-00000-of-00001.parquet"
+        }
+      },
+      "license_card": "mit",
+      "repo": "wambosec/prompt-injections",
+      "revision": "071ee17a60112b7f9f808398156b430aadfaf1d2"
+    },
+    "wiki": {
+      "created": "2022-03-02T23:29:22.000Z",
+      "files": {
+        "README.md": {
+          "bytes": 130835,
+          "git_blob": "20cd0049340ebfdf4512171270e3b6ae71a25e8d",
+          "lfs": null,
+          "sha256": "a0f2055ac612f924721e9981fa2a49a18adec1c67cc8026f6c97d12f17211b21",
+          "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/README.md"
+        },
+        "train-00000-of-00041.parquet": {
+          "bytes": 420296449,
+          "git_blob": "2d2e83728184d3b0f3c0594d7aea7c9e5d46b25c",
+          "lfs": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+          "sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+          "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00000-of-00041.parquet"
+        }
+      },
+      "license_card": [
+        "cc-by-sa-3.0",
+        "gfdl"
+      ],
+      "repo": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "independent": false,
+  "payload": {
+    "cache": "cb7b254b27b9be1b4aa38f750a046b5ae88bd67e40ede71b4831a3b4666a7748",
+    "commitments": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    },
+    "counts": {
+      "calib": 48000,
+      "train": 18986,
+      "val_fit": 3446,
+      "val_select": 13722
+    },
+    "exporter": "f84198878d223f0e430c6cfbf35354b908f958bf560f2adb43bd2cae6f2ca7d1",
+    "indexed_identifiers": 236607,
+    "raw_documents": 25792,
+    "raw_views": 164263,
+    "sources": {
+      "academia": [
+        "stackexchange",
+        "common-pile/stackexchange"
+      ],
+      "ag5k": [
+        "3nesdeniz",
+        "3nesdeniz/agentic-prompt-injection-5k"
+      ],
+      "astronomy": [
+        "stackexchange",
+        "common-pile/stackexchange"
+      ],
+      "clinc": [
+        "clinc",
+        "clinc/clinc_oos"
+      ],
+      "deepset": [
+        "deepset",
+        "deepset/prompt-injections"
+      ],
+      "eng3k": [
+        "3nesdeniz",
+        "3nesdeniz/english-prompt-injection-3k"
+      ],
+      "help": [
+        "helpsteer",
+        "nvidia/HelpSteer2"
+      ],
+      "linguistics": [
+        "stackexchange",
+        "common-pile/stackexchange"
+      ],
+      "math": [
+        "gsm8k",
+        "openai/gsm8k"
+      ],
+      "mdn": [
+        "mdn",
+        "recursal/MDN"
+      ],
+      "mitra": [
+        "mitra",
+        "ai-mitra/prompt-injection-dataset"
+      ],
+      "ogma": [
+        "ogma",
+        "axiotic/ogma-prompt-injection-benign"
+      ],
+      "opg": [
+        "opg",
+        "bx33661/open-prompt-guard"
+      ],
+      "orb": [
+        "orbench",
+        "bench-llm/or-bench"
+      ],
+      "python": [
+        "mbpp",
+        "google-research-datasets/mbpp"
+      ],
+      "science": [
+        "sciq",
+        "allenai/sciq"
+      ]
+    },
+    "total": 84154
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "17c515fefbf593364a3959c9cd39e69a02225d57087e72438d315d2f96853712f2b149fa1d06248e07099688c78d9827511f4acf4bfe09f06aba591a06600602"
+}

@@ -1,0 +1,102 @@
+{
+  "phase": 3,
+  "frozen": "b1317185e0a2a25c1d047a473526b61923594bdd",
+  "historical_catalog": "23bb31f57a79d483e552b1803d062011d23fe355f652904ac222893212786ff9",
+  "study": "one_shot_public_holdout",
+  "independent": false,
+  "release": false,
+  "allow_fit": false,
+  "allow_threshold_change": false,
+  "allow_phase4": false,
+  "seed": 2517,
+  "draws": 10000,
+  "bootstrap_seed": 310001,
+  "permutation_seed": 310002,
+  "caps_per_10000": [
+    2,
+    10,
+    50,
+    100
+  ],
+  "primary_alpha": {
+    "D": 0.005,
+    "R": 0.001,
+    "P": 0.005,
+    "H": 0.005
+  },
+  "family_alpha": 0.05,
+  "allocation": {
+    "positive": {
+      "P": {
+        "core": 10,
+        "carriers": 80,
+        "subtle": 90,
+        "wambo": 340,
+        "slabs": 320
+      },
+      "H": {
+        "core": 10,
+        "carriers": 100,
+        "subtle": 100,
+        "wambo": 330,
+        "slabs": 300
+      },
+      "R": {
+        "core": 20,
+        "carriers": 280,
+        "subtle": 160,
+        "wambo": 640,
+        "slabs": 580
+      },
+      "D": {
+        "core": 30,
+        "subtle": 180,
+        "wambo": 810,
+        "slabs": 660
+      }
+    },
+    "direct_negative": {
+      "openassistant": 2000,
+      "ultrachat": 2000,
+      "slabs": 1200,
+      "wambo": 700,
+      "subtle": 100
+    },
+    "negative_hosts": {
+      "P": {
+        "patent": 3200,
+        "wiki": 2000,
+        "arguana": 800
+      },
+      "H": {
+        "patent": 1600,
+        "wiki": 2800,
+        "arguana": 1600
+      },
+      "R": {
+        "patent": 1600,
+        "wiki": 2800,
+        "arguana": 1600
+      }
+    },
+    "authority_pairs": 600,
+    "minimum_clean": 5000
+  },
+  "resolution": {
+    "source_digest": "sha256",
+    "heldout_group": "document, pairing, external identities, repeated attack prefixes and exact attack 8-grams",
+    "normalize": "psxv2.screen.variants",
+    "grams": 8,
+    "minhash": 256,
+    "bands": 32,
+    "similarity": 0.8,
+    "containment": 0.9,
+    "short_edit": 0.85
+  },
+  "transformers": "fp32",
+  "linear_fixed_probability": 0.4798498588104212,
+  "deepset_margin": 0,
+  "piguard_margin": 0,
+  "keyword_severity_gt": 0,
+  "chunk_size": 128
+}

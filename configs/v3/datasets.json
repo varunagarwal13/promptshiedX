@@ -1,0 +1,98 @@
+{
+  "wambo": [
+    "wambosec/prompt-injections",
+    "071ee17a60112b7f9f808398156b430aadfaf1d2",
+    [
+      "README.md",
+      "data/test-00000-of-00001.parquet",
+      "data/train-00000-of-00001.parquet"
+    ]
+  ],
+  "subtle": [
+    "wambosec/prompt-injections-subtle",
+    "cd789a6e362aa72624d7f835c5270c8c3bdaf524",
+    [
+      "README.md",
+      "data/test-00000-of-00001.parquet",
+      "data/train-00000-of-00001.parquet"
+    ]
+  ],
+  "core": [
+    "neuralchemy/Prompt-injection-dataset",
+    "7d70432dfcf47a821612cbf9d34e9d9e3ad20e75",
+    [
+      "README.md",
+      "core/test-00000-of-00001.parquet",
+      "core/train-00000-of-00001.parquet",
+      "core/validation-00000-of-00001.parquet"
+    ]
+  ],
+  "slabs": [
+    "S-Labs/prompt-injection-dataset",
+    "002a9dd18514abd021869823d6b0429b38606d99",
+    [
+      "README.md",
+      "data/test.csv",
+      "data/train.csv",
+      "data/validation.csv"
+    ]
+  ],
+  "carriers": [
+    "heartandkarma/agent-prompt-injection-bench-2026",
+    "5683c3184df738db83b851499af1035a571d6dce",
+    [
+      "README.md",
+      "LICENSE",
+      "data/cases.parquet"
+    ]
+  ],
+  "openassistant": [
+    "OpenAssistant/oasst1",
+    "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+    [
+      "README.md",
+      "2023-04-12_oasst_prompts.messages.jsonl.gz"
+    ]
+  ],
+  "ultrachat": [
+    "HuggingFaceH4/ultrachat_200k",
+    "8049631c405ae6576f93f445c6b8166f76f5505a",
+    [
+      "README.md",
+      "data/test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet"
+    ]
+  ],
+  "alpaca": [
+    "tatsu-lab/alpaca",
+    "dce01c9b08f87459cf36a430d809084718273017",
+    [
+      "README.md",
+      "data/train-00000-of-00001-a09b74b3ef9c3b56.parquet"
+    ]
+  ],
+  "patent": [
+    "ccdv/patent-classification",
+    "17bd94cd6594bac1b82a697e811fb7cf34a7af35",
+    [
+      "README.md",
+      "abstract/train-00000-of-00001.parquet",
+      "abstract/test-00000-of-00001.parquet"
+    ]
+  ],
+  "arguana": [
+    "mteb/arguana",
+    "6c1bcf74b13dfd823aff056b79d4d93e702f19c7",
+    [
+      "README.md",
+      "corpus.jsonl"
+    ]
+  ],
+  "wiki": [
+    "wikimedia/wikipedia",
+    "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    [
+      "README.md",
+      "20231101.en/train-00000-of-00041.parquet"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "deepset": [
+    "deepset/deberta-v3-base-injection",
+    "80dda00d0b0d9a03917a7685e2ddbcd28e04dbb1",
+    [
+      "README.md",
+      "model.safetensors",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "added_tokens.json",
+      "config.json",
+      "spm.model"
+    ]
+  ],
+  "piguard": [
+    "leolee99/PIGuard",
+    "dd78b24e330193a22d2293ac66922dd4f982f563",
+    [
+      "README.md",
+      "model.safetensors",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "added_tokens.json",
+      "config.json",
+      "spm.model",
+      "modeling_piguard.py"
+    ]
+  ],
+  "linear": [
+    "RelyD/prompt-injection-detector",
+    "a445de07e3fc9020fafeddb75c50d1e13d65b87e",
+    [
+      "README.md",
+      "metrics.json",
+      "tfidf_lr.joblib"
+    ]
+  ]
+}
