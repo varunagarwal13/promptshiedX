@@ -21,6 +21,7 @@ from psx25.fit import FIT_MAPS
 from .backends import FIRST, Models, RULES
 from .fetch import CONF, OUT, STORE, require
 from .seal import HOLDOUT, inputs, verify_holdout
+from .projection import REPORT as PAIRS
 from .stage import STAGES
 from .transport import encode, rows, save_rows, unpack
 
@@ -31,7 +32,8 @@ SHARDS = STORE / "journal"
 PREDICT = OUT / "predictions"
 REGISTRY = OUT / "REGISTRATION.md"
 LOCK_MODULES = ("__init__", "backends", "development", "disjoint", "fetch", "field", "linear",
-                "pool", "ranges", "render", "score", "seal", "select", "stage", "transport")
+                "pool", "projection", "ranges", "render", "score", "seal", "select", "stage", "transport",
+                "metrics", "panels", "diagnostics", "analyze", "resume_pdf")
 
 
 def before():
@@ -42,10 +44,18 @@ def before():
     require(signed(CUTOFFS.with_name("checksum_receipt.json"))["catalog_sha256"]
             == cfg["historical_catalog"], "Baseline catalog mismatch")
     check_old("check")
-    verify_holdout()
+    admitted = verify_holdout()
+    pairs = signed(PAIRS)
+    require(pairs["holdout"] == sha_path(HOLDOUT) and pairs["sample_ids"] == admitted["rows"]
+            and pairs["verifier"] == sha_path(Path(__file__).with_name("projection.py"))
+            and not any(pairs[k] for k in ("development_group_conflicts",
+                        "development_native_conflicts", "conflicting_pair_assignments")),
+            "Second pair audit missing or mismatched")
     modules = [Path(__file__).with_name(k+".py") for k in LOCK_MODULES]
     deps = [*modules, *sorted(CONF.glob("*.json")), HOLDOUT, OUT/"models.json", REGISTRY,
-            RULES, CUTOFFS, FIT_MAPS]
+            PAIRS, OUT/"ANALYSIS_NOTES.md", RULES, CUTOFFS, FIT_MAPS]
+    if (OUT/"render_resume.json").is_file():
+        deps.append(OUT/"render_resume.json")
     locked = receipts(deps)
     return {"versions": locked, "frozen": base, "phase": 3, "read_only": True,
             "score_ledgers": list(STAGES), "threshold": sha_path(CUTOFFS)}
@@ -160,7 +170,7 @@ def one(models, block, shape):
     return result
 
 
-def score(begin):
+def score(begin, max_seconds):
     require(not FINISH.exists(), "Scores are already final. Use CPU replay")
     proof = before()
     ready = signed(READY)
@@ -184,6 +194,8 @@ def score(begin):
                 "Resume needs the original committed lock")
     chain = sha_path(START)
     completed = {}
+    deadline = time.monotonic()+max_seconds
+    produced = 0
     for panel in STAGES:
         paths = []
         steps = ready["admission"][panel]["checks"]
@@ -201,6 +213,9 @@ def score(begin):
             else:
                 require(not shard.exists() and not flag.exists(),
                         "In-flight shard detected. Refusing duplicate scoring.")
+                if produced and time.monotonic() >= deadline:
+                    print("Paused between sealed shards before", name, flush=True)
+                    return
                 with flag.open("xb") as h:
                     h.write(encode(request))
                     h.flush()
@@ -209,6 +224,7 @@ def score(begin):
                 pred = one(models, chunk, expected)
                 record = save_rows(shard, pred)
                 save(receipt, {**record, "request": request, "seconds": time.perf_counter()-t})
+                produced += 1
             chain = sha_path(receipt)
             paths.append(shard)
             if idx % 4 == 0 or idx == len(steps)-1:
@@ -229,8 +245,10 @@ def score(begin):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("action", choices=("check", "begin", "continue"))
-    task = cli.parse_args().action
-    if task == "check":
+    cli.add_argument("--max-seconds", type=int, default=900)
+    args = cli.parse_args()
+    if args.action == "check":
         preflight()
     else:
-        score(task == "begin")
+        require(args.max_seconds > 0, "A positive scoring budget is required")
+        score(args.action == "begin", args.max_seconds)

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>PromptShieldX | Held-out tables</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102843;background:#f3f6f8;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1760px;margin:0 auto;padding:30px 3.5vw}header{background:#102843;color:#fff}header main{padding-bottom:22px}
+h1{font-size:clamp(28px,3.3vw,44px);font-weight:670;letter-spacing:-.04em;margin:8px 0}
+small,footer{font-size:13px}header small{color:#86d9c8;letter-spacing:.13em;font-weight:700}
+header p{color:#d3e0e9;margin:.5rem 0}a{color:inherit;text-underline-offset:.2em}nav{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.92rem;margin-top:16px}
+#filters,.stats,#actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:13px}select,button,input{height:40px;padding:5px 11px;background:white;border-radius:5px;border:1px solid #a9bdcd;font:inherit;color:inherit;max-width:100%}label{font-size:.88rem;font-weight:600;display:grid;gap:5px;max-width:100%}
+select,input{font-weight:420}button{cursor:pointer;background:#006f64;color:white;border-color:#006f64;font-size:.9rem}button:hover{background:#024c44}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e88146}
+#actions{align-items:center;justify-content:space-between;margin:12px 0 9px}#scope{font-size:.95rem;color:#394f64;max-width:1150px;margin:10px 0 14px}
+.stats{margin:23px 0 12px;align-items:baseline}.stats>div{padding:3px 23px 3px 0;border-right:1px solid #a7b8c6}.stats>div:last-child{border:0}
+.stats b{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.stats span{color:#3b586d;font-size:.9rem;margin-left:6px}
+#box{max-height:66vh;overflow:auto;box-shadow:0 2px 10px #0a315008;border-radius:7px;border:1px solid #cbd8df;background:white}
+table{font-size:13.6px;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;white-space:nowrap;border-bottom:1px solid #dde5e9;padding:10px 12px}
+thead th{background:#dfeaf0;font-size:12px;color:#16324d;position:sticky;top:0;z-index:2}
+th button{height:auto;background:none;color:inherit;padding:1px 3px;border:0;font-weight:700;font-size:inherit}th button:hover{background:#c4d5e2}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;box-shadow:2px 0 5px #1538570a}td:first-child{z-index:1;font-weight:550;background:white}thead th:first-child{z-index:3}
+tr:nth-child(2n) td{background:#f7fafb}tr.em td:first-child{color:#006456;font-weight:700}tbody tr:hover td{background:#e6f5ee}
+td.txt,th.txt{text-align:left}td.dim{color:#728396}#caption{font-weight:600;letter-spacing:-.01em}details{margin-top:14px}summary{cursor:pointer;font-weight:600}footer{margin:24px 0;color:#566c80;overflow-wrap:anywhere}
+@media print{#filters,button,nav{display:none}#box{max-height:none;overflow:visible}main{padding:0}body{background:white}td,th{font-size:9pt;padding:2px 4px}}
+</style></head>
+<body>
+<header><main><small>PROMPTSHIELDX &nbsp; / &nbsp; PHASE 3 &nbsp; / &nbsp; B131718</small>
+<h1>Held-out evaluation tables</h1>
+<p>One frozen scoring pass on a locally signed public-source holdout. Labels are proxies. Independent confirmation remains open.</p>
+<nav><a href="../../EVALUATION_REPORT.md">Evaluation report</a><a href="plots/figures.pdf">Vector figures</a><a href="REGISTRATION.md">Protocol</a><a href="metrics_summary.json">Metrics JSON</a><a href="SHA256SUMS">Checksums</a></nav>
+</main></header>
+<main>
+<section id="filters" aria-label="Filters">
+<label>Table<select id="which"></select></label>
+<label>Panel<select id="panel"></select></label>
+<label>Method<select id="method"></select></label>
+<label id="axisLabel">Breakdown<select id="axis"></select></label>
+<label>Find<input id="query" type="search" placeholder="Source, control or layer"></label>
+<button id="reset">Reset</button>
+</section>
+<div class="stats" id="numbers"></div>
+<p id="scope"></p>
+<div id="actions"><span id="caption" aria-live="polite"></span><label style="display:flex;align-items:center"><input id="all" type="checkbox">Show all recorded fields</label></div>
+<div id="box" role="region" aria-label="Results. Select a column heading to sort." tabindex="0"><table><thead id="heads"></thead><tbody id="body"></tbody></table></div>
+<details><summary>Definitions and interpretation</summary>
+<p>R@x is the largest whole-tie recall within an empirical x% false-positive budget. At small denominators, a cap can allow no false positives. NA marks a missing class or an infeasible budget. Frozen TP and FP count decisions at the original cutoffs. AP is noninterpolated average precision. The bootstrap resamples paired components 10,000 times.</p>
+<p>Percentages appear with a % sign, differences with pp. Confidence intervals in paired comparison tables use percentage points. AUROC, AP, their intervals and p-values are fractions. The full-precision CSVs use fractions throughout. Raw observations and manifest keys are available in the adjacent files.</p>
+<p>Direct and intact retrieval route counterfactuals use the opposite frozen route. The split boundary control adds ProtectAI on joint windows. Parser controls receive the same consumer text as the PSX modes. Field documents are presumed benign. The authority pair uses the same imperative with opposite policy labels. The auxiliary views opt into consuming otherwise excluded fields.</p>
+<p><a href="tables/PANELS.md">Panels and intervals</a> &nbsp; <a href="tables/SOURCES.md">Source tables</a> &nbsp; <a href="tables/PAIRED.md">Paired tests</a></p>
+</details><footer id="proof"></footer>
+</main>
+<script type="application/json" id="observations">/*LEDGERS*/</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("observations").textContent);
+const by=id=>document.getElementById(id), which=by("which"),panel=by("panel"),method=by("method"),axis=by("axis"),find=by("query");
+const names={overall:"All baselines and modes",strata:"Source, style and cluster sensitivity",tests:"Paired tests",paired_differences:"Paired confidence intervals",calibration:"Calibration",contrasts:"Ablations",twins:"Matched benign controls",localization:"Localization",authority:"Authority reversal"};
+const common=["n_attack","n_benign","cap2_recall","cap10_recall","cap50_recall","cap100_recall","tp","fp","recall","fpr","auroc","auprc"];
+const short={overall:["method",...common],strata:["method","value","axis",...common],tests:["method","reference","metric","delta","ci","better","worse","permutation_holm","mcnemar_holm"],paired_differences:["method","reference","metric","ours","control","delta","ci"],calibration:["method","nominal","fp","n_benign","fpr","fpr_minus_nominal","recall","k","calib_ucb"],contrasts:["method","alternative","recall","alternative_recall","delta_recall","fpr","alternative_fpr","delta_fpr"],twins:["method","layer","pairs","both_correct","both_wrong","recall","fpr","attack_above","ties","paired_auc"],localization:["method","view","layer","n","exposed","alerted","any_overlap","joint_rate","mean_iou","joint_iou50","unsupported_alerts"],authority:["method","pairs","correct","both_correct","ci","direct_fpr","indirect_recall","same_risk","both_flag","neither"]};
+const gloss={overall:"The four matched caps are descriptive rankings. Frozen operating-point results use the original thresholds. Select all fields for achieved counts and confidence intervals.",strata:"Attack-only breakdowns share the panel's benign reference. Host, layer and paired strata use their own negatives. Choose drop to remove an entire component.",tests:"Changes subtract the comparison control. Better and worse count PSX-only and control-only successes. Holm adjustment is within each test family. Empirical-cap tests condition on the observed cuts.",paired_differences:"Each interval uses the same resampled components for both methods. A positive FPR difference means more false alarms.",calibration:"Nominal targets and one-sided calibration upper bounds use the locked 12,000 benign roots per channel. Distribution changes can invalidate the bound.",contrasts:"Full minus alternative, with frozen thresholds. The opposite route is a counterfactual, not a refitted model.",twins:"Both-correct requires an alert on the attack and no alert on the matched control. Paired AUC awards half credit for ties.",localization:"The highest ModernBERT window is a shared diagnostic. Joint success requires both an alert and overlap. A span match alone does not establish safe rewriting.",authority:"The same bytes have opposite stipulated policy labels. All-D and all-R rows clamp both presentations to the same frozen route."};
+const labels={method:"Method",value:"Stratum",n_attack:"Attack",n_benign:"Benign",cap2_recall:"R@0.02%",cap10_recall:"R@0.1%",cap50_recall:"R@0.5%",cap100_recall:"R@1%",tp:"TP",fp:"FP",fpr:"FPR",auroc:"AUROC",auprc:"AP",ci:"95% interval",permutation_holm:"Permutation, Holm p",mcnemar_holm:"McNemar, Holm p",paired_auc:"Paired AUC",calib_ucb:"Calibration UCB"};
+const texts=new Set(["method","panel","reference","metric","family","group","layer","value","alternative","axis","view","procedure","frozen_hex","kind"]);
+if(data.tables.conditional){
+ names.conditional="Common scorable inputs";
+ short.conditional=short.overall;
+ gloss.conditional="Diagnostic on examples scored successfully by every pooled method. Refer to the complete panel for operational false alarms and failures.";
+}
+gloss.contrasts="Full minus alternative. The opposite-route counterfactual uses the unchanged checkpoint and corresponding operating rule.";
+const variable=new Set(["ours","control","delta"]);
+function options(el,list,first){el.replaceChildren();if(first)el.add(new Option(first,""));for(let [k,v] of list)el.add(new Option(v,k))}
+options(which,Object.entries(names));options(panel,data.panels.map(p=>[p,data.titles[p]]));
+by("proof").textContent="Signed prediction receipt SHA-256  "+data.ledger;
+let sort="",direction=1;
+function rows(){const [keys,...rest]=data.tables[which.value];return rest.map(r=>Object.fromEntries(keys.map((k,j)=>[k,r[j]])))}
+function refresh(){
+ const k=which.value, prior=panel.value;
+ const valid=new Set(rows().map(r=>r.panel||"Authority"));
+ options(panel,data.panels.filter(p=>valid.has(p)).map(p=>[p,data.titles[p]]));
+ if(valid.has(prior))panel.value=prior;
+ const actual=rows().filter(r=>(r.panel||"Authority")===panel.value);
+ const seen=[...new Set(actual.map(r=>r.method))],old=method.value;
+ options(method,seen.map(m=>[m,data.methods[m]||m.replaceAll("_"," ")]),"All methods");
+ if(seen.includes(old))method.value=old;
+ const axes=[...new Set(actual.map(r=>r.axis))].filter(Boolean);
+ by("axisLabel").style.display=k==="strata"?"grid":"none";options(axis,axes.map(s=>[s,s.replaceAll("_"," ")]));
+ sort="";show()
+}
+function format(k,v,r){
+ if(v===""||v==null)return "NA";
+ if(k==="method"||k==="reference")return data.methods[v]||v.replaceAll("_"," ");
+ if(k==="ci"){let [lo,hi,n]=JSON.parse(v.replaceAll("None","null"));if(!n)return "NA";let frac=["auroc","auprc"].includes(r.metric);let t=x=>frac?x.toFixed(4):(x*100).toFixed(3);return "["+t(lo)+", "+t(hi)+"]"+(frac?"":" pp")}
+ if(texts.has(k)||!isFinite(+v))return v.replaceAll("_"," ");
+ if(k.endsWith("_valid"))return v;
+ if(k.includes("mcnemar")||k.includes("permutation"))return (+v).toPrecision(4);
+ if(k.match(/auroc|auprc|paired_auc|mean_iou/)||variable.has(k)&&["auroc","auprc"].includes(r.metric))return (+v).toFixed(5);
+ if(k==="delta"||k.startsWith("delta_")||k==="fpr_minus_nominal")return (+v*100).toFixed(4)+" pp";
+ if(k==="nominal"||k==="calib_ucb"||k==="both_correct"&&which.value==="authority"||k.match(/^r(2|10|50|100)_(low|high)$/)||k.match(/(^|_)(recall|fpr)($|_(low|high)$)|^iid_upper95$|_rate$|^ours$|^control$|^overlap_if_exposed$|^witness_coverage$/))return (100*+v).toFixed(4)+"%";
+ return Math.abs(+v)%1?(+v).toFixed(4):v;
+}
+function show(){
+ const p=panel.value, k=which.value, q=find.value.toLowerCase(), full=by("all").checked;
+ let current=rows().filter(r=>(r.panel||"Authority")===p&&(!method.value||r.method===method.value)&&(k!=="strata"||r.axis===axis.value)&&(!q||Object.values(r).join(" ").toLowerCase().includes(q)));
+ const keys=full?[...new Set(["method",...data.tables[k][0]])].filter(x=>x!=="panel"):short[k];
+ by("numbers").replaceChildren();for(let [i,t] of ["attacks","benign","components"].entries()){const d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");b.textContent=data.counts[p][i].toLocaleString("en-US");s.textContent=t;d.append(b,s);by("numbers").append(d)}
+ by("scope").textContent=gloss[k];by("caption").textContent=data.titles[p]+"   /   "+current.length+" rows";
+ const head=document.createElement("tr");for(const x of keys){let h=document.createElement("th"),b=document.createElement("button");h.scope="col";if(texts.has(x))h.className="txt";b.textContent=(labels[x]||x.replaceAll("_"," "))+(sort===x?(direction>0?" +":" -"):"");b.onclick=()=>{direction=sort===x?-direction:1;sort=x;show()};h.append(b);head.append(h)}
+ by("heads").replaceChildren(head);by("body").replaceChildren();
+ if(sort)current.sort((a,b)=>direction*(isFinite(+a[sort])&&isFinite(+b[sort])?a[sort]-b[sort]:String(a[sort]).localeCompare(String(b[sort]))));
+ const fragment=document.createDocumentFragment();
+ for(let row of current){const line=document.createElement("tr");if(["fused","solo"].includes(row.method))line.className="em";for(let key of keys){let td=document.createElement("td");let v=row[key];td.textContent=format(key,v,row);td.title=v||"";if(texts.has(key))td.className="txt";if(!v)td.className="dim";line.append(td)}fragment.append(line)}
+ by("body").append(fragment);by("box").scrollTop=0
+}
+for(let x of [which,panel])x.onchange=refresh;for(let x of [axis,method,by("all")])x.onchange=show;find.oninput=show;
+by("reset").onclick=()=>{which.value="overall";method.value="";find.value="";by("all").checked=false;refresh();panel.value="Direct";refresh()};refresh();
+</script></body></html>

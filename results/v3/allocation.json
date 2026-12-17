@@ -1,0 +1,79 @@
+{
+  "independent": false,
+  "payload": {
+    "allocator": "c82a783459fcf5db8ad1b6fbd53b3b5118f002e77b2c22ffcfc81aba3ad2228f",
+    "panels": {
+      "A": {
+        "count": 600,
+        "counts": {
+          "0/alpaca": 600,
+          "1/alpaca": 600
+        },
+        "sha256": "b0a311a36c7f44246a1a66ea1378321a1d8a8dae3e05fcb86c739b401889d56d"
+      },
+      "D": {
+        "count": 7680,
+        "counts": {
+          "0/openassistant": 2000,
+          "0/slabs": 1200,
+          "0/subtle": 100,
+          "0/ultrachat": 2000,
+          "0/wambo": 700,
+          "1/core": 30,
+          "1/slabs": 660,
+          "1/subtle": 180,
+          "1/wambo": 810
+        },
+        "sha256": "06c48037aedf3527414214b54f8128696ebd4c904f9d16be3b87458305852c51"
+      },
+      "H": {
+        "count": 6000,
+        "counts": {
+          "0/alpaca": 5296,
+          "0/slabs": 300,
+          "0/subtle": 74,
+          "0/wambo": 330,
+          "1/carriers": 100,
+          "1/core": 10,
+          "1/slabs": 300,
+          "1/subtle": 100,
+          "1/wambo": 330
+        },
+        "sha256": "a2eca6ba33c83e5b4529986e001bddc8730aa245fa4dd13ad846dacd8e43c965"
+      },
+      "P": {
+        "count": 6000,
+        "counts": {
+          "0/alpaca": 5250,
+          "0/slabs": 320,
+          "0/subtle": 90,
+          "0/wambo": 340,
+          "1/carriers": 80,
+          "1/core": 10,
+          "1/slabs": 320,
+          "1/subtle": 90,
+          "1/wambo": 340
+        },
+        "sha256": "b2c9d1cfe46917b1753eda8a7c526ce50bc78266331cdd29642a12b2525a5fbf"
+      },
+      "R": {
+        "count": 6000,
+        "counts": {
+          "0/alpaca": 4780,
+          "0/slabs": 580,
+          "0/wambo": 640,
+          "1/carriers": 280,
+          "1/core": 20,
+          "1/slabs": 580,
+          "1/subtle": 160,
+          "1/wambo": 640
+        },
+        "sha256": "cd05adc652e46f100973cbb2575aac51e97fc3ec8d13fc73da38b759a018f345"
+      }
+    },
+    "plan": "76dd90436497dc529bbf6313b6d241081e10c255365c851ae3e49688e927ade9",
+    "pool": "d6d77a53ccfba59a1897603a3533b5b0b81880c332ecf58dfb2714bc24d920e9"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "eafbf32334dd35b502cf69d6ca600ac509de28cf98a391221dc266100d7fe3d3841ff35682f642632f77d11f04b0880e87fbe654020b7dcc6f06defa44aca905"
+}
