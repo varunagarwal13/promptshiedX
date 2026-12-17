@@ -1,0 +1,71 @@
+{
+  "independent": false,
+  "payload": {
+    "cases": {
+      "D": 12000,
+      "H": 12000,
+      "P": 12000,
+      "R": 12000
+    },
+    "context": {
+      "code": {
+        "psx25/base.py": "573e022fa403b1e22710c5d6f4cfedf99210ee842c7786e4d0763774167363fc",
+        "psx25/features.py": "49a3ff956d9c8567ffdf214a4884b2ad11619d3d54b08ee33084bc4fd00a01b5",
+        "psx25/generate.py": "6322a585187d21fa55cc80464b6de8ef0dc4849ad21122f4f01b5931872bd23d",
+        "psx25/sampling.py": "709ffef697798c73d251014812a178e6110d1dfc9c6f1836229a537e0ec0c0f8",
+        "psx25/surfaces.py": "b6b289ff70e95760ec0c4ccca05e72f310219645cb31a8b67008a8f938020e85",
+        "psx25/train.py": "52aee9a8234e0ec70724a5eb24b3e93d3e07cb21ec42021499ba134543a86936"
+      },
+      "freeze": "3cef04024eb4e4bbd2c86fa55132326ee746819611fbaef51253128a82beaa4e",
+      "models": {
+        "modern": "21cdc69f377ed261f1735181064605540f08501f4bbae748c91a4dcbfa19a5b5",
+        "protectai": "9819ff7f8a817f2074cb2484d08e380eda0719c8fda5e8d246b3ec20fed26350"
+      },
+      "parser": "67d423d300d8a5c8bf29c5c52c6c3edf1b78dfa709aec3ce4887870c5ae7725d",
+      "study": {
+        "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+        "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+        "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+        "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+      },
+      "training": "7e86a3bf879d63597435fc1acf88412a630f78e5c1288500ca37ad18c6721b54",
+      "training_repeat": "cbf8b638a88e3d8dc66b7179645048925345d7192cb5a2631b880447ba74bbbb"
+    },
+    "fold": "calib",
+    "forced": {},
+    "identical": true,
+    "inference": {
+      "batched_calls": 3066,
+      "inference_seconds": 2366.1136235999147,
+      "requests": 621532,
+      "uncached": 443122,
+      "uncached_per_second": 187.27841113809814
+    },
+    "layout_auxiliary_windows": {
+      "full": 400253,
+      "within": 398071
+    },
+    "layouts": {
+      "D": 12000,
+      "H": 12035,
+      "P": 12018,
+      "R": 41848
+    },
+    "layouts_with_scope_limit": {
+      "full": 9211,
+      "within": 9208
+    },
+    "ledger": {
+      "count": 48000,
+      "sha256": "2b494a35dd9eba34f144d93cb51d52bed01b3b8a79c600dfc24a2bcfd3e3280e"
+    },
+    "load_s": 16.65022489999683,
+    "part": "modern",
+    "prior": "648494cc42e5ba1df8d94cec4ceccaf62c48e3438c8f2f2b5dfbda712b3fa5f6",
+    "release": false,
+    "reserved_MiB": 708.0,
+    "seconds": 2516.826391100003
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "f41dfdf4661b3ac058791dd894db4db6927bd58f8a64cad0a1ca7a41da0bfac610f4928064084a1c4d71fe865310fe2c838441220ff4550931245dfbf886d100"
+}

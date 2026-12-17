@@ -1,0 +1,16 @@
+{
+  "independent": false,
+  "payload": {
+    "cells": 120,
+    "comparison": "descending zero-index k vs strict exceedance",
+    "identical": true,
+    "prior": "ec54369b6e9854b5da3e02d9f484dc292ad94e8713b2226a8b11103625ac124a",
+    "recomputed_scores": {
+      "count": 48000,
+      "sha256": "88cc939e13f2a48477683d4ce71f5ecd52b0826d714e6e4fe21ae2715b967fad"
+    },
+    "release": false
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "5aa6502a6591b69de6db61b2b0beaf1163aca3c28874a7b37f625e96a9f5bf38fc483bf085b0cdf52004049e4e871f237687b17f3cbe481b11f363780dc91e06"
+}
