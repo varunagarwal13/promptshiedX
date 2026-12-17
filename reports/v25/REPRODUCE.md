@@ -38,6 +38,7 @@ $env:PSX25_LEDGER_TESTS = '1'
 & $py -B -m psx25.audit probes --check
 & $py -B -m psx25.diagnose --check
 & $py -B -m psx25.tables --check
+& $py -B -m psx25.figure --check
 ```
 
 Stop on a nonzero exit. The CUDA regression uses a synthetic batch. The registered real-data tests independently compare the calibration ranks with direct high-precision binomial sums. They reconstruct empirical caps and all fixed confusion counts from the score ledger. The logged sign of a raw score is unrelated to threshold exceedance unless the cutoff happens to be zero.

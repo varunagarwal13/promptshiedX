@@ -8,6 +8,7 @@ from psx25.diagnose import table as transitions
 from psx25.base import config, get_rows
 from psx25.calibrate import build, grouped, verify_cell
 from psx25.evaluate import curve_with_uncertainty, fixed_results, match_controls, rank_details
+from psx25.figure import render
 from psx25.fusion import METHODS, TARGETS
 from psx25.gate import PANELS, PRIMARY, gate
 from psx25.generate import targets
@@ -154,6 +155,8 @@ def test_end_to_end_metrics_on_artificial_logits(tmp_path, monkeypatch):
     assert len(list(tables.roc_rows(report))) == 90
     op = list(tables.operating_rows(report, cfg))
     assert len(op) == 420 and len(tables.csv_bytes(op).splitlines()) == 421
+    svg = render({**report, "role": "val_select", "release": False})
+    assert svg.count(b"<circle ") == 19 and b"ProtectAI local max" in svg
     summary = tables.detail(report, extra, cfg)
     assert b"ProtectAI local max" in summary and b"0.02%" in summary
     assert transitions({"a": True, "b": False}, {"a": False, "b": True})["current_only"] == 1
