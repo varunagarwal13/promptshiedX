@@ -20,7 +20,7 @@ from .fusion import recipe
 from .generate import aligned
 from .reconstruct import OUTPUT, reconstruct
 from .surfaces import scopes
-from .train import digest_lines
+from .train import TRACE, digest_lines
 
 SPLIT_PROOF = OUT / "leakage.json"
 AUX_PROOF = OUT / "auxiliary.json"
@@ -36,6 +36,23 @@ def after_assessment():
     return config()
 
 
+def exposure_coverage(rows):
+    """Count actual omissions separately from unrepresentable epoch-view pairs."""
+    check(all(r["fold"] == "train" for r in rows), "Expected the Train manifest")
+    traces = {r["row"] for i in (1, 2, 3) for r in jsonlines(TRACE / f"exposures{i}.jsonl")}
+    check(sha(canonical(sorted(traces))) == signed(OUTPUT)["exposure_membership"],
+          "Changed exposures")
+    roots = {r["root"] for r in rows if r["id"] in traces}
+    omitted = [r for r in rows if r["id"] not in traces]
+    def key(r):
+        return "_".join((r["g"], str(r["y"]), r["role"], "variant" if r.get("augmented") else "base"))
+    return {"seen_rows": len(traces), "seen_roots": len(roots),
+            "omitted_rows": len(omitted), "omitted_roots": len({r["root"] for r in rows} - roots),
+            "omitted_rows_by_type": dict(Counter(map(key, omitted))),
+            "rows_from_absent_roots": dict(Counter(key(r) for r in omitted if r["root"] not in roots)),
+            "omitted_id_sha256": sha(canonical(sorted(r["id"] for r in omitted)))}
+
+
 def splits():
     """Use the original screening implementation without overwriting the Phase 2 receipt."""
     cfg = after_assessment()
@@ -48,8 +65,11 @@ def splits():
     check(set(ROLES.values()) == set(FOLDS), "Unregistered development role")
     tokenizer_keys = TokenKeys()
     counts, profiles, natives, manifest_sets, all_rows = {}, {}, {}, {}, []
+    usage = None
     for role, fold in ROLES.items():
         data = get_rows(role)
+        if role == "gradient":
+            usage = exposure_coverage(data)
         counts[fold] = summary(data)
         profiles[fold] = component_profile(data)
         natives[fold] = check_native_bytes(data, fold)
@@ -72,7 +92,7 @@ def splits():
           "Incomplete quarantine")
     return {**current, "code": modules("audit"), "screening_rejected": len(removed),
             "rows_verified": len(retained), "pairs": len(comparisons),
-            "training_proof": sha_path(OUTPUT), "sources_verified": len(pins),
+            "training_proof": sha_path(OUTPUT), "train_coverage": usage, "sources_verified": len(pins),
             "old_audit": sha_path(REPORTS / "audit.json"), "validation": sha_path(VALIDATION),
             "scope": "signed development rows, registered parts and lineage only",
             "checked": ["bytes", "normalized", "all_8grams", "source", "ancestor", "native",

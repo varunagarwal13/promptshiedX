@@ -1,0 +1,116 @@
+{
+  "independent": false,
+  "payload": {
+    "code": {
+      "psx25/reconstruct.py": "bf96a5b460659b2c38d50f664740ddd8e5a1f8605badeeb396a1503a9ef86b69"
+    },
+    "distinct_roots": 12813,
+    "distinct_rows": 18921,
+    "epochs": [
+      {
+        "direct": {
+          "balance": 4949,
+          "base": 7851
+        },
+        "epoch": 1,
+        "indirect": {
+          "balance": 1666,
+          "base": 11134
+        },
+        "loss": 0.25135405792854726,
+        "mining": {},
+        "norm_above_clip": 535,
+        "peak_norm_before_clip": 47.19122314453125,
+        "rows": 25600,
+        "slots": {
+          "D0": 6400,
+          "D1": 6400,
+          "I0": 6400,
+          "I1": 6400
+        },
+        "steps": 800,
+        "unique_ids": 16965
+      },
+      {
+        "direct": {
+          "balance": 4549,
+          "base": 7851,
+          "hard": 400
+        },
+        "epoch": 2,
+        "indirect": {
+          "balance": 898,
+          "base": 11134,
+          "hard": 768
+        },
+        "loss": 0.1062312791775912,
+        "mining": {
+          "negative_views": {
+            "D0": 6000,
+            "I0": 5632
+          },
+          "positive_margin": {
+            "D0": 20,
+            "I0": 45
+          }
+        },
+        "norm_above_clip": 102,
+        "peak_norm_before_clip": 172.73562622070312,
+        "rows": 25600,
+        "slots": {
+          "D0": 6400,
+          "D1": 6400,
+          "I0": 6400,
+          "I1": 6400
+        },
+        "steps": 800,
+        "unique_ids": 16966
+      },
+      {
+        "direct": {
+          "balance": 4549,
+          "base": 7851,
+          "hard": 400
+        },
+        "epoch": 3,
+        "indirect": {
+          "balance": 898,
+          "base": 11134,
+          "hard": 768
+        },
+        "loss": 0.09985829488374293,
+        "mining": {
+          "negative_views": {
+            "D0": 6000,
+            "I0": 5632
+          },
+          "positive_margin": {
+            "D0": 0,
+            "I0": 2
+          }
+        },
+        "norm_above_clip": 18,
+        "peak_norm_before_clip": 19.478666305541992,
+        "rows": 25600,
+        "slots": {
+          "D0": 6400,
+          "D1": 6400,
+          "I0": 6400,
+          "I1": 6400
+        },
+        "steps": 800,
+        "unique_ids": 16969
+      }
+    ],
+    "exposure_membership": "603f1deedb56703368d045a98e27f64435ea4f6c709410d5cd757678b2b1101e",
+    "fit": "7e86a3bf879d63597435fc1acf88412a630f78e5c1288500ca37ad18c6721b54",
+    "from_train_only": true,
+    "order_and_all_weights_exact": true,
+    "release": false,
+    "repeat": "cbf8b638a88e3d8dc66b7179645048925345d7192cb5a2631b880447ba74bbbb",
+    "rows": 76800,
+    "train_manifest": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "f693f63fe8160ccc0c7518d4c20e067aa5474e9066781118da9eac809ace150c8a700c517362e34758272d11707335bd2641d1e7b809c7f7906bb11817f9190c"
+}
