@@ -1,0 +1,11 @@
+{
+  "independent": false,
+  "payload": {
+    "content": "4e60b2f3e4ff6cf1d4eb65b89a3b8c39715bcb1163b768e94418507a8c09ea82",
+    "identical": true,
+    "prior": "58a1b6f4a4e56ffa94cc09f0f17850e19c858c1ac2b2c30f20efa7472ddedc7a",
+    "release": false
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "1bdac048d2260476bb43f751c1cc690f0850a25b9678ab0d35e47895d0a28b4b7497638bab879c11eb187ba89d64cd71462fd9fa9f2eb6593031272fe7136e0e"
+}

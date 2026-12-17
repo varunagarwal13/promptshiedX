@@ -1,0 +1,23 @@
+{
+  "independent": false,
+  "payload": {
+    "comparisons": 80,
+    "evidence_sha256": "e3c0663cd051d6d9e5df5d44b49b8f66b6c2d8e5fceb9cccecc4e1f6d01d1083",
+    "identical": true,
+    "per_presentation_per_method": 8,
+    "presentations": [
+      "D_original",
+      "H_original",
+      "P_original",
+      "R_intact",
+      "R_packet"
+    ],
+    "release": false,
+    "scope": "post-assessment single-case consistency on signed Val-select only",
+    "thresholds": "ec54369b6e9854b5da3e02d9f484dc292ad94e8713b2226a8b11103625ac124a",
+    "tiers": 3,
+    "validation": "58a1b6f4a4e56ffa94cc09f0f17850e19c858c1ac2b2c30f20efa7472ddedc7a"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "8a6e23a362345ef5590a9ea5c066a06898edf920d21adc722094f64345ae73304a1327ec4eb29e703a9c11322eb271bf48b80c86fecf9ff042b60c3a99f0620c"
+}
