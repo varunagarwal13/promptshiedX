@@ -88,7 +88,7 @@ def training_epoch(model, opt, enc, ordered, cfg, epoch):
         for j in range(0, batch, cfg["micro"]):
             sl = slice(j, j+cfg["micro"])
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                z = routed_logits(model, x[sl], mask[sl], routes)
+                z = routed_logits(model, x[sl], mask[sl], routes[sl])
             loss = objective(z.float(), cfg) / cfg["accum"]
             loss.backward()
             loss_sum += loss.detach()
@@ -159,6 +159,12 @@ def run(repeat=False):
     lock = {"source": identity(), "fit": cfg, "device": env, "census": prepared[2],
             "first_order": digest_lines(records(first, 1, cfg)),
             "sequence_budget": cfg["updates_per_epoch"]*cfg["epochs"]*cfg["accum"]*cfg["micro"]}
+    pre = OUT / "training_lock.prestep.json"
+    if pre.exists():
+        before_fix = signed(pre)
+        check(before_fix["first_order"] == lock["first_order"] and before_fix["fit"] == cfg,
+              "Schedule changed after pre-step shape correction")
+        lock["pre_step_sha256"] = sha_path(pre)
     if LOCK.exists():
         check(signed(LOCK) == lock, "Training identity changed")
     else:

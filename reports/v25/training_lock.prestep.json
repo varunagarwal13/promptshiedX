@@ -1,0 +1,99 @@
+{
+  "independent": false,
+  "payload": {
+    "census": {
+      "isolated": {
+        "I0": 2040,
+        "I1": 4096
+      },
+      "no_full_witness": 260,
+      "primary": {
+        "1_D_0_local": 6000,
+        "1_D_1_local": 1851,
+        "1_H_0_local": 256,
+        "1_H_1_local": 253,
+        "1_P_0_local": 256,
+        "1_P_1_local": 253,
+        "1_R_0_local": 4096,
+        "1_R_1_boundary": 154,
+        "1_R_1_local": 3818,
+        "2_D_0_local": 6000,
+        "2_D_1_local": 1851,
+        "2_H_0_local": 256,
+        "2_H_1_local": 253,
+        "2_P_0_local": 256,
+        "2_P_1_local": 253,
+        "2_R_0_boundary": 4096,
+        "2_R_1_boundary": 3962,
+        "2_R_1_local": 10
+      }
+    },
+    "device": {
+      "available": true,
+      "bf16_supported": true,
+      "capability": [
+        12,
+        0
+      ],
+      "compiled_archs": [
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120"
+      ],
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "runtime": "12.8",
+      "torch": "2.11.0+cu128",
+      "total_MiB": 8150.5625
+    },
+    "first_order": {
+      "count": 25600,
+      "sha256": "ce5b017267878c10eb20f144266d7cca885f94e79b4ba604544d8d39c748a9b7"
+    },
+    "fit": {
+      "accum": 8,
+      "aux_per_label": 1024,
+      "clip": 1,
+      "encoder": "modern",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "margin": 1,
+      "micro": 4,
+      "negative_focal": 0.35,
+      "pairwise": 0.25,
+      "seed": 2517,
+      "smoothing": 0.04,
+      "updates_per_epoch": 800,
+      "warmup": 144
+    },
+    "sequence_budget": 76800,
+    "source": {
+      "code": {
+        "psx25/base.py": "573e022fa403b1e22710c5d6f4cfedf99210ee842c7786e4d0763774167363fc",
+        "psx25/sampling.py": "709ffef697798c73d251014812a178e6110d1dfc9c6f1836229a537e0ec0c0f8",
+        "psx25/train.py": "1e5b1937e460989816acc771af59bacb21f3a69a9df83dc6f1f00d80f044ac95"
+      },
+      "manifests": {
+        "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+        "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+        "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+        "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+      },
+      "pilot": "381a4b7c8f1e29d708219bceb8dc76e4cad7f1747256d1c15707f32df826b3db",
+      "prior": "ad7f27d5b8e5fcdda24839df8ece4774414f5c211b55d4a9f7bd15c7e68eb9c0",
+      "release": false,
+      "schema": "f820642f776b9bad19442966a3afbc4d0f0c5349d38c05787baadc2c086735cf",
+      "study": {
+        "configs/v25/study.json": "826f602b952669623e261a2b789f58fc3f76de2bd6693f00a5955f8cd0d205cc",
+        "reports/v25/PHASE2_ARCHITECTURE_CHANGELOG.md": "ce0fd95619f5166c999543e9d7b5b19e5ed4b092344d17abee2552282820aadf",
+        "reports/v25/REGISTRATION.md": "44bae1805dd88f0003b9b6395d8d8b87bb7530e9c1f031bf8fb7adf79b0e9892",
+        "reports/v25/TAIL_AUDIT.md": "d10b08edbb3956daadda674a96cfa3562b689c7222afcf21b81f5f6467a93843",
+        "reports/v25/tail.json": "335fa42b676d0b6c2e416d400bf848ecf8c8f052b1ad5771c1ffb9bf8f9105c4"
+      }
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "2574796bce862a300a0f14d40d00f09515a9d5faa546e17f5c84c2416e5e09a4cb0b6896b65e722f6778690659730e91b3c3ca9da660a9b75b64cab8b541730e"
+}
