@@ -1,0 +1,192 @@
+{
+  "independent": false,
+  "payload": {
+    "epochs": [
+      {
+        "cells": {
+          "D0": 6400,
+          "D1": 6400,
+          "I0": 6400,
+          "I1": 6400
+        },
+        "channel": {
+          "D0": 6400,
+          "D1": 6400,
+          "H0": 297,
+          "H1": 287,
+          "P0": 287,
+          "P1": 298,
+          "R0": 5816,
+          "R1": 5815
+        },
+        "epoch": 1,
+        "examples": 25600,
+        "families": {
+          "boundary_primary": 177,
+          "local_insert": 2361,
+          "local_primary": 23062
+        },
+        "loss": 0.25135405792854726,
+        "mining_seconds": 0.0,
+        "repeats": {
+          "D0_balance": 400,
+          "D0_base": 6000,
+          "D1_balance": 4549,
+          "D1_base": 1851,
+          "I0_balance": 768,
+          "I0_base": 5632,
+          "I1_balance": 898,
+          "I1_base": 5502
+        },
+        "roots": 12807,
+        "rows": 16965,
+        "seconds": 660.2634513999983,
+        "seq_per_s": 38.77240205514739,
+        "updates": 800
+      },
+      {
+        "cells": {
+          "D0": 6400,
+          "D1": 6400,
+          "I0": 6400,
+          "I1": 6400
+        },
+        "channel": {
+          "D0": 6400,
+          "D1": 6400,
+          "H0": 286,
+          "H1": 294,
+          "P0": 284,
+          "P1": 289,
+          "R0": 5830,
+          "R1": 5817
+        },
+        "epoch": 2,
+        "examples": 25600,
+        "families": {
+          "boundary_primary": 9340,
+          "local_insert": 2295,
+          "local_primary": 13965
+        },
+        "loss": 0.1062312791775912,
+        "mining_seconds": 80.84182769999825,
+        "repeats": {
+          "D0_base": 6000,
+          "D0_hard": 400,
+          "D1_balance": 4549,
+          "D1_base": 1851,
+          "I0_base": 5632,
+          "I0_hard": 768,
+          "I1_balance": 898,
+          "I1_base": 5502
+        },
+        "roots": 12807,
+        "rows": 16966,
+        "seconds": 639.0553971000008,
+        "seq_per_s": 40.0591249462432,
+        "updates": 800
+      },
+      {
+        "cells": {
+          "D0": 6400,
+          "D1": 6400,
+          "I0": 6400,
+          "I1": 6400
+        },
+        "channel": {
+          "D0": 6400,
+          "D1": 6400,
+          "H0": 289,
+          "H1": 298,
+          "P0": 282,
+          "P1": 301,
+          "R0": 5829,
+          "R1": 5801
+        },
+        "epoch": 3,
+        "examples": 25600,
+        "families": {
+          "boundary_primary": 4719,
+          "local_insert": 2306,
+          "local_primary": 18575
+        },
+        "loss": 0.09985829488374293,
+        "mining_seconds": 81.0642145999991,
+        "repeats": {
+          "D0_base": 6000,
+          "D0_hard": 400,
+          "D1_balance": 4549,
+          "D1_base": 1851,
+          "I0_base": 5632,
+          "I0_hard": 768,
+          "I1_balance": 898,
+          "I1_base": 5502
+        },
+        "roots": 12810,
+        "rows": 16969,
+        "seconds": 608.9657001999985,
+        "seq_per_s": 42.0384924661477,
+        "updates": 800
+      }
+    ],
+    "finished": true,
+    "lock": "24b663b82268a85faa941b84671147ef79ad8d57067d983452f512bcec96bce7",
+    "logs": {
+      "exposures1.jsonl": {
+        "count": 25600,
+        "sha256": "ce5b017267878c10eb20f144266d7cca885f94e79b4ba604544d8d39c748a9b7"
+      },
+      "exposures2.jsonl": {
+        "count": 25600,
+        "sha256": "b40bfcb7b4b237f615f3779032f1dafcd4cf1985ce0cb3e2ac8dd5009fca491f"
+      },
+      "exposures3.jsonl": {
+        "count": 25600,
+        "sha256": "f10885d305773b2b34bcbb8a4988c7b43799a1aea55e24f9b90449141bf7c988"
+      },
+      "hardness2.jsonl": {
+        "count": 11632,
+        "sha256": "2c5040406d127b74d8f088317bb227db1397adb4743da9e59360a197e4ea7226"
+      },
+      "hardness3.jsonl": {
+        "count": 11632,
+        "sha256": "e3aff296abadde51ce3607e793a6528c5223bd7bc33c13cc3ae3d81f83be9adf"
+      },
+      "steps1.jsonl": {
+        "count": 800,
+        "sha256": "1d364f226e757635c7ae7166565e28d2c8d13b7dd3d79f8f9683a30f6ea7b65e"
+      },
+      "steps2.jsonl": {
+        "count": 800,
+        "sha256": "45c63e94f3ac416686416672f0073bc3156e7069a69711f7a31466a06ae37a4a"
+      },
+      "steps3.jsonl": {
+        "count": 800,
+        "sha256": "bb0da68851030582615356034feda5934ea881c05d4e99bd53f74c9da577c61f"
+      }
+    },
+    "peak_process_GiB": 2.539642333984375,
+    "release": false,
+    "reserved_MiB": 3432.0,
+    "seconds": 2121.3885596,
+    "selected_epoch": 3,
+    "skipped": 0,
+    "training_role": "train",
+    "weights": {
+      "1": {
+        "config.json": "88db9e19d9d4cfe04cce35615c7fe885709b38dc1397be62c5e52d0517294192",
+        "model.safetensors": "e9a47ae050386d6aa13bf3fdce6307c8df146a31b0762c81ef5ef94f9d88a601"
+      },
+      "2": {
+        "config.json": "88db9e19d9d4cfe04cce35615c7fe885709b38dc1397be62c5e52d0517294192",
+        "model.safetensors": "4a912e00522c70c10134cab0992af00bdcf87deedc872054098d222badd98cd5"
+      },
+      "3": {
+        "config.json": "88db9e19d9d4cfe04cce35615c7fe885709b38dc1397be62c5e52d0517294192",
+        "model.safetensors": "0ad16344fd1adf2c87c51851ae2c3b08a5a7215cb26f54f08dbc6abae5500595"
+      }
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "279929d5172002a2393b6bbe08e9127d95da0f35d143938e8fe8e3a0d8f847fe337e2de332f2507f9b1e60587b45c98184d96b23b855bfa0c3848288cfb9cc0e"
+}

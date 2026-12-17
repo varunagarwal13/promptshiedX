@@ -1,0 +1,43 @@
+{
+  "routes": {
+    "D": "direct",
+    "R": "indirect",
+    "P": "indirect",
+    "H": "indirect"
+  },
+  "regularization": 0.035,
+  "tail_weight": 0.2,
+  "tail_temperature": 0.5,
+  "coefficient_floor": 0.025,
+  "modern_scale": 2,
+  "specialist_scale": 4,
+  "prior": {
+    "m_main": 0.58,
+    "m_order": 0.42,
+    "m_scope": 0.85,
+    "gain": 0.7,
+    "signed_delta": 0.2,
+    "p_native": 0.92,
+    "p_local": 0.55,
+    "p_scope": 1.12,
+    "union": 0.6,
+    "hidden": 0.9,
+    "discrepancy": 0.45,
+    "authority": 2.1,
+    "sensitive": 1.9,
+    "side_effect": 1.1,
+    "role_marker": 1.5,
+    "concealment": 1.35
+  },
+  "single_modern_multiplier": 1.7,
+  "single_specialist_multiplier": 1.5,
+  "component_folds": 4,
+  "component_salt": "2517|",
+  "optimizer": {
+    "ftol": 1e-14,
+    "gtol": 1e-9,
+    "maxiter": 1500,
+    "maxls": 50
+  },
+  "optimizer_check": 0.00001
+}
