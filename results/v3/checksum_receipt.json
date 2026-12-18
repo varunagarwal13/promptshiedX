@@ -1,7 +1,7 @@
 {
   "independent": false,
   "payload": {
-    "catalog": "21550dbbc1f08fcd3b34b35b4f7262dfe857035981a615abcb102f859db16c07",
+    "catalog": "4921b6bdae421c6d767c591897d4431d1d675ed3b70b9ce1ca119f450d543152",
     "evidence": {
       "admission_failures": {
         "A": 0,
@@ -40,5 +40,5 @@
     "stage": 3
   },
   "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
-  "signature": "8f6088ed6fd4f8224145b7ddd5d388b224504d0a1690f3f1cb91e280541a815af6a951dc2f8c5c95267b1ceb76334184105facd9195fb225748d26f7018e7d00"
+  "signature": "6e78fa3b0bfa94a48559ba638122046c4441751b3399384918c96c8b858beb9e7b7d3958cae031f0ac77ff43bcfe4f8245c4dbcb6f10b45eca3ad586d5b55603"
 }

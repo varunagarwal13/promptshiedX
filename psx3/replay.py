@@ -70,7 +70,8 @@ def replay(portable=False, rejoin=False, verify_only=False):
         build(folder)
         from .browse import render as explorer
         explorer(folder, doc)
-        report = render(doc, folder)
+        # The published report uses the canonical JSON's key order.
+        report = render(read(folder/"metrics_summary.json"), folder)
         require(sha(report) == sha(REPORT.read_bytes().replace(b"\r\n", b"\n")),
                 "Report differs on replay")
         expected = {p.relative_to(OUT) for area in ("analysis", "plots", "tables", "strata")
