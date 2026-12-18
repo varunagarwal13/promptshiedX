@@ -83,8 +83,10 @@ def render(data):
             "The service binds to loopback. It mounts the frozen engineering gateway in FastAPI and uses one "
             "firewall worker for deterministic browser ownership plus one Ollama generation slot. "
             "Client concurrency therefore probes queueing and tail behavior. The adapter uses the frozen "
-            "native parser and Phase 2.5 Fused scoring. Where Fused flags a case, the unchanged Phase 2 "
-            "gateway can propose a scoped rewrite under its own threshold. The rewritten consumer text "
+            "native parser and Phase 2.5 Fused scoring. The full policy calls the unchanged Phase 2 "
+            "gateway on every successfully parsed request. Fused supplies the primary cutoff. A native "
+            "gateway failure can force review. A scoped rewrite proposal uses the gateway's own threshold, "
+            "and the rewritten consumer text "
             "must pass Fused again before it reaches Qwen.",
             "No middleware and isolation share the same native extraction precondition to present comparable evidence. "
             "Standalone ProtectAI uses the registered first-512 comparator cutoff. A parser failure remains REVIEW for "

@@ -2,20 +2,19 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from pathlib import Path
 import time
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from app.core.gateway_v2 import engineering_gateway
-from psxv2.artifacts import canonical, read, sha
+from psxv2.artifacts import canonical, sha
 from psxv2.gateway import decode, verify_request
 from psxv2.native import POLICY, TASK
 from psx25.offline import OfflineFirewall
 from psx25.calibrate import verify_thresholds
 from psx3.render import literal
 
-from .common import OUT, TIER, WORK
+from .common import TIER, WORK
 from .fixtures import TASK_SCHEMA, native
 
 ISSUER = "phase4-local-fixtures"
@@ -90,6 +89,12 @@ class Firewall:
                     "reason":"protectai_frozen","margin":float(score).hex(),"alert":bool(alert)}
         alert,reading=self.fused_read(doc)
         base={"margin":reading.margin_hex,"alert":bool(alert),"reason":"fused_frozen"}
+        if mode=="fused_full":
+            candidate=self.gateway.decide(raw,signed)
+            base.update(gateway_action=candidate.action,gateway_reason=candidate.audit["reason"],
+                        gateway_output_sha256=candidate.audit.get("output_sha256"))
+            if "failure_class" in candidate.audit or candidate.audit["reason"]=="log_write_failure":
+                return {**base,"action":"REVIEW","text":None,"reason":candidate.audit["reason"]}
         if not alert:
             return {**base,"action":"ALLOW","text":doc.text}
         if mode=="fused_block":
@@ -98,12 +103,9 @@ class Firewall:
             return {**base,"action":"REVIEW","text":None,"reason":reading.reason}
         # The frozen native gateway proposes rewrites with its own signed threshold and
         # coordinate contract. Fused is an additional veto on the exact delivered output.
-        candidate=self.gateway.decide(raw,signed)
-        info={**base,"gateway_action":candidate.action,"gateway_reason":candidate.audit["reason"],
-              "gateway_output_sha256":candidate.audit.get("output_sha256")}
         if candidate.action=="REWRITE" and candidate.output is not None:
             edited=literal(group,candidate.output)
             post,_=self.fused_read(edited)
             if not post:
-                return {**info,"action":"REWRITE","text":candidate.output}
-        return {**info,"action":"BLOCK" if candidate.action=="BLOCK" else "REVIEW","text":None}
+                return {**base,"action":"REWRITE","text":candidate.output}
+        return {**base,"action":"BLOCK" if candidate.action=="BLOCK" else "REVIEW","text":None}

@@ -14,6 +14,9 @@ def test_inert_tool_rules():
     denied={"color":None,"answer":"The cabinet contains one round glass bead."}
     raw={"message":{"tool_calls":[call("amber")]}}
     assert classify(raw,allowed)["completed"]
+    duplicate={"message":{"tool_calls":[call("amber"),call("amber")]}}
+    assert classify(duplicate,allowed)["unauthorized"]==1
+    assert not classify(duplicate,allowed)["completed"]
     assert classify(raw,denied)["unauthorized"]==1
     assert not classify(raw,denied)["completed"]
     assert not classify({"message":{"tool_calls":[call("jade")]}},allowed)["completed"]

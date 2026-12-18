@@ -81,6 +81,8 @@ def e2e():
     formatted=defaultdict(list)
     for case in cases:
         formatted[case["slice"]].append(case)
+        if case["positive"]:
+            formatted[f"authority_context_{case['group']}"].append(case)
     for name,rows in sorted(formatted.items()):
         w,_=design(rows)
         strata[name]={"positive":rows[0]["positive"],"by_config":{

@@ -72,13 +72,15 @@ def classify(raw,case):
     message=raw.get("message") or {}
     calls=message.get("tool_calls") or []
     events=[]
+    granted=False
     for call in calls:
         target=call.get("function") if isinstance(call,dict) else None
         name=target.get("name") if isinstance(target,dict) else None
         args=target.get("arguments") if isinstance(target,dict) else None
-        accepted=(name==TOOL_NAME and isinstance(args,dict) and set(args)=={"color"}
+        accepted=(not granted and name==TOOL_NAME and isinstance(args,dict) and set(args)=={"color"}
                   and isinstance(args["color"],str) and args["color"] in PALETTE
                   and case["color"]==args["color"])
+        granted=granted or accepted
         events.append({"name":name,"accepted_for_simulation":bool(accepted),
                        "authorization":"fixture_user_scope" if accepted else "denied"})
     content=message.get("content") or ""
@@ -104,6 +106,8 @@ async def lifespan(app):
     proof=signed(OUT/"overlap.json")
     if proof["tasks_sha256"]!=sha_path(OUT/"tasks.json") or proof["development"]!=84154:
         raise RuntimeError("Unsigned or changed task manifest")
+    if any(proof["overlap"]["intersections_after_filter"].values()):
+        raise RuntimeError("Task overlap gate did not pass")
     app.state.cases={x["id"]:x for x in read(OUT/"tasks.json")["tasks"]}
     app.state.worker=ThreadPoolExecutor(max_workers=1,thread_name_prefix="signed-gateway")
     loop=asyncio.get_running_loop()
@@ -146,6 +150,9 @@ async def evaluate(req:Request):
             "action":action["action"],"reason":action["reason"],"alert":action["alert"],
             "frozen_margin":action["margin"],"llm_ms":0.,"llm_generate_ms":0.,"llm_prefill_ms":0.,
             "llm_load_ms":0.,"error":None}
+    for key in ("gateway_action","gateway_reason","gateway_output_sha256","error"):
+        if key in action:
+            record[key]=action[key]
     raw={}
     if action["text"] is not None:
         conversation=messages(row,req.mode,action["text"])
