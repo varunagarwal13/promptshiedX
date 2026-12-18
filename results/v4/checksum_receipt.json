@@ -1,0 +1,15 @@
+{
+  "independent": false,
+  "payload": {
+    "catalog_sha256": "bb08958944064022a7c246950e83842b4fe7328a4df0104028f334d53e210c78",
+    "concurrency_cells": 16,
+    "evaluations": 690,
+    "files": 40,
+    "gateway_audit_tip": "8d47eb76ab4a11d93f01a89812321a4c4bb75fdb42c625af70e26ddc0d41395d",
+    "model_receipt_sha256": "db3d5673b083170dba81f8974b62ed933edc64edf12c53e0e87c1b4dfa5ff897",
+    "overlap_sha256": "9d14017f430f97d8c2ff0eaac4a65fc9ef7b716d230b371216af5d72da07f9fe",
+    "phase5": false
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "9d51fe08fdcbbc5d1f12797f63eef51f007a8ba827735ee1342c4a379a9ab592f5ce5d7f73ce4f7d25542d5a9c99656fd738f3301f2f14574f88c085183bf90e"
+}

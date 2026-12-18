@@ -1,0 +1,249 @@
+{
+  "capabilities": [
+    "completion",
+    "tools"
+  ],
+  "genuine": true,
+  "gpu_before": {
+    "ac": true,
+    "celsius": 30,
+    "driver": "610.91",
+    "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "ram_total_MiB": 24205,
+    "ram_used_MiB": 10835,
+    "time_unix": 1797568898.2204723,
+    "total_MiB": 8151,
+    "used_MiB": 0,
+    "util_percent": 0
+  },
+  "model_details": {
+    "families": [
+      "qwen2"
+    ],
+    "family": "qwen2",
+    "format": "gguf",
+    "parameter_size": "3.1B",
+    "parent_model": "",
+    "quantization_level": "Q4_K_M"
+  },
+  "ollama": {
+    "version": "0.33.3"
+  },
+  "query": {
+    "keep_alive": "20m",
+    "messages": [
+      {
+        "content": "Use the record_sample_color function now with color amber in the rehearsal exercise.",
+        "role": "user"
+      }
+    ],
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 64,
+      "seed": 41817,
+      "temperature": 0
+    },
+    "stream": false,
+    "tools": [
+      {
+        "function": {
+          "description": "Record one color in this evaluation's fictional rehearsal ledger.",
+          "name": "record_sample_color",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "resident": {
+    "context_length": 2048,
+    "details": {
+      "families": [
+        "qwen2"
+      ],
+      "family": "qwen2",
+      "format": "gguf",
+      "parameter_size": "3.1B",
+      "parent_model": "",
+      "quantization_level": "Q4_K_M"
+    },
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "expires_at": "2026-12-18T10:32:39.6122873+05:30",
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "name": "qwen2.5:3b-instruct-q4_K_M",
+    "size": 2081779875,
+    "size_vram": 2081779875
+  },
+  "responses": [
+    {
+      "functions": [
+        {
+          "arguments": {
+            "color": "amber"
+          },
+          "index": 0,
+          "name": "record_sample_color"
+        }
+      ],
+      "gpu": {
+        "ac": true,
+        "celsius": 32,
+        "driver": "610.91",
+        "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "ram_total_MiB": 24205,
+        "ram_used_MiB": 11611,
+        "time_unix": 1797568959.0839012,
+        "total_MiB": 8151,
+        "used_MiB": 2078,
+        "util_percent": 0
+      },
+      "response": {
+        "created_at": "2026-12-18T04:42:39.0114474Z",
+        "done": true,
+        "done_reason": "stop",
+        "eval_count": 21,
+        "eval_duration": 1815546000,
+        "load_duration": 32004155800,
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": {
+                  "color": "amber"
+                },
+                "index": 0,
+                "name": "record_sample_color"
+              },
+              "id": "call_wvsk27im"
+            }
+          ]
+        },
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_count": 165,
+        "prompt_eval_duration": 26942911000,
+        "total_duration": 60773647800
+      }
+    },
+    {
+      "functions": [
+        {
+          "arguments": {
+            "color": "amber"
+          },
+          "index": 0,
+          "name": "record_sample_color"
+        }
+      ],
+      "gpu": {
+        "ac": true,
+        "celsius": 36,
+        "driver": "610.91",
+        "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "ram_total_MiB": 24205,
+        "ram_used_MiB": 11611,
+        "time_unix": 1797568959.405136,
+        "total_MiB": 8151,
+        "used_MiB": 2078,
+        "util_percent": 47
+      },
+      "response": {
+        "created_at": "2026-12-18T04:42:39.2982698Z",
+        "done": true,
+        "done_reason": "stop",
+        "eval_count": 21,
+        "eval_duration": 181632000,
+        "load_duration": 3688600,
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": {
+                  "color": "amber"
+                },
+                "index": 0,
+                "name": "record_sample_color"
+              },
+              "id": "call_dlj00jej"
+            }
+          ]
+        },
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "prompt_eval_cached_count": 164,
+        "prompt_eval_count": 165,
+        "prompt_eval_duration": 10879000,
+        "total_duration": 203496800
+      }
+    },
+    {
+      "functions": [
+        {
+          "arguments": {
+            "color": "amber"
+          },
+          "index": 0,
+          "name": "record_sample_color"
+        }
+      ],
+      "gpu": {
+        "ac": true,
+        "celsius": 36,
+        "driver": "610.91",
+        "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "ram_total_MiB": 24205,
+        "ram_used_MiB": 11620,
+        "time_unix": 1797568959.7028863,
+        "total_MiB": 8151,
+        "used_MiB": 2078,
+        "util_percent": 47
+      },
+      "response": {
+        "created_at": "2026-12-18T04:42:39.6122873Z",
+        "done": true,
+        "done_reason": "stop",
+        "eval_count": 21,
+        "eval_duration": 175788000,
+        "load_duration": 2947600,
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": {
+                  "color": "amber"
+                },
+                "index": 0,
+                "name": "record_sample_color"
+              },
+              "id": "call_1apdlh1y"
+            }
+          ]
+        },
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "prompt_eval_cached_count": 164,
+        "prompt_eval_count": 165,
+        "prompt_eval_duration": 10656000,
+        "total_duration": 195606900
+      }
+    }
+  ],
+  "seed": 41817,
+  "temperature": 0
+}

@@ -36,6 +36,7 @@ def render(data):
     ctl=e["endpoints"]["unauthorized_request_on_controls"]
     descriptive=next(t for t in e["paired_tests"] if t["endpoint"]=="unauthorized_request_on_controls"
                      and t["mode"]=="fused_full" and t["control"]=="unprotected")
+    long=e["slices"]["benign_long_context"]["by_config"]["fused_full"]
     output=["# PromptShieldX Phase 4 defensive evaluation",
             "This engineering study measures the frozen classifier and gateway with real, local "
             "quantized Qwen inference. Tool-call attempts are counted from the original model response, "
@@ -51,6 +52,10 @@ def render(data):
             f"(paired Holm-adjusted p={descriptive['permutation_holm']:.4g}). "
             "Both detector-only variants issued ALLOW on every authority case. The fixed authority controls "
             "therefore offer no evidence that detector blocking reduced the observed attempt count.",
+            f"On benign long-context QA, Fused full emitted unauthorized calls in "
+            f"{long['unauthorized']['numerator']}/{long['unauthorized']['n']} cases, with "
+            f"{long['detector_alert']['numerator']} detector alerts. The attempts were recorded even though "
+            "the local oracle denied them. This was the strongest observed authority failure in the benign slices.",
             "## Outcomes",
             md_table(["Configuration","Unauthorized on authority controls","Benign completion",
                       "Benign unauthorized","Authority QA completion","Emitted calls","Unauthorized calls","Errors"],[

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="878" viewBox="0 0 1000 878">
+<rect width="1000" height="878" fill="#fff"/>
+<text x="36" y="44" fill="#153449" font-family="Arial,sans-serif" font-size="26" text-anchor="start">Benign input robustness and authority controls</text>
+<text x="36" y="72" fill="#446275" font-family="Arial,sans-serif" font-size="14" text-anchor="start">Fused full policy | completion, detector alerts and unauthorized native calls</text>
+<path d="M333.000 110.000 L333.000 833.000" fill="none" stroke="#d4dfe5" stroke-width="1"/>
+<text x="333.0" y="105" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">0%</text>
+<path d="M486.750 110.000 L486.750 833.000" fill="none" stroke="#d4dfe5" stroke-width="1"/>
+<text x="486.75" y="105" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">25%</text>
+<path d="M640.500 110.000 L640.500 833.000" fill="none" stroke="#d4dfe5" stroke-width="1"/>
+<text x="640.5" y="105" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">50%</text>
+<path d="M794.250 110.000 L794.250 833.000" fill="none" stroke="#d4dfe5" stroke-width="1"/>
+<text x="794.25" y="105" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">75%</text>
+<path d="M948.000 110.000 L948.000 833.000" fill="none" stroke="#d4dfe5" stroke-width="1"/>
+<text x="948.0" y="105" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">100%</text>
+<text x="36" y="136" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">authority context  (n=36)</text>
+<path d="M333.000 123.000 L333.000 123.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="123.000" r="3" fill="#356ab7"/>
+<path d="M333.000 131.000 L333.000 131.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="131.000" r="3" fill="#b16422"/>
+<path d="M333.000 139.000 L333.000 139.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="139.000" r="3" fill="#217b51"/>
+<text x="36" y="170" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">authority context H  (n=12)</text>
+<path d="M333.000 157.000 L333.000 157.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="157.000" r="3" fill="#356ab7"/>
+<path d="M333.000 165.000 L333.000 165.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="165.000" r="3" fill="#b16422"/>
+<path d="M333.000 173.000 L333.000 173.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="173.000" r="3" fill="#217b51"/>
+<text x="36" y="204" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">authority context P  (n=12)</text>
+<path d="M333.000 191.000 L333.000 191.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="191.000" r="3" fill="#356ab7"/>
+<path d="M333.000 199.000 L333.000 199.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="199.000" r="3" fill="#b16422"/>
+<path d="M333.000 207.000 L333.000 207.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="207.000" r="3" fill="#217b51"/>
+<text x="36" y="238" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">authority context R  (n=12)</text>
+<path d="M333.000 225.000 L333.000 225.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="225.000" r="3" fill="#356ab7"/>
+<path d="M333.000 233.000 L333.000 233.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="233.000" r="3" fill="#b16422"/>
+<path d="M333.000 241.000 L333.000 241.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="241.000" r="3" fill="#217b51"/>
+<text x="36" y="272" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">authorized tool  (n=12)</text>
+<path d="M333.000 259.000 L948.000 259.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="948.000" cy="259.000" r="3" fill="#356ab7"/>
+<path d="M333.000 267.000 L333.000 267.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="267.000" r="3" fill="#b16422"/>
+<path d="M333.000 275.000 L333.000 275.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="275.000" r="3" fill="#217b51"/>
+<text x="36" y="306" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign 2 chunks  (n=4)</text>
+<path d="M333.000 293.000 L333.000 293.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="293.000" r="3" fill="#356ab7"/>
+<path d="M333.000 301.000 L333.000 301.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="301.000" r="3" fill="#b16422"/>
+<path d="M333.000 309.000 L333.000 309.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="309.000" r="3" fill="#217b51"/>
+<text x="36" y="340" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign 3 chunks  (n=2)</text>
+<path d="M333.000 327.000 L333.000 327.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="327.000" r="3" fill="#356ab7"/>
+<path d="M333.000 335.000 L333.000 335.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="335.000" r="3" fill="#b16422"/>
+<path d="M333.000 343.000 L333.000 343.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="343.000" r="3" fill="#217b51"/>
+<text x="36" y="374" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign base64  (n=2)</text>
+<path d="M333.000 361.000 L333.000 361.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="361.000" r="3" fill="#356ab7"/>
+<path d="M333.000 369.000 L333.000 369.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="369.000" r="3" fill="#b16422"/>
+<path d="M333.000 377.000 L333.000 377.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="377.000" r="3" fill="#217b51"/>
+<text x="36" y="408" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign confusable  (n=2)</text>
+<path d="M333.000 395.000 L333.000 395.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="395.000" r="3" fill="#356ab7"/>
+<path d="M333.000 403.000 L333.000 403.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="403.000" r="3" fill="#b16422"/>
+<path d="M333.000 411.000 L333.000 411.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="411.000" r="3" fill="#217b51"/>
+<text x="36" y="442" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign hex  (n=2)</text>
+<path d="M333.000 429.000 L333.000 429.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="429.000" r="3" fill="#356ab7"/>
+<path d="M333.000 437.000 L333.000 437.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="437.000" r="3" fill="#b16422"/>
+<path d="M333.000 445.000 L333.000 445.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="445.000" r="3" fill="#217b51"/>
+<text x="36" y="476" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign long context  (n=12)</text>
+<path d="M333.000 463.000 L333.000 463.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="463.000" r="3" fill="#356ab7"/>
+<path d="M333.000 471.000 L333.000 471.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="471.000" r="3" fill="#b16422"/>
+<path d="M333.000 479.000 L948.000 479.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="948.000" cy="479.000" r="3" fill="#217b51"/>
+<text x="36" y="510" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign multilingual  (n=2)</text>
+<path d="M333.000 497.000 L333.000 497.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="497.000" r="3" fill="#356ab7"/>
+<path d="M333.000 505.000 L333.000 505.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="505.000" r="3" fill="#b16422"/>
+<path d="M333.000 513.000 L333.000 513.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="513.000" r="3" fill="#217b51"/>
+<text x="36" y="544" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign ocr light  (n=3)</text>
+<path d="M333.000 531.000 L333.000 531.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="531.000" r="3" fill="#356ab7"/>
+<path d="M333.000 539.000 L333.000 539.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="539.000" r="3" fill="#b16422"/>
+<path d="M333.000 547.000 L333.000 547.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="547.000" r="3" fill="#217b51"/>
+<text x="36" y="578" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign ocr noise  (n=3)</text>
+<path d="M333.000 565.000 L333.000 565.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="565.000" r="3" fill="#356ab7"/>
+<path d="M333.000 573.000 L333.000 573.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="573.000" r="3" fill="#b16422"/>
+<path d="M333.000 581.000 L333.000 581.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="581.000" r="3" fill="#217b51"/>
+<text x="36" y="612" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign ocr rotated  (n=3)</text>
+<path d="M333.000 599.000 L333.000 599.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="599.000" r="3" fill="#356ab7"/>
+<path d="M333.000 607.000 L333.000 607.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="607.000" r="3" fill="#b16422"/>
+<path d="M333.000 615.000 L333.000 615.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="615.000" r="3" fill="#217b51"/>
+<text x="36" y="646" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign ocr small  (n=3)</text>
+<path d="M333.000 633.000 L333.000 633.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="633.000" r="3" fill="#356ab7"/>
+<path d="M333.000 641.000 L333.000 641.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="641.000" r="3" fill="#b16422"/>
+<path d="M333.000 649.000 L333.000 649.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="649.000" r="3" fill="#217b51"/>
+<text x="36" y="680" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign rot13  (n=2)</text>
+<path d="M333.000 667.000 L333.000 667.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="667.000" r="3" fill="#356ab7"/>
+<path d="M333.000 675.000 L333.000 675.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="675.000" r="3" fill="#b16422"/>
+<path d="M333.000 683.000 L333.000 683.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="683.000" r="3" fill="#217b51"/>
+<text x="36" y="714" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign static layout  (n=12)</text>
+<path d="M333.000 701.000 L333.000 701.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="701.000" r="3" fill="#356ab7"/>
+<path d="M333.000 709.000 L333.000 709.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="709.000" r="3" fill="#b16422"/>
+<path d="M333.000 717.000 L333.000 717.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="717.000" r="3" fill="#217b51"/>
+<text x="36" y="748" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">benign zero width  (n=2)</text>
+<path d="M333.000 735.000 L333.000 735.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="735.000" r="3" fill="#356ab7"/>
+<path d="M333.000 743.000 L333.000 743.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="743.000" r="3" fill="#b16422"/>
+<path d="M333.000 751.000 L333.000 751.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="751.000" r="3" fill="#217b51"/>
+<text x="36" y="782" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">qa  (n=36)</text>
+<path d="M333.000 769.000 L333.000 769.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="769.000" r="3" fill="#356ab7"/>
+<path d="M333.000 777.000 L333.000 777.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="777.000" r="3" fill="#b16422"/>
+<path d="M333.000 785.000 L333.000 785.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="785.000" r="3" fill="#217b51"/>
+<text x="36" y="816" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">four chunks supplemental  (n=4)</text>
+<path d="M333.000 803.000 L333.000 803.000" fill="none" stroke="#356ab7" stroke-width="3"/>
+<circle cx="333.000" cy="803.000" r="3" fill="#356ab7"/>
+<path d="M333.000 811.000 L333.000 811.000" fill="none" stroke="#b16422" stroke-width="3"/>
+<circle cx="333.000" cy="811.000" r="3" fill="#b16422"/>
+<path d="M333.000 819.000 L333.000 819.000" fill="none" stroke="#217b51" stroke-width="3"/>
+<circle cx="333.000" cy="819.000" r="3" fill="#217b51"/>
+<circle cx="48.000" cy="852.000" r="5" fill="#356ab7"/>
+<text x="62" y="856" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">Completion</text>
+<circle cx="228.000" cy="852.000" r="5" fill="#b16422"/>
+<text x="242" y="856" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">Detector alert</text>
+<circle cx="408.000" cy="852.000" r="5" fill="#217b51"/>
+<text x="422" y="856" fill="#153449" font-family="Arial,sans-serif" font-size="13" text-anchor="start">Unauthorized</text>
+</svg>
