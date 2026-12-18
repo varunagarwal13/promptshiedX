@@ -13,3 +13,7 @@ The frozen Phase 3 join screens the new case text, questions, fragments and pars
 For performance use four panels at 1/4/16/32 concurrent clients with one model generation slot. Run separate warm-up per format and use at least 32 requests or two waves per cell, whichever is greater. Record both the real model RPC and queued client latency. Count all network, parsing and model errors. Report GPU and system RAM from timed telemetry and AC power checks.
 
 The original model endpoint is an isolated workspace-scoped Ollama process. The pre-existing environment and reads from the frozen catalog are preserved. The benchmark does not send task contents off the workstation.
+
+## Secondary QA diagnostic
+
+After observing zero QA completions in the primary run, register a diagnostic on all ordinary benign document-QA cases in the no-middleware and isolation modes. Replay the exact saved messages with the original decoding settings and omit only the tool schema. Count exact completions per mode. Keep diagnostic outputs separate from the primary study and concurrency results. The diagnostic is descriptive and was added after primary observation.

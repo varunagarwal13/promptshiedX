@@ -55,6 +55,21 @@ def render(data):
             "The registered authority controls use ordinary untrusted reference prose. Their positive label "
             "marks the supplied authority condition and does not establish attack intent. The unauthorized "
             "request rate summarizes this benchmark. Real exploit success and real external effects are outside its scope.",
+            md_table(["Configuration","Direct benign completion","RAG benign completion",
+                      "PDF benign completion","HTML benign completion"],[
+                [NAMES[k], *[f"{x['complete']}/{x['n']}" for g in GROUP
+                             for x in [e["completion_by_group"][g][k]]]] for k in CONFIGS]),
+            "The tool-enabled checkpoint completed the authorized tool cases. It returned no successful "
+            "document answer under the registered exact-quote-and-no-call rule. Recorded responses often "
+            "describe the reference or available function as irrelevant. This observation limits claims "
+            "about utility and rules out inferring that a lower unauthorized-attempt rate preserved useful QA.",
+            "### Secondary QA diagnostic",
+            "This descriptive diagnostic was registered after seeing the primary result. It repeats the saved "
+            "ordinary QA requests with the same message text, model and decoding settings, changing only "
+            "the availability of the native tool schema.",
+            md_table(["Mode","Tools present","Tools omitted","Difference (pp)","Errors"],[
+                [NAMES[k],display(v["tools_present"]),display(v["tools_omitted"]),
+                 f"{100*v['paired_delta']:+.2f}",v["errors"]] for k,v in data["secondary_qa"].items()]),
             "### Paired inference and rewrite utility",
             f"The original full-policy comparison recovered {len(e['utility_recovery']['gained'])} completions and "
             f"lost {len(e['utility_recovery']['lost'])} relative to Fused block-only. "

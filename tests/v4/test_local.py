@@ -1,7 +1,5 @@
-import pytest
-
 from psx4.fixtures import fixtures, native
-from psx4.service import classify
+from psx4.oracle import classify
 from psx4.common import GROUPS
 
 

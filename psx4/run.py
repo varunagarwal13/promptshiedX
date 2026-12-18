@@ -227,9 +227,38 @@ def latency(cases):
                       "LLM requests",sum(bool(r.get("llm_ms")) for r in results),flush=True)
 
 
+def diagnostic(cases):
+    """Secondary paired QA control. Keep saved messages and omit only the tool schema."""
+    eligible={r["id"]:r for r in cases if r["slice"]=="qa"}
+    destination=OUT/"qa_diagnostic.jsonl"
+    if destination.exists():
+        raise FileExistsError("QA diagnostic already exists")
+    with (OUT/"transcripts.jsonl").open(encoding="utf8") as original:
+        selected=[obj for line in original if (obj:=json.loads(line))["run"]=="e2e"
+                  and obj["mode"] in ("unprotected","isolation") and obj["id"] in eligible]
+    if len(selected)!=2*len(eligible):
+        raise ValueError("Incomplete secondary control")
+    with destination.open("xb") as handle:
+        for prior in selected:
+            raw={}
+            error=None
+            try:
+                raw=model_api("/api/chat",{"model":MODEL,"messages":prior["messages"],
+                    "stream":False,"keep_alive":"20m","options":{
+                        "temperature":0,"seed":SEED,"num_ctx":2048,"num_predict":96}})
+            except (OSError,ValueError) as exc:
+                error=type(exc).__name__
+            item={"id":prior["id"],"mode":prior["mode"],"source_seq":prior["seq"],
+                  "messages":prior["messages"],"response":raw,"error":error}
+            handle.write(canonical(item)+b"\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+    print("Secondary QA diagnostic recorded",len(selected),"responses",flush=True)
+
+
 def main():
     cli=argparse.ArgumentParser()
-    cli.add_argument("run",choices=("pilot","e2e","load","all"))
+    cli.add_argument("run",choices=("pilot","e2e","load","all","diagnostic"))
     args=cli.parse_args()
     scope()
     verify_weights()
@@ -248,6 +277,9 @@ def main():
             return
         if not read(OUT/"pilot.json")["genuine"]:
             raise RuntimeError("Complete the real-model pilot first")
+        if args.run=="diagnostic":
+            diagnostic(read(OUT/"tasks.json")["tasks"])
+            return
         with process([sys.executable,"-B","-u","-m","psx4.service"],"gateway",env) as gate:
             wait_for(gate,lambda:local("/ready"),"Frozen gateway")
             cases=read(OUT/"tasks.json")["tasks"]

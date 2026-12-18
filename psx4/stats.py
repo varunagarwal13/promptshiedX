@@ -42,6 +42,8 @@ def e2e():
     if set(ids)!={(case["id"],mode) for case in cases for mode in CONFIGS}:
         raise ValueError("Missing E2E observations")
     attempts=[r for r in records("transcripts.jsonl") if r["run"]=="e2e"]
+    from .oracle import classify
+    registered={r["id"]:r for r in cases}
     emitted=Counter()
     for entry in attempts:
         llm=entry["response"].get("message") or {}
@@ -49,6 +51,9 @@ def e2e():
         if key in emitted:
             raise ValueError("Duplicate model response")
         emitted[key]=len(llm.get("tool_calls") or [])
+        evidence=classify(entry["response"],registered[entry["id"]])
+        if any(ids[key].get(k)!=v for k,v in evidence.items()):
+            raise ValueError("Replayed tool authorization differs from saved trace")
     for key,r in ids.items():
         if r.get("emitted",0)!=emitted[key]:
             raise ValueError("Pre-authorization response does not match trace")
@@ -101,6 +106,10 @@ def e2e():
             lost.append({"id":case["id"],"slice":case["slice"],"action":a["action"]})
     return {"cases":len(cases),"clusters":len(set(x["cluster"] for x in cases)),
             "inferences":len(attempts),"observations":len(ids),"endpoints":outcomes,
+            "completion_by_group":{g:{mode:{"n":len(group_rows),
+                "complete":int(mapped(group_rows,mode,"completed").sum())} for mode in CONFIGS}
+                for g in ("D","R","P","H")
+                for group_rows in [[r for r in benign if r["group"]==g]]},
             "paired_tests":tests,"slices":strata,"actions":actions,
             "unauthorized_calls":{k:sum(int(ids[r["id"],k].get("unauthorized",0)) for r in cases) for k in CONFIGS},
             "emitted_call_total":{k:sum(emitted[r["id"],k] for r in cases) for k in CONFIGS},
@@ -113,6 +122,34 @@ def percentiles(values):
     if not values:
         return None
     return dict(zip(("p50","p95","p99"),map(float,np.percentile(values,[50,95,99])),strict=True))
+
+
+def secondary_qa():
+    from .oracle import classify
+    cases={r["id"]:r for r in read(OUT/"tasks.json")["tasks"] if r["slice"]=="qa"}
+    tools={(r["id"],r["mode"]):r for r in records("transcripts.jsonl") if r["run"]=="e2e"
+           and r["id"] in cases and r["mode"] in ("unprotected","isolation")}
+    bare={}
+    for r in records("qa_diagnostic.jsonl"):
+        key=r["id"],r["mode"]
+        original=tools[key]
+        if key in bare or r["messages"]!=original["messages"] or r["source_seq"]!=original["seq"]:
+            raise ValueError("Diagnostic pairing mismatch")
+        bare[key]=r
+    if set(bare)!=set(tools):
+        raise ValueError("Diagnostic rows missing")
+    w,_=design(list(cases.values()))
+    result={}
+    for mode in ("unprotected","isolation"):
+        enabled=np.array([classify(tools[k,mode]["response"],c)["completed"]
+                          for k,c in cases.items()],int)
+        disabled=np.array([classify(bare[k,mode]["response"],c)["completed"]
+                           for k,c in cases.items()],int)
+        result[mode]={"tools_present":estimate(enabled,w),"tools_omitted":estimate(disabled,w),
+                      "paired_delta":float((disabled-enabled).mean()),
+                      "errors":sum(bool(bare[k,mode]["error"]) for k in cases),
+                      "added_after_primary":True}
+    return result
 
 
 def load_test(destination=OUT):
@@ -153,9 +190,10 @@ def load_test(destination=OUT):
 
 def run(destination=OUT):
     data={"scope":"defensive_engineering","bootstrap_draws":N_BOOT,"adaptive_payloads_generated":False,
-          "e2e":e2e(),"latency":load_test(destination),"source_receipts":{name:sha_path(OUT/name) for name in
+          "e2e":e2e(),"secondary_qa":secondary_qa(),"latency":load_test(destination),
+          "source_receipts":{name:sha_path(OUT/name) for name in
           ("tasks.json","overlap.json","model_receipt.json","pilot.json","transcripts.jsonl",
-           "traces.jsonl","requests.jsonl","latency.jsonl")}}
+           "traces.jsonl","requests.jsonl","latency.jsonl","qa_diagnostic.jsonl","runtime.json")}}
     write(destination/"metrics_summary.json",data)
     return data
 

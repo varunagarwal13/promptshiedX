@@ -1,0 +1,45 @@
+{
+  "dependencies": {
+    "cryptography": "51.0.1",
+    "numpy": "2.3.5",
+    "pillow": "12.1.1",
+    "playwright": "1.58.0",
+    "psutil": "7.2.2",
+    "pymupdf": "1.27.2",
+    "pytest": "9.0.2",
+    "scipy": "1.16.3",
+    "torch": "2.11.0+cu128"
+  },
+  "framework_commit": "b1317185e0a2a25c1d047a473526b61923594bdd",
+  "gateway": {
+    "host": "127.0.0.1",
+    "threads": 1,
+    "transport": "FastAPI/Uvicorn HTTP"
+  },
+  "ollama_name": "ollama.EXE",
+  "ollama_options": {
+    "cloud": false,
+    "generation_slots": 1,
+    "max_loaded_models": 1,
+    "num_ctx": 2048
+  },
+  "ollama_sha256": "e4fe6bd835fe146659f5c969dccaff2e25a9de63d90ee204ca5d11b9034b0ca5",
+  "python": "3.11.7 (tags/v3.11.7:fa7a6f2, Dec  4 2023, 19:24:49) [MSC v.1937 64 bit (AMD64)]",
+  "workspace_vendor": {
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "certifi": "2026.11.20",
+    "click": "8.5.1",
+    "fastapi": "0.116.1",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "idna": "3.22",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "starlette": "0.47.3",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "uvicorn": "0.35.0"
+  }
+}
