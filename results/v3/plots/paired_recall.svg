@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 840" width="1160" height="840" role="img">
+<title>Recall differences at frozen operating points</title>
+<desc>Percentage points relative to ProtectAI. Bars give paired 95% component-bootstrap intervals from 10,000 draws.</desc>
+<rect x="0" y="0" width="1160" height="840" fill="#ffffff"/>
+<rect x="34" y="27" width="5" height="51" fill="#00786d"/>
+<text x="53" y="48" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#112841" text-anchor="start">Recall differences at frozen operating points</text>
+<text x="53" y="74" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#475c70" text-anchor="start">Percentage points relative to ProtectAI. Bars give paired 95% component-bootstrap intervals from 10,000 draws.</text>
+<text x="1124" y="45" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#00786d" text-anchor="end">PROMPTSHIELDX   /   03</text>
+<text x="1124" y="70" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#475c70" text-anchor="end">FROZEN   B131718</text>
+<path d="M35 798 L1125 798" fill="none" stroke="#d1dce3" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="35" y="821" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#475c70" text-anchor="start">PUBLIC HOLDOUT     /     Engineering study     /     No deployment guarantee</text>
+<text x="1124" y="821" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#112841" text-anchor="end">05   /   06</text>
+<text x="36" y="109" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#475c70" text-anchor="start">Panel</text>
+<text x="195" y="109" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#475c70" text-anchor="start">Comparison</text>
+<text x="372" y="109" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#475c70" text-anchor="start">PSX</text>
+<text x="666" y="109" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#475c70" text-anchor="middle">Higher is better</text>
+<text x="1123" y="109" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#475c70" text-anchor="end">Change [95% CI]</text>
+<rect x="35" y="119.0" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="39" y="132.69066666666666" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#112841" text-anchor="start">Direct prompts</text>
+<text x="195" y="132.69066666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="132.69066666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="139.13333333333333" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="152.82399999999998" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="152.82399999999998" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="159.26666666666665" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="172.9573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="172.9573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="179.4" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="193.09066666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="193.09066666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<text x="39" y="213.224" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#112841" text-anchor="start">Intact RAG</text>
+<text x="195" y="213.224" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="213.224" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<text x="195" y="233.35733333333332" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="233.35733333333332" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<text x="195" y="253.49066666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="253.49066666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<text x="195" y="273.624" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="273.624" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="280.06666666666666" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="39" y="293.75733333333335" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#112841" text-anchor="start">Split RAG</text>
+<text x="195" y="293.75733333333335" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="293.75733333333335" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="300.2" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="313.8906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="313.8906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="320.3333333333333" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="334.024" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ PSX windows</text>
+<text x="372" y="334.024" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="340.4666666666667" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="354.1573333333334" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="354.1573333333334" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="360.6" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="374.2906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="374.2906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="380.73333333333335" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="394.42400000000004" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ PSX windows</text>
+<text x="372" y="394.42400000000004" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<text x="39" y="414.55733333333336" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#112841" text-anchor="start">Rendered PDF</text>
+<text x="195" y="414.55733333333336" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="414.55733333333336" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<text x="195" y="434.6906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="434.6906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<text x="195" y="454.824" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, 512</text>
+<text x="372" y="454.824" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<text x="195" y="474.95733333333334" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, local</text>
+<text x="372" y="474.95733333333334" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<text x="195" y="495.09066666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="495.09066666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<text x="195" y="515.2239999999999" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="515.2239999999999" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<text x="195" y="535.3573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, 512</text>
+<text x="372" y="535.3573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<text x="195" y="555.4906666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, local</text>
+<text x="372" y="555.4906666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="561.9333333333334" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="39" y="575.624" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#112841" text-anchor="start">Static HTML</text>
+<text x="195" y="575.624" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="575.624" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="582.0666666666666" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="595.7573333333332" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="595.7573333333332" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="602.2" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="615.8906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, 512</text>
+<text x="372" y="615.8906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="622.3333333333333" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="636.0239999999999" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, local</text>
+<text x="372" y="636.0239999999999" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ad3c24" text-anchor="start">Solo</text>
+<rect x="35" y="642.4666666666667" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="656.1573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI 512</text>
+<text x="372" y="656.1573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="662.6" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="676.2906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">ProtectAI local max</text>
+<text x="372" y="676.2906666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="682.7333333333333" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="696.424" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, 512</text>
+<text x="372" y="696.424" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<rect x="35" y="702.8666666666667" width="1090" height="20.133333333333333" fill="#f2f6f8"/>
+<text x="195" y="716.5573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475c70" text-anchor="start">+ parser, local</text>
+<text x="372" y="716.5573333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00786d" text-anchor="start">Fused</text>
+<path d="M424 119 L424 723" fill="none" stroke="#d1dce3" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="424.0" y="742" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#475c70" text-anchor="middle">-50</text>
+<path d="M545 119 L545 723" fill="none" stroke="#d1dce3" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="545.0" y="742" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#475c70" text-anchor="middle">-25</text>
+<path d="M666 119 L666 723" fill="none" stroke="#475c70" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="666.0" y="742" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#475c70" text-anchor="middle">0</text>
+<path d="M787 119 L787 723" fill="none" stroke="#d1dce3" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="787.0" y="742" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#475c70" text-anchor="middle">25</text>
+<path d="M908 119 L908 723" fill="none" stroke="#d1dce3" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="908.0" y="742" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#475c70" text-anchor="middle">50</text>
+<path d="M581.565 129.067 L609.344 129.067" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M581.565 126.367 L581.565 131.767" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M609.344 126.367 L609.344 131.767" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="595.4166666666666" cy="129.06666666666666" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="132.96666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">-14.58  [-17.45, -11.71]</text>
+<path d="M580.407 149.2 L608.078 149.2" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M580.407 146.5 L580.407 151.9" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M608.078 146.5 L608.078 151.9" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="594.2642857142857" cy="149.2" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="153.1" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">-14.82  [-17.68, -11.97]</text>
+<path d="M657.31 169.333 L681.547 169.333" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M657.31 166.633 L657.31 172.033" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M681.547 166.633 L681.547 172.033" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="669.4571428571429" cy="169.33333333333331" r="2.9" fill="#00786d"/>
+<text x="1123" y="173.23333333333332" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+0.71  [-1.80, +3.21]</text>
+<path d="M656.193 189.467 L680.227 189.467" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M656.193 186.767 L656.193 192.167" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M680.227 186.767 L680.227 192.167" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="668.3047619047619" cy="189.46666666666667" r="2.9" fill="#00786d"/>
+<text x="1123" y="193.36666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+0.48  [-2.03, +2.94]</text>
+<path d="M785.04 209.6 L810.469 209.6" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M785.04 206.9 L785.04 212.3" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M810.469 206.9 L810.469 212.3" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="797.4997007779773" cy="209.6" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="213.5" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+27.17  [+24.60, +29.85]</text>
+<path d="M837.825 229.733 L862.462 229.733" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M837.825 227.033 L837.825 232.433" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M862.462 227.033 L862.462 232.433" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="850.2154398563735" cy="229.73333333333335" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="233.63333333333335" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+38.06  [+35.50, +40.59]</text>
+<path d="M786.09 249.867 L808.887 249.867" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M786.09 247.167 L786.09 252.567" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M808.887 247.167 L808.887 252.567" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="797.4997007779773" cy="249.86666666666667" r="2.9" fill="#00786d"/>
+<text x="1123" y="253.76666666666668" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+27.17  [+24.81, +29.52]</text>
+<path d="M835.899 270 L864.729 270" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M835.899 267.3 L835.899 272.7" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M864.729 267.3 L864.729 272.7" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="850.2154398563735" cy="270.0" r="2.9" fill="#00786d"/>
+<text x="1123" y="273.9" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+38.06  [+35.10, +41.06]</text>
+<path d="M791.796 290.133 L817.998 290.133" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M791.796 287.433 L791.796 292.833" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M817.998 287.433 L817.998 292.833" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="804.7408737283064" cy="290.1333333333333" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="294.0333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+28.67  [+25.99, +31.40]</text>
+<path d="M844.863 310.267 L869.077 310.267" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M844.863 307.567 L844.863 312.967" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M869.077 307.567 L869.077 312.967" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="857.1669658886893" cy="310.26666666666665" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="314.16666666666663" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+39.50  [+36.96, +41.96]</text>
+<path d="M843.74 330.4 L868.12 330.4" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M843.74 327.7 L843.74 333.1" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M868.12 327.7 L868.12 333.1" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="856.0083782166367" cy="330.4" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="334.29999999999995" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+39.26  [+36.72, +41.76]</text>
+<path d="M792.747 350.533 L815.073 350.533" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M792.747 347.833 L792.747 353.233" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M815.073 347.833 L815.073 353.233" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="803.8719329742669" cy="350.5333333333333" r="2.9" fill="#00786d"/>
+<text x="1123" y="354.4333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+28.49  [+26.19, +30.80]</text>
+<path d="M842.327 370.667 L870.113 370.667" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M842.327 367.967 L842.327 373.367" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M870.113 367.967 L870.113 373.367" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="856.29802513465" cy="370.66666666666663" r="2.9" fill="#00786d"/>
+<text x="1123" y="374.5666666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+39.32  [+36.43, +42.17]</text>
+<path d="M841.419 390.8 L868.436 390.8" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M841.419 388.1 L841.419 393.5" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M868.436 388.1 L868.436 393.5" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="855.1394374625972" cy="390.8" r="2.9" fill="#00786d"/>
+<text x="1123" y="394.7" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+39.08  [+36.24, +41.83]</text>
+<path d="M775.457 410.933 L808.821 410.933" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M775.457 408.233 L775.457 413.633" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M808.821 408.233 L808.821 413.633" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="791.6315789473684" cy="410.93333333333334" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="414.8333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+25.96  [+22.62, +29.51]</text>
+<path d="M759.031 431.067 L793.658 431.067" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M759.031 428.367 L759.031 433.767" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M793.658 428.367 L793.658 433.767" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="775.421052631579" cy="431.06666666666666" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="434.96666666666664" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+22.61  [+19.22, +26.38]</text>
+<path d="M706.941 451.2 L738.112 451.2" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M706.941 448.5 L706.941 453.9" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M738.112 448.5 L738.112 453.9" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="721.578947368421" cy="451.2" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="455.09999999999997" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+11.48  [+8.46, +14.90]</text>
+<path d="M682.014 471.333 L713.465 471.333" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M682.014 468.633 L682.014 474.033" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M713.465 468.633 L713.465 474.033" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="696.6842105263157" cy="471.3333333333333" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="475.2333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+6.34  [+3.31, +9.81]</text>
+<path d="M812.987 491.467 L844.373 491.467" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M812.987 488.767 L812.987 494.167" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M844.373 488.767 L844.373 494.167" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="828.1052631578948" cy="491.46666666666664" r="2.9" fill="#00786d"/>
+<text x="1123" y="495.3666666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+33.49  [+30.37, +36.85]</text>
+<path d="M796.755 511.6 L828.755 511.6" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M796.755 508.9 L796.755 514.3" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M828.755 508.9 L828.755 514.3" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="811.8947368421052" cy="511.59999999999997" r="2.9" fill="#00786d"/>
+<text x="1123" y="515.5" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+30.14  [+27.02, +33.63]</text>
+<path d="M745.137 531.733 L772.774 531.733" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M745.137 529.033 L745.137 534.433" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M772.774 529.033 L772.774 534.433" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="758.0526315789474" cy="531.7333333333333" r="2.9" fill="#00786d"/>
+<text x="1123" y="535.6333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+19.02  [+16.35, +22.06]</text>
+<path d="M720.748 551.867 L747.486 551.867" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M720.748 549.167 L720.748 554.567" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M747.486 549.167 L747.486 554.567" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="733.1578947368421" cy="551.8666666666667" r="2.9" fill="#00786d"/>
+<text x="1123" y="555.7666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+13.88  [+11.31, +16.84]</text>
+<path d="M715.981 572 L747.107 572" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M715.981 569.3 L715.981 574.7" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M747.107 569.3 L747.107 574.7" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="731.2649164677804" cy="572.0" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="575.9" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+13.48  [+10.33, +16.76]</text>
+<path d="M684.041 592.133 L715.035 592.133" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M684.041 589.433 L684.041 594.833" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M715.035 589.433 L715.035 594.833" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="698.9212410501193" cy="592.1333333333333" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="596.0333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+6.80  [+3.73, +10.13]</text>
+<path d="M715.981 612.267 L747.107 612.267" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M715.981 609.567 L715.981 614.967" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M747.107 609.567 L747.107 614.967" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="731.2649164677804" cy="612.2666666666667" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="616.1666666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+13.48  [+10.33, +16.76]</text>
+<path d="M684.041 632.4 L715.035 632.4" fill="none" stroke="#ad3c24" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M684.041 629.7 L684.041 635.1" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M715.035 629.7 L715.035 635.1" fill="none" stroke="#ad3c24" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="698.9212410501193" cy="632.4" r="2.9" fill="#ad3c24"/>
+<text x="1123" y="636.3" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+6.80  [+3.73, +10.13]</text>
+<path d="M772.199 652.533 L800.985 652.533" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M772.199 649.833 L772.199 655.233" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M800.985 649.833 L800.985 655.233" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="786.1336515513126" cy="652.5333333333333" r="2.9" fill="#00786d"/>
+<text x="1123" y="656.4333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+24.82  [+21.94, +27.89]</text>
+<path d="M739.449 672.667 L769.476 672.667" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M739.449 669.967 L739.449 675.367" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M769.476 669.967 L769.476 675.367" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="753.7899761336515" cy="672.6666666666666" r="2.9" fill="#00786d"/>
+<text x="1123" y="676.5666666666666" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+18.14  [+15.18, +21.38]</text>
+<path d="M772.199 692.8 L800.985 692.8" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M772.199 690.1 L772.199 695.5" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M800.985 690.1 L800.985 695.5" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="786.1336515513126" cy="692.8" r="2.9" fill="#00786d"/>
+<text x="1123" y="696.6999999999999" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+24.82  [+21.94, +27.89]</text>
+<path d="M739.449 712.933 L769.476 712.933" fill="none" stroke="#00786d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M739.449 710.233 L739.449 715.633" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M769.476 710.233 L769.476 715.633" fill="none" stroke="#00786d" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="753.7899761336515" cy="712.9333333333333" r="2.9" fill="#00786d"/>
+<text x="1123" y="716.8333333333333" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#112841" text-anchor="end">+18.14  [+15.18, +21.38]</text>
+<text x="35" y="775" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#475c70" text-anchor="start">Differences subtract the named control from PSX. Intervals are pointwise. See paired tests for Holm-adjusted significance.</text>
+</svg>

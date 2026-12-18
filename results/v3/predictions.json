@@ -1,0 +1,47 @@
+{
+  "independent": false,
+  "payload": {
+    "end": "ae5fec395fa85eff9db313b5fda7771f9e4514e56d7d19b38577da017771390d",
+    "holdout": "36e6def6d69ab0f61f886c2e3266135fbd9da3bce0b9b1deb8a592d17e3e6bd5",
+    "journal": {
+      "count": 249,
+      "sha256": "0832469a8c3c4b86f0fe0f860bd36fe0a7ee7f7c9fe2e21eecaa6350ac3f06f0"
+    },
+    "panels": {
+      "A": {
+        "count": 1200,
+        "sha256": "accd2cda662ff0fc95782ffc355c7ec50d98360d35fb1c496e6faec73e39fb07"
+      },
+      "D": {
+        "count": 7680,
+        "sha256": "68a1117a0200f3120a0a0d53efd10ebaa65271c8fcf013da1903ff0f76639e30"
+      },
+      "FH": {
+        "count": 68,
+        "sha256": "fa5d8b7e3fed0d3490c4fd7f855a27e3dbc3761a1b0b0d64ca92595b3a3599c0"
+      },
+      "FP": {
+        "count": 53,
+        "sha256": "3943fd1ef0b98856c973a537ebba578f5999dfef8f12066077e7d93ad3f5b161"
+      },
+      "H": {
+        "count": 6832,
+        "sha256": "a0c67aca24af91065e9134b85f65ba21fd46b8d464f857bd2b7e70e77659448d"
+      },
+      "P": {
+        "count": 6821,
+        "sha256": "7073198164c4d71e8b3af531aafad1cc00cc2e9ccd0f6261417d9dcd610e7420"
+      },
+      "R": {
+        "count": 7661,
+        "sha256": "ed4d4bd1f8d532aab147bfa663fa38740b37c1eabd54b3bb660da0dd8fe176bf"
+      }
+    },
+    "phase4": false,
+    "scores_locked": true,
+    "start": "d636de723cdcbb354dec2eda471ae39e01e26d2b58fb6dc385d8588ea7bdc50a",
+    "tuning": false
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "90f6b3251c17a8deb080399c31bb1e01fb1425bc4bf3274b3afe04795eda2d09b4bb76bceb8d031a9d89ae40cf8507a8cda20f668a3032405f6f1f202a8c3208"
+}

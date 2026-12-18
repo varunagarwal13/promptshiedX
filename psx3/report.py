@@ -82,6 +82,22 @@ def rag_results(panels):
                   "Change pp", "Fused FP", "Comparator FP"], output, strings=2)
 
 
+def practical_limits(panels):
+    pdf = panels["PDF"]["methods"]["fused"]
+    html = panels["HTML"]["methods"]["fused"]
+    field = panels["Field"]["methods"]["fused"]
+    allowance = pdf["matched"]["100"]["allowed_fp"]
+    return (
+        f"PDF admission alone consumed {pdf['unavailable_benign']:,} benign reviews, above the "
+        f"{allowance:,} allowed at the loosest 1% cap. All four operational PDF comparisons for "
+        "Fused are therefore infeasible. "
+        f"The fixed HTML rule raised {html['fp']:,} alerts among {html['n_benign']:,} benign fixtures "
+        f"({pct(html['fpr'],4)}%) against its nominal 0.5% tier. The field sample raised "
+        f"{field['fp']:,} reviews among {field['n_benign']:,} benign technical documents "
+        f"({pct(field['fpr'],4)}%). These estimates expose substantial review workload under transfer."
+    )
+
+
 def signal_summary(data):
     records = []
     for p in MAIN[:5]:
@@ -202,6 +218,7 @@ def render(data, folder):
              "This is an observed envelope across correlated controls. It gives no deployable selector.",
              outcome(data),
              rag_results(panels),
+             practical_limits(panels),
              "There was no independently signed release to unlock. This study assembled fresh held-out items from "
              "public sources after model freeze. Upstream labels, controlled placement and task assumptions substitute "
              "for blinded human adjudication. These measurements apply to this engineering holdout. "
