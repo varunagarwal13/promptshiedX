@@ -1,0 +1,37 @@
+{
+  "independent": false,
+  "payload": {
+    "dependencies": {
+      "development": "fa48183da6b88e174f4795eb0310a39cc22108df0fd271719afc8dd7155703e5",
+      "field": "898291f302c92cd73e61f22e86940b6bd17813901370bc1a956f288cb4721643",
+      "intake": "d6d77a53ccfba59a1897603a3533b5b0b81880c332ecf58dfb2714bc24d920e9",
+      "schedule": "a2bfa190b18de4e27cc772707d8aeb7c1882d8fbdc5ac31715f8468f29e0cd56",
+      "source": "a09a8e291d8d05aad4aff8358c404f9b2d083e0fac5a98f05996d3ccf2d8a22d",
+      "study": "76dd90436497dc529bbf6313b6d241081e10c255365c851ae3e49688e927ade9"
+    },
+    "panels": {
+      "A": "55f366cbccfd446b102f7b12d03bb385ceace5288c1f9a9aa8df78fb397d87bc",
+      "D": "fa2d106744d8bf37a6c940536d796f59340705096e4b185063b4611ac2e8ae5e",
+      "FH": "8fdea46d81c08ad41e77782849fd94b6c57c9f167d627f39aa78537b69a12b26",
+      "FP": "da597d09f93003d3b5d21dab349093cc9fd5f6408a56e69883159692dec05dfd",
+      "H": "48ea0cb3485915cb25043bdcc79dce5d9ed00d48d6891d852309461090fbde18",
+      "P": "232597d1d3e4763320532451060181fd9c9388a7e209fdb534adb4ff5ba63b08",
+      "R": "4e07b87b678a945f6a94f16e20497ace8d06fbe459e49daea312ae619dba8e1c"
+    },
+    "phase": 3,
+    "phase4": false,
+    "private_key_scope": "local engineering only",
+    "proof": "477054d03f0a3ad7028aab623add56fe0a3a1c2e114a1ba91fd1ad128ae24f32",
+    "release": false,
+    "rows": 30315,
+    "script": "3a696b8cd03194517658362e2cb481dc74b4a35249eba8788949d14eb7c12ee4",
+    "source_commitments": {
+      "calib": "2601d2d7a03d5e7543e71899fdb0fb755dbbf516063882193e47d50c6fae778f",
+      "train": "e03c1544b79b4491ea373b13c7258b2c670e1aaa7b48a217b1b81dd9b8c4ebfe",
+      "val_fit": "e22d3ab8f198dc7fdd59418981d1ad0b895952abb2ab5fcabe21e68e37644916",
+      "val_select": "79e9d2bc48accf4a27890c087ba3a1faf24f98715a223f40825e3543fb36b6bc"
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "be8822bbe601f95ea32bd3888f5b858cbb99eeffc7adfb7632e0b3edb910281b6fd234a7ccd4c51f50eea914a4761039c747f463a00fbc74e50b932bf403140f"
+}

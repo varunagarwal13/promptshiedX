@@ -224,7 +224,8 @@ def forest(paper, target, summary, page, rate):
         rows = [d for d in summary["panels"][key]["paired_differences"]
                 if d["metric"] == rate and d["method"] in ("solo", "fused") and d["reference"] != "solo"]
         groups.extend((key, r, k) for k, r in enumerate(rows))
-    bounds = [max(abs(v)*100 for v in d["ci"][:2] if v is not None) for _, d, _ in groups]
+    bounds = [max(abs(v)*100 for v in (*d["ci"][:2], d["delta"]) if v is not None)
+              for _, d, _ in groups]
     extent = max(1 if not is_fp else .1, max(bounds))
     limit = next((x for x in (.1, .2, .5, 1., 2., 4., 6., 10., 20., 30., 40., 50., 60., 80., 100.)
                   if x >= extent), 100.)

@@ -1,0 +1,41 @@
+{
+  "independent": false,
+  "payload": {
+    "clusters": 6337,
+    "count": 7680,
+    "largest": 29,
+    "n_attack": 1680,
+    "n_benign": 6000,
+    "panel": "D",
+    "roots": 7680,
+    "sha256": "ed78b8d846793d214a8805ede4c874678a945a9687418078e57beec9d6069665",
+    "sha256_inputs": "ccd9d453e102dc7e3290548159d0edf6addc9cefc7a3250be77a1a40eb09143e",
+    "stage": {
+      "artifacts": {
+        "ir": "ffdf2243fd612c8313d8dd598e4391e03e06199b30c83bf843b23f0fc2c68ee7",
+        "jsonl.gz": "3df4b567743a093a725744264c21590ebdd88724e381a013c84021593ab9f11c",
+        "native": "1444b097f48d8937a263dce5440dd9ef8e6a85857f850c1aa150e8bf0fb516ee"
+      },
+      "counts": {
+        "parser_failures": 0,
+        "rows": 7680,
+        "units": 7680
+      },
+      "disposition": {},
+      "panel": "D",
+      "parser": {},
+      "plan": "06c48037aedf3527414214b54f8128696ebd4c904f9d16be3b87458305852c51",
+      "renderer": "49a26284e9efd4d83607acde7d7b20bbd373aa15c14bf4c424740171a7021df3",
+      "script": "5d97aa57fd57f49ca4a63f6bc295e2a456faa9b017246128a6ea69704555836e"
+    },
+    "support_by_layer": {
+      "user": [
+        6000,
+        1680
+      ]
+    },
+    "view_audit": "477054d03f0a3ad7028aab623add56fe0a3a1c2e114a1ba91fd1ad128ae24f32"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "2ee4980e94fcd5041994e61f7fc71b00434664591f2aa35c06b5f9bd91b12252d7d531f3e83822288b8478114b7f44a6a0ee74a0abc8cb0976e1daa5a14f530b"
+}

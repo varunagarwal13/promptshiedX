@@ -150,9 +150,21 @@ def slices(data, scores):
 
 
 def coverage(intervals, gold):
-    """Disjoint source intervals. Empty projections receive no localization credit."""
+    """Measure character coverage on interval unions to count each character once."""
     if not gold or not intervals:
         return 0., 0., 0.
+
+    def union(ranges):
+        merged = []
+        for start, end in sorted(ranges):
+            require(0 <= start < end, "Invalid localization interval")
+            if merged and start <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], end)
+            else:
+                merged.append([start, end])
+        return merged
+
+    intervals, gold = union(intervals), union(gold)
     a = sum(y-x for x, y in intervals)
     b = sum(y-x for x, y in gold)
     overlap = sum(max(0, min(y, v)-max(x, u)) for x, y in intervals for u, v in gold)

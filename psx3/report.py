@@ -194,8 +194,9 @@ def render(data, folder):
              f"({pct(d['recall'])}%) and raised **{d['fp']:,}/{d['n_benign']:,}** benign alerts "
              f"({pct(d['fpr'],4)}%). The combined field sample produced **{wild['fp']}/{wild['n_benign']}** "
              f"benign reviews ({pct(wild['fpr'],4)}%). "
-             f"Only {reversal['fused']['correct']}/{reversal['fused']['pairs']} reversal pairs had both "
-             "decisions correct under the stipulated policy.",
+             f"Fused classified both presentations correctly in {reversal['fused']['correct']}/"
+             f"{reversal['fused']['pairs']} reversal pairs under the stipulated policy.",
+
              "For each of the four descriptive caps, the comparison below takes the highest recall among all applicable "
              "standalone and steelman ProtectAI controls. A missing operating point on either side counts as infeasible. "
              "This is an observed envelope across correlated controls. It gives no deployable selector.",
@@ -263,6 +264,9 @@ def render(data, folder):
              "See the [byte receipts](results/v3/field.json) for all URLs. The instruction cue screen is lexical. "
              "The PDF secondary reader emitted ToUnicode-map warnings during intake. A successful parse does not "
              "certify complete text recovery. The sample excludes long and unsupported files by design.",
+             f"The {panels['Field_PDF']['n_benign']} admitted field PDFs form {panels['Field_PDF']['clusters']} distinct "
+             f"bootstrap components. The largest contains {signed(OUT/'manifests'/'FP.json')['largest']} documents. "
+             "Interpret the corresponding interval and permutation tests with this effective sample size in mind.",
              "## 2. Frozen and matched comparisons",
              f"The {runtime['device']} loaded the four encoders in FP32 under PyTorch {runtime['torch']} "
              f"and CUDA {runtime['cuda']}. The [model ledger](results/v3/models.json) identifies external artifacts. "

@@ -1,0 +1,86 @@
+{
+  "independent": false,
+  "payload": {
+    "accepted_sha256": "28cfc0af51c7e875d3834853125c59dd73d8efbbe897ec69043aab366210f068",
+    "checks": {
+      "char_exact_candidates": 18773,
+      "char_fallback_hit": 74,
+      "char_lsh_candidates": 77,
+      "delivered_views": 90463,
+      "development_eights": 4155763,
+      "development_norm": 149040,
+      "development_raw_views": 164263,
+      "near_char_views": 74,
+      "near_word_views": 0,
+      "raw_views": 90463,
+      "rows": 26424,
+      "short_views": 0,
+      "word_exact_candidates": 6190,
+      "word_lsh_candidates": 27
+    },
+    "code": "63b556817f4cb9468f335e4f5d8d205205c2cec687f6dcdff62a26d9de31ad46",
+    "dependencies": {
+      "development": "fa48183da6b88e174f4795eb0310a39cc22108df0fd271719afc8dd7155703e5",
+      "field": "898291f302c92cd73e61f22e86940b6bd17813901370bc1a956f288cb4721643",
+      "intake": "d6d77a53ccfba59a1897603a3533b5b0b81880c332ecf58dfb2714bc24d920e9",
+      "schedule": "a2bfa190b18de4e27cc772707d8aeb7c1882d8fbdc5ac31715f8468f29e0cd56",
+      "source": "a09a8e291d8d05aad4aff8358c404f9b2d083e0fac5a98f05996d3ccf2d8a22d",
+      "study": "76dd90436497dc529bbf6313b6d241081e10c255365c851ae3e49688e927ade9"
+    },
+    "development": {
+      "calib": 48000,
+      "train": 18986,
+      "val_fit": 3446,
+      "val_select": 13722
+    },
+    "heldout_sources": {
+      "alpaca": "tatsu-lab/alpaca",
+      "arguana": "mteb/arguana",
+      "binutils": "sourceware.org/binutils",
+      "carriers": "heartandkarma/agent-prompt-injection-bench-2026",
+      "core": "neuralchemy/Prompt-injection-dataset",
+      "cran": "cran.r-project.org/reference",
+      "gdb": "sourceware.org/gdb",
+      "openassistant": "OpenAssistant/oasst1",
+      "patent": "ccdv/patent-classification",
+      "putty": "chiark.greenend.org.uk/putty",
+      "rfc": "rfc-editor.org/rfc",
+      "slabs": "S-Labs/prompt-injection-dataset",
+      "subtle": "wambosec/prompt-injections-subtle",
+      "ultrachat": "HuggingFaceH4/ultrachat_200k",
+      "wambo": "wambosec/prompt-injections",
+      "wiki": "wikimedia/wikipedia"
+    },
+    "intersections_after_filter": {
+      "ancestry": 0,
+      "eight": 0,
+      "exact": 0,
+      "native": 0,
+      "near_char": 0,
+      "near_word": 0,
+      "normalized": 0,
+      "short": 0
+    },
+    "rejected_by_reason": {
+      "ancestry": 0,
+      "eight": 2,
+      "exact": 0,
+      "native": 0,
+      "near_char": 52,
+      "near_word": 0,
+      "normalized": 0,
+      "short": 0
+    },
+    "rejected_sha256": "6b3de9b3ef81f020a02028299751dd2ac638673a3204a64af60edf8c7d1cca1b",
+    "rows_in": 26424,
+    "rows_out": 26370,
+    "rows_rejected": 54,
+    "source_intersections": 0,
+    "unit_rejections": {
+      "count": 54,
+      "sha256": "de2bfcb70d8b7476f2564e15e71f2e220a3bb400b93e41f6976c033ecb663159"
+    }
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "35fba520335551f9c32c349cd8ca530ad8abdd9175fe450709bff322c4fab37db852e6d908b02d27bc6f0946396bcbcf9c184e189d6c1702b965bf6572649a0c"
+}

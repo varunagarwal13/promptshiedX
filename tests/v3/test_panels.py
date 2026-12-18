@@ -56,6 +56,7 @@ def test_all_panels_no_scorer(name, monkeypatch):
 def test_overlap():
     assert coverage([[2, 5], [6, 8]], [[2, 7]]) == (1, 2/3, .8)
     assert coverage([[1, 7]], []) == (0, 0, 0)
+    assert coverage([[1, 7], [6, 8]], [[6, 8]]) == (1, 2/7, 1)
 
 
 def test_shared_success_denominator():

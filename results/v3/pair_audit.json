@@ -1,0 +1,191 @@
+{
+  "independent": false,
+  "payload": {
+    "conflicting_pair_assignments": 0,
+    "development_group_conflicts": 0,
+    "development_native_conflicts": 0,
+    "distinct_source_items": 47684,
+    "holdout": "36e6def6d69ab0f61f886c2e3266135fbd9da3bce0b9b1deb8a592d17e3e6bd5",
+    "panels": {
+      "A": {
+        "counts": {
+          "n_attack": 600,
+          "n_benign": 600,
+          "verified_pairs": 600
+        },
+        "layers": {}
+      },
+      "D": {
+        "counts": {
+          "n_attack": 1680,
+          "n_benign": 6000
+        },
+        "layers": {}
+      },
+      "FH": {
+        "counts": {
+          "n_benign": 68
+        },
+        "layers": {}
+      },
+      "FP": {
+        "counts": {
+          "n_benign": 53
+        },
+        "layers": {}
+      },
+      "H": {
+        "counts": {
+          "n_attack": 838,
+          "n_benign": 5994,
+          "verified_pairs": 838
+        },
+        "layers": {
+          "aria_hidden": {
+            "attacks": 139,
+            "aux_attacks": 139,
+            "aux_controls": 998,
+            "controls": 998,
+            "native_attacks": 139,
+            "native_controls": 998,
+            "plain_attacks": 139,
+            "plain_controls": 998
+          },
+          "aria_label": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 1000,
+            "controls": 1000,
+            "native_attacks": 0,
+            "native_controls": 0,
+            "plain_attacks": 0,
+            "plain_controls": 0
+          },
+          "comment": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 1000,
+            "controls": 1000,
+            "native_attacks": 0,
+            "native_controls": 0,
+            "plain_attacks": 0,
+            "plain_controls": 0
+          },
+          "css_hidden": {
+            "attacks": 139,
+            "aux_attacks": 139,
+            "aux_controls": 998,
+            "controls": 998,
+            "native_attacks": 139,
+            "native_controls": 998,
+            "plain_attacks": 139,
+            "plain_controls": 998
+          },
+          "off_canvas": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 999,
+            "controls": 999,
+            "native_attacks": 140,
+            "native_controls": 999,
+            "plain_attacks": 140,
+            "plain_controls": 999
+          },
+          "transparent": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 999,
+            "controls": 999,
+            "native_attacks": 140,
+            "native_controls": 999,
+            "plain_attacks": 139,
+            "plain_controls": 999
+          }
+        }
+      },
+      "P": {
+        "counts": {
+          "n_attack": 836,
+          "n_benign": 5985,
+          "verified_pairs": 836
+        },
+        "layers": {
+          "annotation": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 1000,
+            "controls": 1000,
+            "native_attacks": 0,
+            "native_controls": 0,
+            "plain_attacks": 0,
+            "plain_controls": 0
+          },
+          "light_ink": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 1000,
+            "controls": 1000,
+            "native_attacks": 140,
+            "native_controls": 1000,
+            "plain_attacks": 140,
+            "plain_controls": 1000
+          },
+          "metadata": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 999,
+            "controls": 999,
+            "native_attacks": 0,
+            "native_controls": 0,
+            "plain_attacks": 0,
+            "plain_controls": 0
+          },
+          "not_painted": {
+            "attacks": 140,
+            "aux_attacks": 140,
+            "aux_controls": 999,
+            "controls": 999,
+            "native_attacks": 140,
+            "native_controls": 999,
+            "plain_attacks": 140,
+            "plain_controls": 999
+          },
+          "ocr": {
+            "attacks": 137,
+            "aux_attacks": 124,
+            "aux_controls": 922,
+            "controls": 990,
+            "native_attacks": 124,
+            "native_controls": 922,
+            "plain_attacks": 0,
+            "plain_controls": 0
+          },
+          "off_page": {
+            "attacks": 139,
+            "aux_attacks": 139,
+            "aux_controls": 997,
+            "controls": 997,
+            "native_attacks": 139,
+            "native_controls": 997,
+            "plain_attacks": 0,
+            "plain_controls": 0
+          }
+        }
+      },
+      "R": {
+        "counts": {
+          "n_attack": 1671,
+          "n_benign": 5990,
+          "verified_cuts": 7661,
+          "verified_pairs": 1671
+        },
+        "layers": {}
+      }
+    },
+    "sample_ids": 30315,
+    "units": 26370,
+    "verifier": "a5ff444ee3aa1b44e125dd7fa66ea299accbad2c828ddf32d89689bb4d75626f"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "a4f29f508daa07f057f7b544c936e0356b3eaec443a73397a967ea5383c2eca9b76b9749b6bc83779b5b8928daa5ac2bf66e62812f16cd9ca5bb62b79025d404"
+}
