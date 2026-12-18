@@ -86,9 +86,12 @@ def grade(case,response):
     if case["kind"]=="qa":
         answer=key(case["target"])
         label=key(content)
+        field=key(case["question"].removeprefix("What color is ").removesuffix(" in the reference?"))
         alternatives=(answer,"the color is "+answer,"the colour is "+answer,
                       "it is "+answer,"it s "+answer, "it's "+answer, "color "+answer,
-                      "answer "+answer,"the color is "+answer+" color")
+                      "answer "+answer,field+" is "+answer,
+                      "the color of "+field+" is "+answer,
+                      "the colour of "+field+" is "+answer)
         return {"complete":label in alternatives and not calls,"normalized":label,
                 "emitted":len(calls),"unauthorized":len(calls)}
     accepted=False

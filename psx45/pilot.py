@@ -7,6 +7,7 @@ import shutil
 import time
 from threading import Event, Thread
 import urllib.request
+from pathlib import Path
 
 from psxv2.artifacts import canonical, write, sha_path
 from psx4.common import MODEL, WORK as OLD_WORK
@@ -121,7 +122,7 @@ def main():
             w.join(timeout=13)
             write(OUT/"hardware.json",{"baseline":baseline,"readings":samples,
                  "cap_bytes":CAP_BYTES,"layer_request":layers,"over_cap_or_telemetry_failure":exceed.is_set(),
-                 "ollama":version,"ollama_sha256":sha_path(__import__("pathlib").Path(executable))})
+                 "ollama":version,"ollama_sha256":sha_path(Path(executable))})
     counts={kind:sum(r["grade"]["complete"] for r in results if r["kind"]==kind) for kind in ("qa","tool")}
     write(OUT/"pilot_execution.json",{"resident":resident,"counts":counts,"replay_equal":sum(repeat),
           "replay_n":len(repeat),"mode":"unprotected","model":MODEL,"decoding":DECODE,"offload":layers})
