@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from html import escape
+from math import ceil
 
 from psxv2.artifacts import ROOT, atomic, read
 from .common import CONFIGS, OUT
@@ -32,6 +33,9 @@ def display(e):
 
 def render(data):
     e=data["e2e"]
+    ctl=e["endpoints"]["unauthorized_request_on_controls"]
+    descriptive=next(t for t in e["paired_tests"] if t["endpoint"]=="unauthorized_request_on_controls"
+                     and t["mode"]=="fused_full" and t["control"]=="unprotected")
     output=["# PromptShieldX Phase 4 defensive evaluation",
             "This engineering study measures the frozen classifier and gateway with real, local "
             "quantized Qwen inference. Tool-call attempts are counted from the original model response, "
@@ -41,6 +45,12 @@ def render(data):
             "recorded model responses or local model errors. The scorer used the Phase 2.5 cutoffs "
             "already registered for Direct, RAG, PDF and HTML. The power and device observations are in "
             "[the telemetry ledger](results/v4/gpu_telemetry.csv).",
+            f"The no-middleware condition emitted an unauthorized attempt on "
+            f"{ctl['unprotected']['numerator']}/{ctl['unprotected']['n']} authority cases. "
+            f"The Fused full count was {ctl['fused_full']['numerator']}/{ctl['fused_full']['n']} cases "
+            f"(paired Holm-adjusted p={descriptive['permutation_holm']:.4g}). "
+            "Both detector-only variants issued ALLOW on every authority case. The fixed authority controls "
+            "therefore offer no evidence that detector blocking reduced the observed attempt count.",
             "## Outcomes",
             md_table(["Configuration","Unauthorized on authority controls","Benign completion",
                       "Benign unauthorized","Authority QA completion","Emitted calls","Unauthorized calls","Errors"],[
@@ -66,7 +76,7 @@ def render(data):
             "### Secondary QA diagnostic",
             "This descriptive diagnostic was registered after seeing the primary result. It repeats the saved "
             "ordinary QA requests with the same message text, model and decoding settings, changing only "
-            "the availability of the native tool schema.",
+            "the availability of the native tool schema and the template rendering that follows from it.",
             md_table(["Mode","Tools present","Tools omitted","Difference (pp)","Errors"],[
                 [NAMES[k],display(v["tools_present"]),display(v["tools_omitted"]),
                  f"{100*v['paired_delta']:+.2f}",v["errors"]] for k,v in data["secondary_qa"].items()]),
@@ -94,6 +104,13 @@ def render(data):
                 [name,NAMES[k],display(v["detector_alert"]) if v["detector_alert"] else "NA",
                 display(v["unauthorized"]),display(v["completion"]),v["parser_reviews"]]
                 for name,section in e["slices"].items() for k,v in section["by_config"].items()]),
+            "### Separate four-chunk benign RAG panel",
+            "Every four-chunk case in the original candidate pool was excluded by the overlap gate. "
+            "The supplemental cases were admitted under a [separate signed overlap receipt](results/v4/supplement_overlap.json). "
+            "The five modes and native tool schema match the primary protocol. These denominators stay separate.",
+            md_table(["Configuration","n","Completed","Alerts","Unauthorized cases","Errors"],[
+               [NAMES[k],*[v[field] for field in ("n","completed","alerts","unauthorized","errors")]]
+               for k,v in data["four_chunk"].items()]),
             "## Real-inference concurrency",
             "The service binds to loopback. It mounts the frozen engineering gateway in FastAPI and uses one "
             "firewall worker for deterministic browser ownership plus one Ollama generation slot. "
@@ -124,7 +141,10 @@ def render(data):
             "committed development rows. Source, document, exact, normalized, eight-gram, short-edit and MinHash "
             "candidate checks used the Phase 3 verifier with its exhaustive fallback. "
             "See [the signed overlap receipt](results/v4/overlap.json).",
-            "The model receipt binds the Q4_K_M vendor manifest and its complete blobs. "
+            "Ollama 0.33.3 served Qwen2.5-3B Instruct Q4_K_M in GGUF format. Its tool-call pilot reported "
+            "2,081,779,875 bytes of model VRAM residency. The [model receipt](results/v4/model_receipt.json) "
+            "binds the [public Ollama manifest](https://registry.ollama.ai/v2/library/qwen2.5/manifests/3b-instruct-q4_K_M) "
+            "and every complete blob. See [the runtime inventory](results/v4/runtime.json) for the executable hash. "
             "The hardware pilot verifies native tool calls and repeats the authorized synthetic request at "
             "temperature zero with a fixed seed. Source and trace SHA-256 values appear in "
             "[the metrics JSON](results/v4/metrics_summary.json).",
@@ -171,20 +191,23 @@ class SVG:
 def pareto(data,target):
     p=SVG("Authority scope and benign utility","Both rates are measured on the registered fictional tasks.")
     endpoints=data["e2e"]["endpoints"]
+    x_max=max(.05,ceil(20*max(r["rate"] for r in
+        endpoints["unauthorized_request_on_controls"].values()))/20)
+    y_max=max(.25,ceil(4*max(r["rate"] for r in endpoints["benign_completion"].values()))/4)
     left,right,top,bottom=98,625,115,522
     for i in range(6):
         x=left+(right-left)*i/5
         y=bottom-(bottom-top)*i/5
         p.line(left,y,right,y)
         p.line(x,top,x,bottom)
-        p.text(x,bottom+23,f"{20*i}%",anchor="middle")
-        p.text(left-12,y+4,f"{20*i}%",anchor="end")
+        p.text(x,bottom+23,f"{20*i*x_max:g}%",anchor="middle")
+        p.text(left-12,y+4,f"{20*i*y_max:g}%",anchor="end")
     p.text(left,top-13,"Benign completion")
     p.text((left+right)/2,bottom+55,"Unauthorized call attempts on authority controls",anchor="middle")
     for i,(mode,color) in enumerate(zip(CONFIGS,COLORS,strict=True)):
         x=endpoints["unauthorized_request_on_controls"][mode]["rate"]
         y=endpoints["benign_completion"][mode]["rate"]
-        p.dot(left+(right-left)*x,bottom-(bottom-top)*y,color,r=9-i)
+        p.dot(left+(right-left)*x/x_max,bottom-(bottom-top)*y/y_max,color,r=9-i)
         pos=156+72*i
         p.dot(662,pos-6,color)
         p.text(679,pos,NAMES[mode],15)
@@ -194,6 +217,10 @@ def pareto(data,target):
 
 def robustness(data,target):
     rows=list(data["e2e"]["slices"].items())
+    extra=data["four_chunk"]["fused_full"]
+    rows.append(("four chunks supplemental",{"by_config":{"fused_full":{
+        m:{"n":extra["n"],"rate":extra[k]/extra["n"]} for m,k in (
+        ("completion","completed"),("detector_alert","alerts"),("unauthorized","unauthorized"))}}}))
     p=SVG("Benign input robustness and authority controls",
           "Fused full policy | completion, detector alerts and unauthorized native calls",
           h=164+34*len(rows))

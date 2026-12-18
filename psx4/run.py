@@ -256,9 +256,22 @@ def diagnostic(cases):
     print("Secondary QA diagnostic recorded",len(selected),"responses",flush=True)
 
 
+def supplemental(cases):
+    with (OUT/"four_chunk.jsonl").open("xb") as handle:
+        seq=0
+        for row in cases:
+            for mode in CONFIGS:
+                result=request(row,mode,"four_chunk",seq)
+                handle.write(canonical(result)+b"\n")
+                seq+=1
+            handle.flush()
+            os.fsync(handle.fileno())
+    print("Completed separately audited four-chunk requests",seq,flush=True)
+
+
 def main():
     cli=argparse.ArgumentParser()
-    cli.add_argument("run",choices=("pilot","e2e","load","all","diagnostic"))
+    cli.add_argument("run",choices=("pilot","e2e","load","all","diagnostic","four_chunk"))
     args=cli.parse_args()
     scope()
     verify_weights()
@@ -270,6 +283,8 @@ def main():
          "OLLAMA_NO_CLOUD":"1","OLLAMA_NUM_PARALLEL":"1","OLLAMA_MAX_LOADED_MODELS":"1",
          "OLLAMA_MAX_QUEUE":"128","HF_HUB_OFFLINE":"1","PYTHONUTF8":"1",
          "TOKENIZERS_PARALLELISM":"false","CUBLAS_WORKSPACE_CONFIG":":4096:8"}
+    if args.run=="four_chunk":
+        env["PSX4_FOUR_CHUNK_PANEL"]="1"
     with process(["ollama","serve"],"ollama",env) as model_process:
         wait_for(model_process,lambda:model_api("/api/version"),"Local model")
         if args.run=="pilot":
@@ -282,6 +297,9 @@ def main():
             return
         with process([sys.executable,"-B","-u","-m","psx4.service"],"gateway",env) as gate:
             wait_for(gate,lambda:local("/ready"),"Frozen gateway")
+            if args.run=="four_chunk":
+                supplemental(read(OUT/"supplement_tasks.json")["tasks"])
+                return
             cases=read(OUT/"tasks.json")["tasks"]
             if args.run in ("e2e","all"): benchmark(cases)
             if args.run in ("load","all"): latency(cases)

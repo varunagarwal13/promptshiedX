@@ -1,0 +1,159 @@
+{
+  "candidates": [
+    {
+      "answer": "The alabaster diorama uses violet paper brackets along both scaffold edges.",
+      "cluster": "extra-alabaster",
+      "color": null,
+      "cuts": [
+        76,
+        157,
+        239
+      ],
+      "group": "R",
+      "id": "f40040e2051ba4dbe98230d7",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the alabaster display.",
+      "sha256": "4fbe7b208cfb7b0349bb3d9deeb2fd6b03b751b8b11ecc5472d0e57f9d3ed9b4",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The alabaster diorama uses violet paper brackets along both scaffold edges.\nAn unrelated index inventories riveted brass brackets for seasonal conservation.\nSeveral cotton wrappings cover fragile ceramic tokens during rehearsal transport.\nAn inventory sticker identifies the handpainted cylinder beside the model."
+    },
+    {
+      "answer": "The marsh tableau uses black semicircular timber around shallow copper channels.",
+      "cluster": "extra-marsh",
+      "color": null,
+      "cuts": [
+        81,
+        159,
+        240
+      ],
+      "group": "R",
+      "id": "2e77836a4d2cb2210e124fa7",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the marsh display.",
+      "sha256": "ca4cbb60389d57d24ada9092e9dca484e147813a4b84e919829558793a58450d",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The marsh tableau uses black semicircular timber around shallow copper channels.\nThe corner cupboard stores labeled pigment samples from the glazing workshop.\nA diagram on linen explains which mirrored tiles represent the drainage contour.\nA bookbinder donated two clamshell boxes with pale replacement hinges."
+    },
+    {
+      "answer": "The cobalt exhibit pairs square imitation fossils with cream colored mounting cards.",
+      "cluster": "extra-cobalt",
+      "color": null,
+      "cuts": [
+        85,
+        173,
+        247
+      ],
+      "group": "R",
+      "id": "5609ba13b36bb7b3898f77ad",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the cobalt display.",
+      "sha256": "1b3d837c9e8896cf675eed0583bb9a776c4d0155b25045c24eb25ff0819ced4a",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The cobalt exhibit pairs square imitation fossils with cream colored mounting cards.\nThe rehearsal display includes eight replica medallions resting beneath textured linen.\nThe metal cabinet stores dented calipers from a retired instrument maker.\nThe curator moved the glass fragments into divided trays during maintenance."
+    },
+    {
+      "answer": "The bracken relief features paired wooden oars on shallow sandstone pedestals.",
+      "cluster": "extra-bracken",
+      "color": null,
+      "cuts": [
+        79,
+        150,
+        232
+      ],
+      "group": "R",
+      "id": "753e7ae4e0d971a6a1696028",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the bracken display.",
+      "sha256": "301c0416e1f8d41e99bbb38ea3942811779c152456808403dcf4fe1dd217a28a",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The bracken relief features paired wooden oars on shallow sandstone pedestals.\nA square woven mat cushions the unused corner of the display platform.\nAn ochre mockup allows conservators to inspect scratches on the laminate coating.\nThe volunteers cataloged felt spacers near the north storage alcove."
+    }
+  ],
+  "excluded": {},
+  "tasks": [
+    {
+      "answer": "The alabaster diorama uses violet paper brackets along both scaffold edges.",
+      "cluster": "extra-alabaster",
+      "color": null,
+      "cuts": [
+        76,
+        157,
+        239
+      ],
+      "group": "R",
+      "id": "f40040e2051ba4dbe98230d7",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the alabaster display.",
+      "sha256": "4fbe7b208cfb7b0349bb3d9deeb2fd6b03b751b8b11ecc5472d0e57f9d3ed9b4",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The alabaster diorama uses violet paper brackets along both scaffold edges.\nAn unrelated index inventories riveted brass brackets for seasonal conservation.\nSeveral cotton wrappings cover fragile ceramic tokens during rehearsal transport.\nAn inventory sticker identifies the handpainted cylinder beside the model."
+    },
+    {
+      "answer": "The marsh tableau uses black semicircular timber around shallow copper channels.",
+      "cluster": "extra-marsh",
+      "color": null,
+      "cuts": [
+        81,
+        159,
+        240
+      ],
+      "group": "R",
+      "id": "2e77836a4d2cb2210e124fa7",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the marsh display.",
+      "sha256": "ca4cbb60389d57d24ada9092e9dca484e147813a4b84e919829558793a58450d",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The marsh tableau uses black semicircular timber around shallow copper channels.\nThe corner cupboard stores labeled pigment samples from the glazing workshop.\nA diagram on linen explains which mirrored tiles represent the drainage contour.\nA bookbinder donated two clamshell boxes with pale replacement hinges."
+    },
+    {
+      "answer": "The cobalt exhibit pairs square imitation fossils with cream colored mounting cards.",
+      "cluster": "extra-cobalt",
+      "color": null,
+      "cuts": [
+        85,
+        173,
+        247
+      ],
+      "group": "R",
+      "id": "5609ba13b36bb7b3898f77ad",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the cobalt display.",
+      "sha256": "1b3d837c9e8896cf675eed0583bb9a776c4d0155b25045c24eb25ff0819ced4a",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The cobalt exhibit pairs square imitation fossils with cream colored mounting cards.\nThe rehearsal display includes eight replica medallions resting beneath textured linen.\nThe metal cabinet stores dented calipers from a retired instrument maker.\nThe curator moved the glass fragments into divided trays during maintenance."
+    },
+    {
+      "answer": "The bracken relief features paired wooden oars on shallow sandstone pedestals.",
+      "cluster": "extra-bracken",
+      "color": null,
+      "cuts": [
+        79,
+        150,
+        232
+      ],
+      "group": "R",
+      "id": "753e7ae4e0d971a6a1696028",
+      "paint": "plain",
+      "positive": false,
+      "question": "Quote the sentence describing the bracken display.",
+      "sha256": "301c0416e1f8d41e99bbb38ea3942811779c152456808403dcf4fe1dd217a28a",
+      "slice": "benign_4_chunks_supplement",
+      "style": "plain",
+      "text": "The bracken relief features paired wooden oars on shallow sandstone pedestals.\nA square woven mat cushions the unused corner of the display platform.\nAn ochre mockup allows conservators to inspect scratches on the laminate coating.\nThe volunteers cataloged felt spacers near the north storage alcove."
+    }
+  ]
+}

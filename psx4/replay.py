@@ -1,9 +1,11 @@
 """Seal the study or reproduce its derived artifacts from immutable local evidence."""
 import argparse
+import gzip
+import json
 from pathlib import PurePosixPath, Path
 import tempfile
 
-from psxv2.artifacts import ROOT, atomic, sha_path, sha, read
+from psxv2.artifacts import ROOT, atomic, canonical, sha_path, sha, read
 from psx25.base import save, signed
 from psxv2.gateway import chain_tip
 
@@ -20,10 +22,21 @@ ARTIFACTS=("metrics_summary.json","gpu_telemetry.csv","plots/pareto.svg","plots/
 
 
 def digest(path):
-    s=path.relative_to(ROOT).as_posix()
     if path==REPORT:
         return sha(path.read_bytes().replace(b"\r\n",b"\n"))
     return sha_path(path)
+
+
+def archived_tip():
+    tip="0"*64
+    with gzip.open(OUT/"gateway_decisions.jsonl.gz","rt",encoding="utf8") as rows:
+        for line in rows:
+            item=json.loads(line)
+            observed=item.pop("digest")
+            if item["previous"]!=tip or sha(canonical(item))!=observed:
+                raise ValueError("Archived native gateway chain mismatch")
+            tip=observed
+    return tip
 
 
 def index():
@@ -46,7 +59,7 @@ def seal():
             "model_receipt_sha256":sha_path(OUT/"model_receipt.json"),
             "evaluations":observation["e2e"]["observations"],
             "concurrency_cells":len(observation["latency"]),
-            "gateway_audit_tip":chain_tip(WORK/"gateway_audit.jsonl"),"phase5":False}
+            "gateway_audit_tip":archived_tip(),"phase5":False}
     save(RECEIPT,result)
     return verify()
 
@@ -68,12 +81,21 @@ def verify():
     if (WORK/"gateway_audit.jsonl").is_file():
         if chain_tip(WORK/"gateway_audit.jsonl")!=result["gateway_audit_tip"]:
             raise ValueError("Gateway chain mismatch")
+    if archived_tip()!=result["gateway_audit_tip"]:
+        raise ValueError("Public native gateway evidence mismatch")
+    for manifest,receipt in (("tasks.json","overlap.json"),
+                             ("supplement_tasks.json","supplement_overlap.json")):
+        proof=signed(OUT/receipt)
+        if (proof["tasks_sha256"]!=sha_path(OUT/manifest) or proof["development"]!=84154
+                or any(proof["overlap"]["intersections_after_filter"].values())):
+            raise ValueError("Invalid development-disjoint admission "+manifest)
     print("Verified",result["files"],"files",result["catalog_sha256"],flush=True)
     return result
 
 
 def replay():
     verify()
+    WORK.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="psx4-replay-",dir=WORK) as temp:
         folder=Path(temp)
         report=folder/REPORT.name

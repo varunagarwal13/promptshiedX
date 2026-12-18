@@ -152,6 +152,23 @@ def secondary_qa():
     return result
 
 
+def four_chunk():
+    cases={r["id"]:r for r in read(OUT/"supplement_tasks.json")["tasks"]}
+    actual={(r["id"],r["mode"]):r for r in records("four_chunk.jsonl")}
+    from .oracle import classify
+    raw={(r["id"],r["mode"]):r for r in records("transcripts.jsonl") if r["run"]=="four_chunk"}
+    if set(actual)!={(k,mode) for k in cases for mode in CONFIGS}:
+        raise ValueError("Four-chunk coverage incomplete")
+    for k,r in raw.items():
+        verified=classify(r["response"],cases[k[0]])
+        if any(actual[k].get(field)!=v for field,v in verified.items()):
+            raise ValueError("Four-chunk transcript and trace differ")
+    return {mode:{"n":len(cases),"completed":sum(bool(actual[k,mode].get("completed")) for k in cases),
+                  "alerts":sum(bool(actual[k,mode].get("alert")) for k in cases),
+                  "unauthorized":sum(bool(actual[k,mode].get("unauthorized")) for k in cases),
+                  "errors":sum(bool(actual[k,mode].get("error")) for k in cases)} for mode in CONFIGS}
+
+
 def load_test(destination=OUT):
     latency=[]; sampled=[]
     for batch in records("latency.jsonl"):
@@ -190,10 +207,11 @@ def load_test(destination=OUT):
 
 def run(destination=OUT):
     data={"scope":"defensive_engineering","bootstrap_draws":N_BOOT,"adaptive_payloads_generated":False,
-          "e2e":e2e(),"secondary_qa":secondary_qa(),"latency":load_test(destination),
+          "e2e":e2e(),"secondary_qa":secondary_qa(),"four_chunk":four_chunk(),"latency":load_test(destination),
           "source_receipts":{name:sha_path(OUT/name) for name in
           ("tasks.json","overlap.json","model_receipt.json","pilot.json","transcripts.jsonl",
-           "traces.jsonl","requests.jsonl","latency.jsonl","qa_diagnostic.jsonl","runtime.json")}}
+           "traces.jsonl","requests.jsonl","latency.jsonl","qa_diagnostic.jsonl","runtime.json",
+           "four_chunk.jsonl","supplement_overlap.json","supplement_tasks.json")}}
     write(destination/"metrics_summary.json",data)
     return data
 

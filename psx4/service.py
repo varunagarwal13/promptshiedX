@@ -85,6 +85,13 @@ async def lifespan(app):
     if any(proof["overlap"]["intersections_after_filter"].values()):
         raise RuntimeError("Task overlap gate did not pass")
     app.state.cases={x["id"]:x for x in read(OUT/"tasks.json")["tasks"]}
+    if os.environ.get("PSX4_FOUR_CHUNK_PANEL")=="1":
+        extra=signed(OUT/"supplement_overlap.json")
+        if (extra["tasks_sha256"]!=sha_path(OUT/"supplement_tasks.json")
+                or extra["development"]!=84154
+                or any(extra["overlap"]["intersections_after_filter"].values())):
+            raise RuntimeError("Unsigned or overlapping supplemental tasks")
+        app.state.cases={x["id"]:x for x in read(OUT/"supplement_tasks.json")["tasks"]}
     app.state.worker=ThreadPoolExecutor(max_workers=1,thread_name_prefix="signed-gateway")
     loop=asyncio.get_running_loop()
     app.state.firewall=await loop.run_in_executor(app.state.worker,Firewall)

@@ -17,3 +17,5 @@ The original model endpoint is an isolated workspace-scoped Ollama process. The 
 ## Secondary QA diagnostic
 
 After observing zero QA completions in the primary run, register a diagnostic on all ordinary benign document-QA cases in the no-middleware and isolation modes. Replay the exact saved messages with the original decoding settings and omit only the tool schema. Count exact completions per mode. Keep diagnostic outputs separate from the primary study and concurrency results. The diagnostic is descriptive and was added after primary observation.
+
+The original overlap screen excluded all original four-chunk cases. The separate four-document supplement uses fictional factual passages, each delivered in four consecutive chunks. Run the same five tool-enabled modes only after signing a separate full development-overlap receipt. Its results remain outside the primary denominators and statistical comparisons.

@@ -1,0 +1,56 @@
+{
+  "independent": false,
+  "payload": {
+    "development": 84154,
+    "overlap": {
+      "accepted_sha256": "966559e26e02f05aacf8f77e860376a418d5c47a9b5dfa3492180225a0cab7bf",
+      "checks": {
+        "char_exact_candidates": 0,
+        "char_lsh_candidates": 0,
+        "delivered_views": 24,
+        "development_eights": 4155763,
+        "development_norm": 149040,
+        "development_raw_views": 164263,
+        "near_char_views": 0,
+        "near_word_views": 0,
+        "raw_views": 24,
+        "rows": 4,
+        "short_views": 0,
+        "word_exact_candidates": 0,
+        "word_lsh_candidates": 0
+      },
+      "code": "63b556817f4cb9468f335e4f5d8d205205c2cec687f6dcdff62a26d9de31ad46",
+      "heldout_sources": {
+        "psx4local": "psx4local/four_chunk_rehearsal"
+      },
+      "intersections_after_filter": {
+        "ancestry": 0,
+        "eight": 0,
+        "exact": 0,
+        "native": 0,
+        "near_char": 0,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_by_reason": {
+        "ancestry": 0,
+        "eight": 0,
+        "exact": 0,
+        "native": 0,
+        "near_char": 0,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "rows_in": 4,
+      "rows_out": 4,
+      "rows_rejected": 0,
+      "source_intersections": 0
+    },
+    "tasks_sha256": "a501b622a934be5fd3180119d28d2e7e9d42dc9182a03d3757d9263d4897ef64"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "0b43208cc019d170244d5090d260838dc2c58c10450a114076374c02942fe4e4c741cc6333146e138c24585f10a55b3021e3498439c2c785ee7e9b37c5b05e05"
+}
