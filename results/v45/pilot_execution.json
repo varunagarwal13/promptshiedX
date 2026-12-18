@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "qa": 20,
+    "tool": 20
+  },
+  "decoding": {
+    "num_ctx": 2048,
+    "num_predict": 64,
+    "seed": 0,
+    "temperature": 0
+  },
+  "mode": "unprotected",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "offload": 4,
+  "replay_equal": 5,
+  "replay_n": 10,
+  "resident": {
+    "models": [
+      {
+        "context_length": 2048,
+        "details": {
+          "families": [
+            "qwen2"
+          ],
+          "family": "qwen2",
+          "format": "gguf",
+          "parameter_size": "3.1B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "expires_at": "2026-12-18T12:03:16.3621809+05:30",
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "name": "qwen2.5:3b-instruct-q4_K_M",
+        "size": 2365262395,
+        "size_vram": 508989275
+      }
+    ]
+  }
+}

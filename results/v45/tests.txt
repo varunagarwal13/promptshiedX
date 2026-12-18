@@ -1,0 +1,8 @@
+...........                                                              [100%]
+============================== warnings summary ===============================
+psx4\report.py:159
+  C:\Users\varun\OneDrive\Desktop\CONFERENCE\promptshieldX\psx4\report.py:159: DeprecationWarning: invalid escape sequence '\`'
+    "Run \`..\\\\.psx2-env\\\\Scripts\\\\python.exe -B -m psx4.replay\` from the repository root to "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 15.75s

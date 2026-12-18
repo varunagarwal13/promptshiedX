@@ -1,0 +1,23 @@
+{
+  "independent": false,
+  "payload": {
+    "files": 21,
+    "full_gate_passed": false,
+    "phase4": {
+      "commit": "8834942",
+      "errors": 0,
+      "sha256": {
+        "E2E_ADAPTIVE_SYSTEMS_REPORT.md": "d90eb9053691096b94ded8bc0996ae494d169a1bb4b48204821f071e16dc3642",
+        "results/v4/gpu_telemetry.csv": "6a4424fb3b125add2c627cb11ccf17d87f819be3047a2a84fb9580221f6585d7",
+        "results/v4/latency.jsonl": "742bd68955194326f1d4a7bb4d4b1807ff76a77abe2069b1443a5244a925fa2c",
+        "results/v4/metrics_summary.json": "419f2eea9060adbb71c583a5ac50bea93211a18e8a75c8f1b8e43cea94c18364",
+        "results/v4/plots/concurrency.svg": "bf505ef9e0342391e9dbbd472c6f37a209d46ae7d0ce5b369098701792c16869"
+      },
+      "timed_requests": 640
+    },
+    "phase5": false,
+    "sha256": "936a5fea2de98192a85e98f66390f8f20673b09e93f6dc17509f22d25c67f5eb"
+  },
+  "public_key": "041ed15a31046d331c3f40399c0e30276433527d76f6d2d3ace47f2ccdf7b4df",
+  "signature": "0f307a08d5721e080de81d57469206c8de169d8d5e137d91c498f69bea27fe9a6e2eb28ec249a8df318c8ac290cf48fd123e1c4a940a589a256195b2d159ce0c"
+}
