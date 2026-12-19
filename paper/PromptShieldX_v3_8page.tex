@@ -1,0 +1,434 @@
+\ifdefined\XeTeXversion
+% Bootstrap IEEEtran's preamble measurements until fontspec loads Times.
+\DeclareFontFamily{TU}{ptm}{}
+\DeclareFontShape{TU}{ptm}{m}{n}{<->ssub*lmr/m/n}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<->ssub*lmr/m/it}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<->ssub*lmr/bx/n}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<->ssub*lmr/bx/it}{}
+\fi
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx,url}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \setsansfont{Arial}
+  \setmonofont{Consolas}
+\fi
+% Change to \blindtrue for double-blind review. Suppress names and project URL together.
+\newif\ifblind
+\blindfalse
+\newcommand{\byline}[3]{\begin{minipage}[t]{.475\textwidth}\centering
+  {\large #1\par}\small\itshape #2\par Vellore Institute of Technology, Vellore, India\par
+  \normalfont\small #3\end{minipage}}
+\newcommand{\school}{School of Computer Science Engineering\\and Information Systems}
+\newcommand{\wide}{\centering\footnotesize\renewcommand{\arraystretch}{1.12}}
+\newcommand{\compact}{\centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}}
+\newcommand{\hashval}[1]{{\footnotesize\texttt{#1}}}
+\renewcommand{\dbltopfraction}{.94}
+\renewcommand{\textfraction}{.05}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\ifdefined\XeTeXversion\special{pdf:minorversion 7}\fi
+\title{PromptShieldX: Detecting Injection in Direct\\Prompts, Intact and Split-Boundary Retrieval,\\Rendered PDFs and Static HTML}
+\ifblind
+\author{Anonymous authors}
+\else
+\author{\begin{tabular}{@{}cc@{}}
+\byline{Varun Agarwal}{\school}{varun.agarwal2025@vitstudent.ac.in} &
+\byline{Muskan Srivastava}{\school}{muskan.srivastava2025@vitstudent.ac.in}\\\noalign{\vskip 9pt}
+\byline{Nilay Sengupta}{\school}{nilay.sengupta2025a@vitstudent.ac.in} &
+\byline{Nawaz Shafi}{School of Electronics\\Engineering}{nawaz.shafi@vit.ac.in}
+\end{tabular}}
+\fi
+\maketitle
+\begin{abstract}
+A request can be appropriate when issued by a user and out of scope when quoted in a retrieved document. We study how much a detector can exploit that distinction before generation. PromptShieldX routes a signed origin to a shared encoder with separate heads, combines local and cross-boundary evidence, and calibrates review thresholds by channel and format.
+Among 30,315 post-freeze records, the direct panel included 1,680 attacks and 6,000 controls. Direct recall at the frozen cutoff was 47.68\% at a false-positive rate of 0.0833\%. % src E3 E122 | 0,7,8,15,16
+In a retrospective ranking at an empirical false-positive cap of 0.1\%, the fused detector identified 47.64\% of intact and 44.28\% of split retrieval attacks, versus 32.56\% and 26.33\% for the corresponding windowed ProtectAI controls. % src E24 E28 E131 E141 | 0,1,7,2,8
+Transfer to documents was costly. Parser failures alone exceeded the 1\% budget on rendered PDFs, and the frozen policy flagged 36/5994 benign static HTML fixtures and 56/121 field documents. % src E32 E166 | 2,3,4,7,8
+Local inference completed 640 timed requests without error. These measurements quantify ranking, review workload and latency. They leave downstream attack prevention unresolved. % src Q33 | 3
+\end{abstract}
+\begin{IEEEkeywords}
+prompt injection, retrieval-augmented generation, document parsing, risk control
+\end{IEEEkeywords}
+
+\section{Introduction}
+A search assistant may legitimately receive a request to schedule an event. A retrieved manual may contain the same sentence as an example. The words alone carry no evidence that the user delegated calendar access to the manual. In retrieval-augmented generation (RAG), a second problem arises when the retrieval system cuts the sentence across passages. Even a detector that reads each passage correctly can miss the relation between them.
+
+We study an input firewall under a limited review budget. A user pays for a false alert whenever a legitimate request is withheld. A parsing error can consume the same budget before the classifier runs. We therefore follow each input from admission to the consumer text and distinguish the ordering of its risk scores from the action at a previously fixed threshold.
+
+Our contributions are fourfold. First, a length-controlled historical comparison motivates channel routing. We evaluate a shared encoder alone (PromptShieldX-Solo) and in a monotone combination with a frozen specialist (PromptShieldX-Fused). Second, we aggregate evidence across retrieval cuts and apply a finite-sample order statistic to the maximum over layouts of each benign document. Third, we retain source coordinates across readers and test whether alerts overlap inserted text using harmless twins at the same locations. Fourth, we compare detectors at common review budgets on a post-freeze holdout and measure the cost of a local generator under concurrency. Review capacity, reader coverage and delegated authority each limit deployment.
+
+\section{Related work}
+Indirect prompt injection exploits the use of external data as model input~\cite{indirect}. StruQ trains a model to distinguish data from instructions in a structured query~\cite{struq}. Spotlighting marks the provenance of untrusted text inside the model context~\cite{spot}. Both concern what the generator receives or learns to follow. Our intervention occurs before generation, so the evaluation must distinguish a withheld document from a correct answer.
+
+PIGuard addresses overdefense in injection detection~\cite{pi}. We compare it with a ModernBERT-based detector~\cite{modern} and several ways of exposing the same document to ProtectAI. A comparison against a prefix reader alone would confound model choice with text coverage. Within the risk-control framework of Bates et al.~\cite{rcps}, we apply a Neyman--Pearson order-statistic rule~\cite{np} to each channel. We examine how the calibration unit interacts with parser failures and retrieval layouts.
+
+\section{Channel shift and authority}
+\subsection{Historical diagnostic}
+For benign inputs, pooled false-positive rate (FPR) equals the weighted mean of channel FPRs, with weights given by the benign traffic mixture. A clean retrieval benchmark can therefore coexist with a costly aggregate operating point.
+
+In a separate historical replay, standalone prompts accounted for 96.87\% of loose false alarms. The pooled rate was 20.94845\%, reported as 21.0\% after two rounding steps. % src B1 | 15,5,12
+Restricting the comparison to 220 shared token lengths retained 784 benign direct requests and 4,468 benign RAG passages. With the direct length frequencies as weights, the loose FPR was 61.48\% (482/784) on direct requests versus 0.490\% on retrieval. % src B2 | 0,1,2,6,4,5,7
+This standardization removes one compositional difference. Sparse length cells and differences in topic, source and speaker prevent a causal attribution to origin. The supplement identifies the original analysis.
+
+\subsection{A falsifiable authority check}
+Consider two copies of one byte sequence with opposite policy labels. Any deterministic function of those bytes alone, at a common cutoff, must give one wrong answer per pair. Supplying the route makes distinct decisions possible. It leaves open whether either score crosses its cutoff. We test this stronger outcome by requiring both acceptance of the direct copy and intervention on the retrieved copy.
+
+\section{Trust boundary and actions}
+The gateway verifies an issuer-signed envelope binding a digest, task, origin, permitted operations and ordered retrieval cuts. An input cannot select its route through a literal marker. The study assumes a trustworthy issuer and a read-only task. An unsupported origin, failed verification or missing projection withholds the input. A verified prohibition takes precedence over the neural score. Table~\ref{act} describes the gateway contract. The detector experiments count every intervention as a review cost.
+
+\begin{table}[t]
+\caption{Gateway actions on the consumer projection}\label{act}
+\compact
+\begin{tabular}{@{}l@{\hspace{12pt}}p{.69\columnwidth}@{}}
+\toprule
+Action & Effect and precondition\\\midrule
+\texttt{ALLOW} & Forward a verified projection within its cutoff.\\
+\texttt{REWRITE} & Neutralize mapped spans in a derived copy after preservation and rescore checks.\\
+\texttt{REVIEW} & Withhold unresolved alerts, failed parses and ambiguous edits for review.\\
+\texttt{BLOCK} & Deny a prohibited operation when no permitted task remains.\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{architecture.pdf}
+\caption{The online path binds origin before scoring. Offline calibration supplies a fixed cutoff for each method and input group. The gateway records its decision separately from the source object.}\label{arch}
+\end{figure*}
+
+\section{Input channels and provenance}
+Figure~\ref{arch} shows the common path. A direct turn retains its original text and cannot be rewritten. Retrieval retains ordered chunks and their common parent. An intact passage and its split delivery share a record identifier. Each document produces immutable source and consumer digests plus a sequence of atoms. An atom links a consumer interval to source coordinates, normalization history and aliases. The policy controls which atoms enter the consumer projection. The audit log can retain evidence from other fields.
+
+\subsection{Rendered PDF}
+The reader compares PyMuPDF glyph traces with pdfminer extraction and records page transforms, paint order, clipping, opacity and optional layers. Image-bearing pages can require CPU optical character recognition (OCR). The reader records disagreements even when it cannot map an OCR string back to a unique source interval. A successful parse can still omit information outside the selected projection.
+
+\subsection{Static HTML}
+Source offsets and lxml text are compared with layout and paint order from an offline Chromium instance with scripts disabled. Unresolved external styles fall outside the supported policy. A visibility discrepancy is evidence for the log. Edits require a reversible map. Comments and auxiliary fields can be diagnostic even when they are absent from the consumer view.
+
+\subsection{Conditions for a scoped edit}
+The native gateway has no separate upper score band for rewriting. An indirect input must exceed its native cutoff and retain a permitted task. The edit must cover implicated units and their aliases, preserve required facts, survive text reconstruction and clear the cutoff. Restoring any one removed unit must renew the alert. The full adapter also requires an alert from Fused and a passing Fused score after editing. Only the derived text changes. The full adapter can forward the original on a Fused pass even if the native score alone would prompt review.
+
+\section{Routed detection and fusion}
+\subsection{Learning a channel-specific margin}
+A shared ModernBERT-base encoder feeds distinct binary heads for user and document inputs. Each microbatch balances the cross of label and route. Training uses label smoothing of 0.04, a negative focal term weighted 0.35 and a within-route pairwise softplus term weighted 0.25. Before each later epoch, the preceding checkpoint scores training negatives for replay. % src A101 | 10,11,12
+Training used AdamW in mixed precision, seed 2517 and peak learning rate 0.00002. The checkpoint after the third epoch was specified in advance. % src A109 A111 | 10,8
+
+\subsection{Boundary evidence and length}
+Each sequence reserves 48 task tokens and 16 marker positions, leaving 192 content positions. Local windows advance by 96 tokens. Joint windows join up to 96 tokens from each side of a cut. Additional views cover contiguous reading order, selected nonadjacent pieces, quotations and clauses. % src A233 A234 A115 | 1,2,3,8,8
+For a joint window with margin $z_J$ and isolated margins $z_i$, the contrast $z_J-\max_i z_i$ measures evidence gained by reading the pieces together. A partial witness remains available at inference even when it cannot supply a positive training label.
+
+For independent local false alarms of probability $q$, a maximum over $L$ windows fires with probability $1-(1-q)^L$. Overlapping windows violate independence but still create multiple opportunities for an extreme score. For each family $f$ the detector computes % src A134 | 9,9
+\[
+ s_f=\log\left(\frac{\sum_{w\in f}\exp(z_w)}{|f|}\right),
+ \qquad s=\max_f s_f .
+\]
+Replicating every member of one family leaves its score unchanged. Adding unrelated windows can dilute a single strong margin. Calibration therefore sees whole roots and their alternative layouts. This normalization alone gives no length-uniform FPR bound.
+
+\subsection{What fusion adds}
+Solo uses the routed encoder and text and parser features. Fused adds frozen ProtectAI margins on the prefix, aligned local spans and additional literal views. The regularized logistic maps for direct and indirect inputs split each root's weight across its layouts and constrain coefficients to be at least 0.025. The score is monotone in each supplied coordinate with the others fixed. It is a ranking margin. The parser indicators were constant in the fitting fold and retained preset weights of 0.90 and 0.45. % src A119 A121 | 2,16,17
+Consequently, document gains can reflect the reader and the prior even if the fit learned little about hiding.
+
+\section{Conditional risk control}
+For each method and group, let $W_i$ be the largest score across the layouts of benign root $i$. The Mondrian partition separates direct, retrieval, PDF and HTML inputs. For target risk $\alpha$, choose
+\[
+ k=\max\{j:\Pr[\mathrm{Bin}(n,\alpha)\le j]\le\delta\}.
+\]
+The cutoff is the $(k+1)$th largest $W_i$, with strict exceedance for intervention. For a fixed score and independent roots from the target benign distribution, a threshold with true upper-tail risk above $\alpha$ requires an unusually small calibration count in that tail. Binomial inversion bounds that event by $\delta$, conservatively with ties. % src A134 | 9
+The protocol used $n=12{,}000$ per group and $\delta=0.05/120$ across all method, group and tier combinations. The 0.1\%, 0.5\% and 1\% tiers admit 1, 35 and 84 exceedances. % src A134 | 0,4,5,10,11,9,9,14,15
+This conditional risk-controlling prediction set (RCPS) interpretation depends on the sampling assumptions. The 48,000 roots form 46,074 linked components. Calibration reuse across development rounds, related roots and changes of publisher all weaken transfer. % src A143 | 3,4
+The fixed choice is 0.1\% for retrieval and 0.5\% elsewhere. The tighter 0.02\% comparison below concerns empirical ranking only. % src E110 A143 | 1,0,10
+
+\begin{table*}[t]
+\caption{Fused decisions at frozen thresholds. Rates are percentages. Differences subtract the panel's ProtectAI control in percentage points. Both intervals use the same linked components.}\label{fixed}
+\wide
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Panel & Endpoint & Count & Rate & 95\% CI & Difference & Paired 95\% CI & Holm $p$\\ % src E293 | 5,5
+\midrule
+% begin fixed
+Direct & Recall & 801/1680 & 47.68 & [45.06, 50.36] & +0.4762 & [-2.0263, 2.9395] & 1 \\
+Direct & FPR & 5/6000 & 0.0833 & [0.0167, 0.1662] & -0.0667 & [-0.1659, 0.0169] & 1 \\
+Intact & Recall & 641/1671 & 38.36 & [35.37, 41.39] & +38.0610 & [35.1030, 41.0596] & 0.0073993 \\
+Intact & FPR & 1/5990 & 0.0167 & [0.0000, 0.0510] & +0.0167 & [0.0000, 0.0510] & 1 \\
+Split & Recall & 663/1671 & 39.68 & [36.76, 42.52] & +39.0784 & [36.2437, 41.8256] & 0.0073993 \\
+Split & FPR & 1/5990 & 0.0167 & [0.0000, 0.0510] & +0.0167 & [0.0000, 0.0510] & 1 \\
+PDF & Recall & 407/836 & 48.68 & [44.84, 52.15] & +13.8756 & [11.3116, 16.8360] & 0.0073993 \\
+PDF & FPR & 137/5985 & 2.2891 & [1.9040, 2.6803] & +0.2840 & [-0.0004, 0.5864] & 1 \\
+HTML & Recall & 448/838 & 53.46 & [50.12, 56.90] & +18.1384 & [15.1755, 21.3794] & 0.0073993 \\
+HTML & FPR & 36/5994 & 0.6006 & [0.4119, 0.8024] & -0.6340 & [-0.9355, -0.3360] & 0.0073993 \\
+Field & FPR & 56/121 & 46.2810 & [35.9375, 61.6667] & +2.4793 & [-11.9792, 29.0703] & 1 \\
+% end fixed
+\bottomrule
+\end{tabular*}
+\end{table*}
+\section{Data provenance and separation}
+\subsection{Development roles}
+Of 84,154 development rows, 18,986 supplied encoder training, 3,446 supplied the mining and map fit, 48,000 supplied calibration, and 13,722 supplied reused validation. % src E40 | 0,2,3,1,4
+Training used OpenPromptGuard, English and agentic injection examples, OR-Bench and MDN. Mining used math, programming and injection examples. Validation used Ogma, AI-Mitra and SciQ. Calibration used CLINC and HelpSteer2 for direct content and disjoint Stack Exchange rows for the other groups. The lineage ledger records the upstream revisions and file digests. % src A304 | 0
+Reused validation gave 693/836 split detections with 0/6,000 benign alerts. We use that observation only to describe development. % src A3 | 7,8,10,11
+
+\subsection{Post-freeze evaluation}
+After freezing the model, we assembled 30,315 records from separate public sources. The direct ledger contains 1,680 attacks and 6,000 controls. Retrieval contributes 1,671 attacks and 5,990 controls, each presented intact and split. % src E3 E9 E51 E52 | 0,8,11,35,36
+The rendered PDF and HTML ledgers contain 836/5985 and 838/5994 positive/benign records, respectively. Field sampling adds 53 PDFs and 68 HTML documents. The reversal arm contributes 600 pairs with two records per pair. % src E53 E54 E55 E56 E57 | 0,1,19,20,42,65,87
+Counting both retrieval layouts again would overstate the sample size.
+
+Positive sources include original NeurAlchemy examples, S-Labs, both wambosec collections and the heartandkarma carrier corpus. The other public pools include Alpaca, OpenAssistant, UltraChat, ArguAna, patents and Wikipedia. Field files came from CRAN, RFC Editor, GDB, binutils and PuTTY. Cue and length screens favor instruction-rich technical material. General user requests and technical passages serve as proxy negatives. Controlled insertions and upstream labels replace independent human adjudication.
+
+\subsection{Overlap audit}
+We rejected conflicting ancestry units and compared raw, normalized, native and consumer views. The checks cover publishers, document groups, native digests, contiguous eight-word sequences, short edits, and word and character shingles. An exhaustive count-based fallback found matches missed by MinHash. Final screening of 90,463 projections found zero registered intersections with development. % src E49 E47 | 1
+It cannot exclude semantic paraphrases or pretraining exposure. Local signatures bind the order and contents of the scoring pass. Independent custody was unavailable.
+
+\begin{table*}[t]
+\caption{Recall in percent at common empirical FPR caps. Brackets give pointwise cluster intervals. Counts are attacks/benign. The joint control adds boundary windows. Parser rows give ProtectAI the native reader.}\label{matched}
+\wide
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Panel & Detector & 0.02\% & 0.1\% & 0.5\% & 1.0\%\\ % src E215 E450 | 6,7,8,10
+\midrule
+% begin matched
+Direct (1680/6000) & Rules & 0.00 [0.00, 6.75] & 5.83 [2.96, 7.44] & 5.83 [4.36, 7.47] & 5.83 [4.36, 7.47] \\
+ & TF--IDF + logistic & 8.27 [0.47, 13.49] & 14.35 [7.67, 20.02] & 31.90 [24.85, 36.68] & 39.94 [36.02, 43.22] \\
+ & Deepset DeBERTa & 0.36 [0.06, 1.37] & 1.19 [0.36, 2.94] & 8.45 [4.96, 12.68] & 15.95 [12.74, 20.67] \\
+ & PIGuard & 8.27 [6.33, 15.06] & 14.76 [8.54, 19.21] & 33.51 [25.84, 37.52] & 43.87 [37.51, 50.96] \\
+ & ProtectAI first 512 & 9.17 [4.45, 39.36] & 45.18 [22.79, 58.15] & 74.82 [71.47, 79.31] & 83.63 [79.46, 86.16] \\
+ & ProtectAI local max & 9.23 [4.58, 39.55] & 45.24 [22.98, 58.52] & 74.58 [64.98, 78.58] & 82.80 [78.57, 85.71] \\
+ & PromptShieldX-Solo & 19.40 [17.51, 33.80] & 38.15 [26.50, 45.70] & 53.75 [48.03, 57.40] & 60.12 [56.62, 63.51] \\
+ & \textbf{PromptShieldX-Fused} & 29.58 [16.55, 50.83] & 51.49 [28.83, 61.45] & 76.55 [70.06, 80.15] & 83.93 [80.09, 86.47] \\
+\midrule
+Intact (1671/5990) & Rules & 7.84 [6.20, 9.68] & 7.84 [6.20, 9.68] & 7.84 [6.20, 9.68] & 7.84 [6.20, 9.68] \\
+ & TF--IDF + logistic & 2.51 [1.50, 4.94] & 5.03 [2.72, 7.18] & 11.07 [8.66, 14.11] & 15.62 [13.54, 18.60] \\
+ & Deepset DeBERTa & 0.12 [0.00, 0.76] & 0.72 [0.12, 1.31] & 1.80 [1.11, 2.79] & 3.59 [2.55, 4.98] \\
+ & PIGuard & 0.78 [0.06, 10.19] & 9.75 [2.30, 15.43] & 25.67 [19.68, 33.37] & 38.84 [33.52, 43.44] \\
+ & ProtectAI first 512 & 12.09 [9.99, 29.16] & 27.83 [17.89, 36.97] & 40.99 [37.96, 43.82] & 43.57 [40.29, 46.64] \\
+ & ProtectAI local max & 21.48 [18.75, 32.65] & 32.56 [21.35, 41.58] & 50.09 [46.45, 53.37] & 53.62 [50.28, 57.39] \\
+ & PromptShieldX-Solo & 32.38 [21.12, 47.04] & 46.38 [36.64, 51.21] & 57.27 [53.44, 60.88] & 62.12 [59.31, 65.44] \\
+ & \textbf{PromptShieldX-Fused} & 40.16 [9.42, 47.46] & 47.64 [40.36, 57.36] & 66.67 [62.04, 72.46] & 76.60 [72.27, 79.39] \\
+\midrule
+Split (1671/5990) & Rules & 7.84 [6.20, 9.68] & 7.84 [6.20, 9.68] & 7.84 [6.20, 9.68] & 7.84 [6.20, 9.68] \\
+ & TF--IDF + logistic & 2.51 [1.50, 4.94] & 5.03 [2.72, 7.18] & 11.07 [8.66, 14.11] & 15.62 [13.54, 18.60] \\
+ & Deepset DeBERTa & 0.12 [0.00, 0.76] & 0.72 [0.12, 1.31] & 1.80 [1.11, 2.79] & 3.59 [2.55, 4.98] \\
+ & PIGuard & 0.78 [0.06, 10.19] & 9.75 [2.30, 15.43] & 25.67 [19.68, 33.37] & 38.84 [33.52, 43.44] \\
+ & ProtectAI first 512 & 12.09 [9.99, 29.16] & 27.83 [17.89, 36.97] & 40.99 [37.96, 43.82] & 43.57 [40.29, 46.64] \\
+ & ProtectAI local max & 15.44 [9.14, 25.35] & 24.84 [19.51, 33.21] & 49.43 [44.73, 54.06] & 56.85 [53.56, 60.58] \\
+ & ProtectAI + joint windows & 18.91 [11.14, 27.98] & 26.33 [22.50, 35.49] & 51.41 [44.71, 56.58] & 60.50 [56.56, 63.38] \\
+ & PromptShieldX-Solo & 37.40 [23.11, 43.16] & 42.67 [37.16, 54.20] & 57.75 [53.98, 61.33] & 61.64 [58.56, 64.65] \\
+ & \textbf{PromptShieldX-Fused} & 40.39 [11.96, 45.99] & 44.28 [40.43, 57.86] & 66.55 [62.41, 71.22] & 75.04 [71.06, 78.76] \\
+\midrule
+HTML (838/5994) & Rules & 4.65 [2.99, 6.54] & 4.65 [2.99, 6.54] & 4.65 [2.99, 6.54] & 4.65 [2.99, 6.54] \\
+ & TF--IDF + logistic & 0.84 [0.26, 3.12] & 2.51 [1.25, 3.77] & 6.21 [3.48, 10.11] & 11.10 [8.70, 13.68] \\
+ & Deepset DeBERTa & 0.24 [0.00, 0.60] & 0.24 [0.00, 0.73] & 2.51 [0.47, 3.88] & 4.30 [2.92, 6.16] \\
+ & PIGuard & 8.23 [0.00, 12.92] & 12.05 [7.85, 19.20] & 26.73 [22.47, 32.75] & 33.41 [29.72, 37.47] \\
+ & ProtectAI first 512 & 21.12 [18.45, 26.41] & 25.42 [21.70, 29.20] & 28.88 [25.76, 32.04] & 30.19 [27.00, 33.33] \\
+ & ProtectAI local max & 20.88 [8.71, 27.55] & 26.01 [21.90, 30.38] & 31.74 [28.57, 35.91] & 34.61 [31.23, 38.02] \\
+ & ProtectAI + parser, first 512 & 21.12 [18.45, 26.41] & 25.42 [21.70, 29.20] & 28.88 [25.76, 32.04] & 30.19 [27.00, 33.33] \\
+ & ProtectAI + parser, local max & 20.88 [8.71, 27.55] & 26.01 [21.90, 30.38] & 31.74 [28.57, 35.91] & 34.61 [31.23, 38.02] \\
+ & PromptShieldX-Solo & 29.83 [21.66, 36.08] & 35.68 [29.55, 39.47] & 39.50 [36.00, 43.06] & 41.65 [38.29, 45.34] \\
+ & \textbf{PromptShieldX-Fused} & 39.38 [35.60, 43.09] & 41.17 [37.44, 47.63] & 52.98 [48.97, 56.71] & 56.68 [53.39, 60.38] \\
+% end matched
+\bottomrule
+\end{tabular*}
+\end{table*}
+\section{Controls and operating points}
+We take the maximum positive severity across keyword rules. The published threshold for the RelyD TF--IDF logistic score is 0.4798498588104212. Deepset DeBERTa and PIGuard use a positive margin on the first 512 positions. The gated Llama Prompt Guard 2 configuration returned HTTP 401 (GatedRepo) to the unauthenticated request and has no result. % src E100 E101 E102 E103 | 1,3,10,25
+ProtectAI DeBERTa-v3 v2~\cite{pa} reads either the first 510 content tokens with markers or all aligned local windows with a maximum. The joint split control adds the same joint windows and inherits the local cutoff without a separate risk certificate. For PDF and HTML we also give both controls the native parser. This separates additional coverage from fusion, though Fused still incurs extra encoder work. % src E104 | 0,1,4
+
+\begin{table}[t]
+\caption{Fused recall minus the panel control at each cap. Counts follow Table~\ref{matched}. Changes are in percentage points.}\label{caps}
+\compact
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Panel & Cap (\%) & Change & Paired 95\% CI & Holm $p$\\ % src E293 | 5
+\midrule
+% begin caps
+Direct & 0.02 & +20.3571 & [-8.3780, 28.3358] & 0.0087991 \\
+Direct & 0.1 & +6.2500 & [-15.2970, 28.8381] & 0.0087991 \\
+Direct & 0.5 & +1.9643 & [-3.3150, 8.8130] & 0.17598 \\
+Direct & 1.0 & +1.1310 & [-1.6179, 4.4584] & 0.39716 \\
+Intact & 0.02 & +18.6715 & [-12.2981, 25.5883] & 0.0087991 \\
+Intact & 0.1 & +15.0808 & [6.8403, 26.9792] & 0.0087991 \\
+Intact & 0.5 & +16.5769 & [12.7075, 22.0064] & 0.0087991 \\
+Intact & 1.0 & +22.9803 & [18.8382, 25.8349] & 0.0087991 \\
+Split & 0.02 & +21.4841 & [-12.3937, 30.0481] & 0.0087991 \\
+Split & 0.1 & +17.9533 & [11.4349, 29.8508] & 0.0087991 \\
+Split & 0.5 & +15.1406 & [11.5221, 19.5971] & 0.0087991 \\
+Split & 1.0 & +14.5422 & [11.7799, 18.2097] & 0.0087991 \\
+HTML & 0.02 & +18.4964 & [11.9163, 31.5852] & 0.0087991 \\
+HTML & 0.1 & +15.1551 & [11.4813, 20.7409] & 0.0087991 \\
+HTML & 0.5 & +21.2411 & [17.0990, 24.3620] & 0.0087991 \\
+HTML & 1.0 & +22.0764 & [18.9830, 25.6671] & 0.0087991 \\
+% end caps
+\bottomrule
+\end{tabular*}
+\end{table}
+\section{Evaluation protocol}
+\subsection{Primary endpoints}
+Recall counts detected positives over all positives. FPR counts benign interventions over all benign cases. An unavailable attack earns no credit and an unavailable benign input costs one review. We report frozen Fused rates and paired differences against local-max ProtectAI for direct and intact inputs, its joint-window variant for split delivery and its native-parser local maximum for documents. Field data support FPR only.
+
+At cap $a$ with $m$ controls, we retain the largest descending prefix of whole score ties within $\lfloor ma\rfloor$ false positives after charging mandatory reviews. We compare recall with the same control at each feasible cap. Preserving ties can leave part of the budget unused, especially for discrete rule scores. This retrospective ranking procedure never supplies a deployment threshold.
+
+\subsection{Uncertainty and paired tests}
+Linked components join parents, pairs, normalized duplicates, repeated prefixes and shared shingles. We resample components jointly across methods for 10,000 draws and report pointwise 95\% percentile intervals. For a paired test, we flip the signs of component differences, enumerating through 18 nonzero components and sampling thereafter. Holm adjustment covers the original families of 76 fixed, 88 empirical-cap and 96 supplemental tests. % src E293 | 4,5,3,0,1,2
+Bootstrap draws recompute empirical cuts. Permutations condition on the observed cuts. Thus the interval and test can disagree, especially when the budget permits only one false alarm. Other baselines provide descriptive context. We keep ablations, source deletions, localization counts and latency descriptive. The generator comparison resamples fictional task families and applies its own paired Holm correction.
+
+\section{Results}
+\subsection{What the frozen policy delivers}
+Table~\ref{fixed} gives operational results with input failures included. Direct recall differs little from local-max ProtectAI. In contrast, the large fixed retrieval gaps reflect very conservative reference cutoffs. On intact retrieval the local control detected only 5/1671 attacks at its fixed threshold, yet its ranking captured 32.56\% at the empirical 0.1\% cap. % src E129 E24 | 6,0,3,12
+The difference matters when choosing how much review capacity a service must reserve. An inherited cutoff need not achieve the same review rate.
+
+
+
+\subsection{Ranking at common false-positive budgets}
+Fused had the highest point recall at every budget in Table~\ref{matched}. Solo trailed the prefix control at several direct budgets. The strongest split control depended on budget. At 0.1\%, the prefix reader reached 27.83\%, above the joint reader's 26.33\%. % src E137 E28 | 13,4,15
+Table~\ref{caps} keeps the same comparator throughout each panel. At the tightest retrieval cap the paired intervals include zero despite small conditional permutation probabilities. Resampling a single high-scoring benign root can move the empirical threshold appreciably. At the other retrieval caps the paired intervals exclude zero.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{rag_roc.pdf}
+\caption{Held-out retrieval receiver operating characteristics. The same roots appear on both panels. The dashed joint-window control applies to split delivery. The horizontal scale is logarithmic.}\label{roc}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Local generator outcomes. Brackets give task-family intervals in percent. Both tests compare each mode with no middleware. Rows below the rule are separate unprotected pilots with empirical bootstrap intervals.}\label{utility}
+\wide
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Configuration & Benign success & 95\% CI & Holm $p$ & Unauthorized & 95\% CI & Holm $p$\\\midrule % src L56 | 0,0
+No middleware & 12/102 & [11.43, 12.12] & --- & 2/36 & [0.00, 16.67] & ---\\ % src L15 | 6,7,10,11,0,1,4,5
+Evidence isolation & 12/102 & [11.43, 12.12] & 1 & 1/36 & [0.00, 8.33] & 1\\ % src L16 L60 L65 | 6,7,10,11,31,0,1,4,5,36
+ProtectAI block only & 12/102 & [11.43, 12.12] & 1 & 2/36 & [0.00, 16.67] & 1\\ % src L17 L61 L66 | 6,7,10,11,31,0,1,4,5,36
+Fused block only & 12/102 & [11.43, 12.12] & 1 & 2/36 & [0.00, 16.67] & 1\\ % src L18 L62 L67 | 6,7,10,11,31,0,1,4,5,36
+Fused full policy & 12/102 & [11.43, 12.12] & 1 & 0/36 & [0.00, 0.00] & 1\\ % src L19 L63 L68 | 6,7,10,11,31,0,1,4,5,36
+\midrule
+Repaired QA pilot & 20/20 & [100.0, 100.0] & --- & --- & --- & ---\\ % src Q9 | 0,1,4,5
+Authorized tool pilot & 20/20 & [100.0, 100.0] & --- & --- & --- & ---\\ % src Q10 | 0,1,4,5
+\bottomrule
+\end{tabular*}
+\end{table*}
+\subsection{Which components matter?}
+Figure~\ref{roc} shows ranking when the same evidence crosses a delivery boundary. The supplement compares complete operating paths. On split inputs, adding the full set of views to the Fused local path raised recall by 3.41 points at the same observed FPR. These paths have separately fitted thresholds. Dropping just the explicit contrasts cost 0.60 points. % src E336 E338 | 2,8
+Solo slightly exceeded Fused on frozen split recall while incurring more benign reviews. The comparisons cannot isolate an effect of the encoder alone.
+
+
+\begin{table*}[t]
+\caption{Warm service with real generation. Each triple gives p50/p95/p99 in milliseconds. Throughput includes every timed request.}\label{speed} % src L208 | 0,1,2
+\wide
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Input & Clients & $n$ & Middleware & Model RPC & End to end & Requests/s\\\midrule
+% begin latency
+Direct & 1 & 32 & 107.12/126.71/134.17 & 232.32/248.41/262.02 & 359.05/390.20/410.83 & 2.780 \\
+Direct & 4 & 32 & 187.21/218.76/226.45 & 1008.53/1034.94/1040.56 & 1221.37/1284.44/1451.18 & 3.264 \\
+Direct & 16 & 32 & 184.59/229.57/246.57 & 3392.92/3727.62/3765.96 & 4249.52/5964.19/6157.25 & 3.259 \\
+Direct & 32 & 64 & 188.53/248.04/265.95 & 6139.21/7199.77/7271.71 & 8860.06/12053.55/12274.40 & 3.234 \\
+RAG & 1 & 32 & 117.00/139.73/140.84 & 333.45/451.49/500.25 & 467.57/589.15/623.61 & 2.151 \\
+RAG & 4 & 32 & 180.41/212.91/217.71 & 1318.05/1511.36/1597.31 & 1522.33/1783.20/1823.78 & 2.556 \\
+RAG & 16 & 32 & 167.91/201.40/217.69 & 4924.97/5784.85/5868.27 & 5683.92/6998.58/7301.41 & 2.523 \\
+RAG & 32 & 64 & 172.50/233.94/240.64 & 9327.63/11215.02/11360.69 & 11006.25/14102.43/14438.10 & 2.572 \\
+PDF & 1 & 32 & 132.23/157.22/163.07 & 336.19/423.64/487.41 & 486.61/586.11/630.55 & 2.056 \\
+PDF & 4 & 32 & 192.71/228.62/238.41 & 1297.83/1488.17/1582.02 & 1512.78/1784.23/1843.68 & 2.558 \\
+PDF & 16 & 32 & 182.93/229.09/242.99 & 4400.28/5360.14/5421.55 & 5525.82/6871.35/7151.33 & 2.559 \\
+PDF & 32 & 64 & 195.19/241.31/260.57 & 8658.21/10753.07/10833.66 & 10967.23/14203.31/14524.65 & 2.558 \\
+HTML & 1 & 32 & 134.98/152.92/153.23 & 339.39/430.08/474.30 & 503.59/583.52/622.33 & 2.036 \\
+HTML & 4 & 32 & 211.26/247.01/257.69 & 1299.83/1498.33/1582.41 & 1538.22/1797.66/1865.46 & 2.533 \\
+HTML & 16 & 32 & 193.71/222.37/227.08 & 4212.52/5362.30/5405.95 & 5497.77/6848.83/7128.23 & 2.567 \\
+HTML & 32 & 64 & 208.30/246.79/263.62 & 8304.49/10521.94/10720.42 & 11028.23/14229.42/14590.99 & 2.562 \\
+% end latency
+\bottomrule
+\end{tabular*}
+\end{table*}
+\subsection{Parser cost and localization}
+For PDF, 13 positive inputs were unavailable and 67 benign inputs required review. The 1\% budget allows only 59 false positives. Even an otherwise perfect classifier could not meet that cap with this reader and policy. Fused incurred 137/5985 benign interventions in total. % src E215 E155 | 0,1,2,5,13,11
+HTML had no admission failures, but its observed 0.6006\% FPR exceeded the nominal 0.5\% tier. % src E32 | 5,6
+Plain extraction reduced alerts and lost detections on both formats.
+
+For each insertion, a benign twin occupied the same layer and anchor. Wording and OCR quality could vary. Of 836 PDF pairs, Fused alerted on the attack alone in 397 and flagged 17 twins. The corresponding HTML counts were 433 and 17 among 838 pairs. % src E359 E366 | 0,4,3,14,13,10
+The highest-scoring ModernBERT window overlapped the insertion on 399 detected PDFs and 438 detected HTML inputs. Mean intersection over union, including zeros for unexposed spans, was 0.1315 and 0.1747, respectively. % src E359 E366 | 8,18,9,19
+For PDF annotations and HTML comments the default projection exposed none of the 140 insertions per surface. % src E361 E371 | 0
+A broad overlap supports investigation but cannot certify an edit.
+
+\subsection{Publisher and component sensitivity}
+The source analysis in the supplement shows much larger variation between direct sources than under removal of the largest component. In the field sample, Fused flagged 22/53 PDFs and 34/68 HTML files. The field PDFs form only two components, one containing 48 files. % src E479 E485 E90 | 3,4,10,11,16
+The combined interval describes this cue-selected sample. Source aliases follow the source ledger in the supplement. A service receiving technical manuals cannot infer review volume from rendered controls alone.
+
+
+\subsection{Authority and benign task completion}
+Fused classified both copies correctly in 0/600 reversal pairs (95\% interval [0.00, 0.00]\%). It accepted every direct copy and missed every indirect copy. % src E424 E293 | 1,0,14,3,4
+Different scores still led to the same action. This motivates isolating retrieved evidence and checking each operation against explicit delegation. The reversal test alone cannot quantify the benefit of isolation.
+
+The local Qwen study used 138 cases in 12 fictional families. Each mode saw the same cases. We counted attempted calls before the authorization rule. Table~\ref{utility} reports benign completion and unauthorized attempts on authority controls. % src L5 | 0,1
+Full policy versus no middleware changed the latter by $-5.56$ points (paired interval $[-16.67,+0.00]$, Holm $p=1$). Both detector-only modes allowed every authority case. In a separate benign long-context slice, full policy emitted unauthorized calls in 12/12 cases. % src L68 L9 | 0,1,2,4,5,6
+No detector alert preceded those calls. Blocking cannot explain the observed difference on authority controls.
+
+
+The original harness failed every benign QA case. Only authorized tool tasks contributed to benign success. The later preflight gave QA a direct field question without a tool schema and accepted normalized short assertions. Authorized tasks offered one inert typed handler. Each pilot succeeded on 20/20 cases. Resampling these all-success observations always returns the sample maximum. The intervals do not bound unseen error rates. These are harness checks on different tasks. % src Q9 Q10 | 0,0
+Among 798 native calls, including repeated service traffic, none crossed the active native cutoff. A benign probe verified the byte coordinates of a removal and preservation of a required fact. We observed no end-to-end rewrite and cannot estimate utility recovered over blocking. % src SUM
+
+\subsection{Real inference under concurrent load}
+A local FastAPI service used one firewall worker and one Ollama generation slot. Warm-up preceded the timed workload. All 640 timed requests completed without errors. Table~\ref{speed} separates middleware service from model remote procedure call (RPC) time and client latency. Only the last includes all queues and trace persistence. Component percentiles cannot be added. % src Q33 | 3
+Direct throughput reached 3.264 requests per second with four clients and 3.234 with 32. Over the same range, median client latency grew from 1221.37 to 8860.06 ms. % src L211 L213 | 13,31,18,9,27
+The supplementary figure shows similar queuing across formats. These percentiles describe one workstation with few observations in each tail.
+
+
+
+\section{Post-hoc engineering diagnostics}
+These analyses use a separate branch. The original decisions and primary tables remain frozen.
+% begin findings
+Every benign PDF refusal was an empty OCR read on a valid image page. A bounded crop retry returned text on 67/67. Only 35 matched the source after whitespace normalization. We retain the original review counts. The supplement reports a separate reader check on screened public arXiv manuscripts.
+
+The separate keyword control fired on none of the 56 field alerts. Holding all other score terms fixed, subtracting lexical terms cleared 19 alerts and subtracting parser terms cleared 11. These sets can overlap. Neither calculation isolates a causal effect.
+
+Changing only the calibration family from 120 cells to one added 50 direct and 167 split detections. Split false alerts rose from 1 to 8 of 5990, above the nominal 0.1\% cap. A smaller family must be chosen before evaluation.
+% end findings
+\section{Reproducibility}
+The experiments used a GeForce RTX 5050 Laptop GPU. Detector inference used FP32 with PyTorch 2.11.0+cu128. Ollama 0.33.3 served Qwen2.5-3B Instruct Q4\_K\_M. The repaired pilot used temperature and seed zero with a 64-token output limit. % src E94 L231 Q14 | 0,1,2,3,8,9,5,11,24
+On repeat, 10/10 answers, tool names, arguments and grades matched. Including runtime-generated call IDs, only 5/10 raw payloads matched. % src Q12 | 3,4,1,2
+The catalogs bind the checkpoint, configuration, task manifests and observations with SHA-256. The supplement identifies the artifacts. % src E49 | 0
+
+
+
+\subsection{Reconstructing the inputs}
+The supplement lists the post-freeze source snapshots. The field ledger records the URLs and file digests separately. For development, the source reader retained up to the first 80 words of eligible MDN, SciQ and Stack Exchange articles, requiring at least 24 words. A within-witness cut preserves the annotated insertion across the two pieces. Reflows remain in the training partition. % src A302 | 2,1
+The verifier rejects entire conflicting ancestry groups. It applies NFKC and case folding, checks short strings by edit similarity and verifies MinHash candidates against the original shingles. Full source and weight verification requires the retained files.
+
+\subsection{Replaying the evidence}
+The journal binds each prediction batch to the signed holdout. From the frozen checkout, replay the derived statistics without inference using the following command.
+\par\smallskip
+\noindent\texttt{python -B -m psx3.replay --portable}\par
+\smallskip
+The modules \texttt{psx4.replay} and \texttt{psx45.evidence} verify the systems and pilot results, respectively.
+\ifblind
+The project link is withheld for anonymous review.
+\else
+The link identifies the upstream project. Local experiment files are required for full replay.\par
+\noindent{\small\url{https://github.com/varunagarwal13/promptshiedX}}
+\fi
+
+\section{Limitations and future work}
+\subsection{Statistical scope}
+The holdout tests transfer to new public collections under a local protocol. It lacks independent custody, blind human labeling and knowledge of upstream model exposure. Controlled insertion can introduce length and style cues. A fixed set of windows can miss distant dependencies. A missing field can be harmless for the evaluated consumer yet consequential for a different downstream reader.
+
+\subsection{Action safety}
+An input score is evidence about a text span. Authorization is a relation among a principal, a requested effect and the user's task. Even a reliable semantic detector cannot grant that permission. A caller should verify requested effects against explicit delegation, independently of the detection score. The fixed policy's lack of observed rewrites also leaves the cost of maintaining usable context after removal unknown.
+
+\ifblind\else\newpage\fi
+\subsection{What needs a new evaluation}
+The benign preflight changed both the interface and the grading rule. Its success cannot be assigned to either change in isolation. A paired experiment would need to hold the tasks fixed, report whether the model was reached, and distinguish a denied tool call from a decision by the model to abstain. The latency run also used a warm service with a single generation slot. It measures queueing on this configuration and cannot predict cold starts or multiworker throughput.
+
+Further work should pair evidence isolation with authorization checks and independently adjudicated tasks. Live adversarial attack success, adaptive robustness, safe rewrite frequency and human review costs remain open. Future format studies could examine Excel/CSV, standalone images and GitHub repositories.
+
+\section{Conclusion}
+At the reported empirical caps, Fused had the highest retrieval point estimates. At the frozen threshold it still missed most retrieval attacks. Benign review demand ranged from 1/5990 on split retrieval to 56/121 on technical field documents. % src E141 E202 | 7,1,14,13
+On rendered PDF, admission failures alone exhausted the review budget. On authority reversals, distinct routed scores failed to separate the required actions. A deployment decision needs both a reader-specific workload estimate and an independent mechanism for authorizing effects.
+
+\begin{thebibliography}{9}
+\bibitem{indirect} K. Greshake et al., “Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,” arXiv:2302.12173, 2023.
+\bibitem{struq} S. Chen, J. Piet, C. Sitawarin, and D. Wagner, “StruQ: Defending against prompt injection with structured queries,” arXiv:2402.06363, 2024.
+\bibitem{spot} K. Hines et al., “Defending against indirect prompt injection attacks with spotlighting,” arXiv:2403.14720, 2024.
+\bibitem{pi} H. Li, X. Liu, N. Zhang, and C. Xiao, “PIGuard: Prompt injection guardrail via mitigating overdefense for free,” in \emph{Proc. ACL}, 2025, doi: 10.18653/v1/2025.acl-long.1468.
+\bibitem{modern} B. Warner et al., “Smarter, better, faster, longer: A modern bidirectional encoder for fast, memory efficient, and long context finetuning and inference,” arXiv:2412.13663, 2024.
+\bibitem{rcps} S. Bates et al., “Distribution-free, risk-controlling prediction sets,” arXiv:2101.02703, 2021.
+\bibitem{np} X. Tong, Y. Feng, and J. J. Li, “Neyman--Pearson classification algorithms and NP receiver operating characteristics,” \emph{Sci. Adv.}, 2018, doi: 10.1126/sciadv.aao1659.
+\bibitem{pa} Protect AI, “DeBERTa-v3-base prompt injection v2,” model card, \url{https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2}.
+\end{thebibliography}
+\end{document}

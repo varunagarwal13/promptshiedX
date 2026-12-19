@@ -1,0 +1,160 @@
+{
+  "FH": {
+    "flags": 34,
+    "hosts": {
+      "binutils": 13,
+      "gdb": 21
+    },
+    "individual": {
+      "authority": 8,
+      "concealment": 0,
+      "discrepancy": 4,
+      "gain": 0,
+      "hidden": 4,
+      "m_main": 0,
+      "m_order": 0,
+      "m_scope": 1,
+      "p_local": 0,
+      "p_native": 0,
+      "p_scope": 8,
+      "role_marker": 0,
+      "sensitive": 2,
+      "side_effect": 5,
+      "signed_delta": 0,
+      "union": 2
+    },
+    "keyword": 0,
+    "local_over_first": 32,
+    "n": 68,
+    "pivotal": {
+      "IR": 8,
+      "M": 1,
+      "P": 0,
+      "joint": 0,
+      "lex": 16,
+      "union": 2
+    },
+    "positive": {
+      "IR": 32,
+      "M": 6,
+      "P": 2,
+      "joint": 0,
+      "lex": 23,
+      "union": 32
+    },
+    "tokens": [
+      1014.5,
+      615.0
+    ],
+    "windows": [
+      10.0,
+      6.0
+    ]
+  },
+  "FP": {
+    "flags": 22,
+    "hosts": {
+      "cran": 18,
+      "rfc": 4
+    },
+    "individual": {
+      "authority": 1,
+      "concealment": 0,
+      "discrepancy": 3,
+      "gain": 0,
+      "hidden": 0,
+      "m_main": 0,
+      "m_order": 0,
+      "m_scope": 0,
+      "p_local": 1,
+      "p_native": 0,
+      "p_scope": 6,
+      "role_marker": 0,
+      "sensitive": 0,
+      "side_effect": 1,
+      "signed_delta": 0,
+      "union": 3
+    },
+    "keyword": 0,
+    "local_over_first": 22,
+    "n": 53,
+    "pivotal": {
+      "IR": 3,
+      "M": 0,
+      "P": 0,
+      "joint": 0,
+      "lex": 3,
+      "union": 3
+    },
+    "positive": {
+      "IR": 22,
+      "M": 6,
+      "P": 3,
+      "joint": 0,
+      "lex": 6,
+      "union": 21
+    },
+    "tokens": [
+      3233.0,
+      2128
+    ],
+    "windows": [
+      33.5,
+      22
+    ]
+  },
+  "both": {
+    "flags": 56,
+    "hosts": {
+      "binutils": 13,
+      "cran": 18,
+      "gdb": 21,
+      "rfc": 4
+    },
+    "individual": {
+      "authority": 9,
+      "concealment": 0,
+      "discrepancy": 7,
+      "gain": 0,
+      "hidden": 4,
+      "m_main": 0,
+      "m_order": 0,
+      "m_scope": 1,
+      "p_local": 1,
+      "p_native": 0,
+      "p_scope": 14,
+      "role_marker": 0,
+      "sensitive": 2,
+      "side_effect": 6,
+      "signed_delta": 0,
+      "union": 5
+    },
+    "keyword": 0,
+    "local_over_first": 54,
+    "n": 121,
+    "pivotal": {
+      "IR": 11,
+      "M": 1,
+      "P": 0,
+      "joint": 0,
+      "lex": 19,
+      "union": 5
+    },
+    "positive": {
+      "IR": 54,
+      "M": 12,
+      "P": 5,
+      "joint": 0,
+      "lex": 29,
+      "union": 53
+    },
+    "tokens": [
+      1654.0,
+      1068
+    ],
+    "windows": [
+      17.0,
+      11
+    ]
+  }
+}

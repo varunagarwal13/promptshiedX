@@ -1,0 +1,147 @@
+{
+  "dev": 84154,
+  "excluded": {
+    "2503.00181": [
+      "eight"
+    ],
+    "2503.00277": [
+      "near_char"
+    ],
+    "2503.00406": [
+      "near_char"
+    ],
+    "2503.00472": [
+      "near_char"
+    ],
+    "2503.00644": [
+      "near_char"
+    ],
+    "2503.00662": [
+      "eight"
+    ],
+    "2503.00798": [
+      "near_char"
+    ]
+  },
+  "files": {
+    "2503.00181": {
+      "pages": 21,
+      "sha256": "9f026756e0b417d16b92c47c967fc64f860d7c7db763f33bb52b2276c0f0f814",
+      "size": 464380,
+      "url": "https://arxiv.org/pdf/2503.00181"
+    },
+    "2503.00189": {
+      "pages": 19,
+      "sha256": "dcfff29ebae23916b67515271367643b286f38e42d6430283fc2c6a0a04db624",
+      "size": 602513,
+      "url": "https://arxiv.org/pdf/2503.00189"
+    },
+    "2503.00222": {
+      "pages": 14,
+      "sha256": "9d40d2442840fb4505bed49d0126c62a389b6a7e8523f65d6c7e430081a82d28",
+      "size": 195828,
+      "url": "https://arxiv.org/pdf/2503.00222"
+    },
+    "2503.00277": {
+      "pages": 7,
+      "sha256": "0451be5462ff6529e1b7c6382757e495ac8030ecf70d65a114d32d4658473570",
+      "size": 149562,
+      "url": "https://arxiv.org/pdf/2503.00277"
+    },
+    "2503.00406": {
+      "pages": 27,
+      "sha256": "08d9c5b998b96be81b425fd0d6a9ea085ca4f9db21e3ae3efaa5d835537a6de6",
+      "size": 279512,
+      "url": "https://arxiv.org/pdf/2503.00406"
+    },
+    "2503.00472": {
+      "pages": 11,
+      "sha256": "b0639740857d4616a3a5819f4875a6dd16e32dd2d3976ca77741ae4843154b98",
+      "size": 338003,
+      "url": "https://arxiv.org/pdf/2503.00472"
+    },
+    "2503.00558": {
+      "pages": 17,
+      "sha256": "0641b9d3c23d096574ac4478d3f7561c841e428ac43a90d181432ab53eea5480",
+      "size": 1241594,
+      "url": "https://arxiv.org/pdf/2503.00558"
+    },
+    "2503.00644": {
+      "pages": 12,
+      "sha256": "c02ca56df89a7dcff638ed1f415588475155f60303bc4f590937c52acf5537cd",
+      "size": 193431,
+      "url": "https://arxiv.org/pdf/2503.00644"
+    },
+    "2503.00662": {
+      "pages": 29,
+      "sha256": "3a20a8fd2c22c994169c8948bf4b51ec3fe0e31996cf0db22b6c6990dce1cfb5",
+      "size": 1318022,
+      "url": "https://arxiv.org/pdf/2503.00662"
+    },
+    "2503.00759": {
+      "status": "unavailable",
+      "url": "https://arxiv.org/pdf/2503.00759"
+    },
+    "2503.00766": {
+      "pages": 26,
+      "sha256": "d8385653a0148fad6a5499f2c7144d838177d6d4f78bac324e3dc68e948968f1",
+      "size": 622151,
+      "url": "https://arxiv.org/pdf/2503.00766"
+    },
+    "2503.00798": {
+      "pages": 19,
+      "sha256": "8ad9fb67c38a5fe7e0797183af38f3142bfc1f2bec573629806e19d1e12034dd",
+      "size": 623421,
+      "url": "https://arxiv.org/pdf/2503.00798"
+    }
+  },
+  "join": {
+    "accepted_sha256": "937828fe7f25d5cb1918e07e619ebb37511d97c9dafb6c81196c65b996200637",
+    "checks": {
+      "char_exact_candidates": 322,
+      "char_fallback_hit": 5,
+      "char_lsh_candidates": 0,
+      "delivered_views": 11,
+      "development_eights": 7409384,
+      "development_norm": 234082,
+      "development_raw_views": 254491,
+      "near_char_views": 5,
+      "near_word_views": 0,
+      "raw_views": 11,
+      "rows": 11,
+      "short_views": 0,
+      "word_exact_candidates": 36,
+      "word_lsh_candidates": 0
+    },
+    "code": "63b556817f4cb9468f335e4f5d8d205205c2cec687f6dcdff62a26d9de31ad46",
+    "heldout_sources": {
+      "arxiv": "arxiv.org/math.CO"
+    },
+    "intersections_after_filter": {
+      "ancestry": 0,
+      "eight": 0,
+      "exact": 0,
+      "native": 0,
+      "near_char": 0,
+      "near_word": 0,
+      "normalized": 0,
+      "short": 0
+    },
+    "rejected_by_reason": {
+      "ancestry": 0,
+      "eight": 2,
+      "exact": 0,
+      "native": 0,
+      "near_char": 5,
+      "near_word": 0,
+      "normalized": 0,
+      "short": 0
+    },
+    "rejected_sha256": "ecbfce2999f7a38f10739f6b43c4a1ee9bc699c1547be1ff5358ab7df740c913",
+    "rows_in": 11,
+    "rows_out": 4,
+    "rows_rejected": 7,
+    "source_intersections": 0
+  },
+  "phase3": 30315
+}

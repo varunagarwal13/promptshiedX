@@ -1,0 +1,1762 @@
+[
+  {
+    "box": [
+      59,
+      54,
+      1006,
+      70
+    ],
+    "chars": 76,
+    "id": "56156ed005f9261602f1893f478dc620916db32a59e10ce30723a477c81f399f",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3214,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "fa35ebfe3c4286226b9cb11f020c6124a668add3c5144f99916ef8bb4cebf66c",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      907,
+      70
+    ],
+    "chars": 68,
+    "id": "74ea85b528461f9d2cda65f898b6d1a473ae6b557524e63ce9494a2a8fc652cd",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2707,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "0f72ee28dc967843333fecdc03168fb27505b244309cda9748b2b9a28176c220",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1131,
+      70
+    ],
+    "chars": 86,
+    "id": "1a0c0d0ef287fb179c1a99d54a2daf3203dd2ece870d8458b66ba4a9bd839aa7",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3513,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "95ef4009891ea64f051cce1af2e7f444f54fa09c2accd6e7484af64d0e5637ea",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      906,
+      70
+    ],
+    "chars": 68,
+    "id": "1b75f45f62ffbea8a04b7432b0e87c088cf96faef90624abddef84f1a6e6a3c6",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2780,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "531077ea91e221b9e8d7c7c3e335d758e53b755ef0115f358e37d16da0eb8926",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      61,
+      54,
+      1105,
+      70
+    ],
+    "chars": 84,
+    "id": "c71c14fb7b7c848f7808ec98237ef5db57aa10997f00792caa51c199b7618f09",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3309,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "56c691e84307d7b6d090494a9f069877d8e4890543c7f8fa5e127af8f4fb73ba",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1044,
+      70
+    ],
+    "chars": 79,
+    "id": "115210221a5ff4df5ad224d88e7bf3c8a64353de78981542f37251896a2802d6",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3346,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "1286ec965904504608545a4bd49a5a58c51af53020d6376b46891ff0487ebf40",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      878,
+      70
+    ],
+    "chars": 66,
+    "id": "e2f3ca1b6bc18da67a30b10be8301b0a061d691c45bac1b7fbc363b8c94f662c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2657,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "962b01d3442383da48e38abda5453f7c45908b14b1f599941523363083b5d78b",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      981,
+      70
+    ],
+    "chars": 74,
+    "id": "e9904bc3d3e7822a1be4e9c482039ba2123d9fc276547fbe545155d68d80289e",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3087,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "2c3def8ef480f5b9f1d5fdc8ce7f8a31f6f1c88b5434972895bba041ce8b2006",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      794,
+      70
+    ],
+    "chars": 59,
+    "id": "4ed946856f872eba1f8a2e8468d576b06f1d1425006d6ef846e9221249bfdb5c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2336,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "fd7a6187a6ce31f04f83f9dde5a7f322fdbe06f9334e58403298e4488b141764",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      1028,
+      70
+    ],
+    "chars": 78,
+    "id": "00749ec462622f42be5a6b24227d730819034b08a2cb5dce95410c5e80d1b798",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3083,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "55f11c533cb8bed23820e2ceba53f8bdfdec27048873ad21654d5353686f2e19",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      868,
+      70
+    ],
+    "chars": 65,
+    "id": "0a6defa4118a395e124f9fdb0d15dddc2759642e65b4386cbda8b7e875fb5ac7",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2492,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "3ddb4353730a7b2ac2330d3f1ee2331400dec9fc84dfa7a0867ea5e6575af388",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      880,
+      70
+    ],
+    "chars": 66,
+    "id": "bc88da213825973cdeb82e2b820720118db988e452803d06a44db8d6dec50847",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2594,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "9227ef3fd9b08146420106c4c277bc5f446d6c6b138bfd6e9beca09078eb07ed",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      782,
+      70
+    ],
+    "chars": 58,
+    "id": "dac7207be0dc2d5bf80c612694ecb4fae417d6097d0bb4c35b29a523272e4b62",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2348,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d5c0c892a278655a5ff905d284dd9e55f3ca622442c602174da215548ef9ea89",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      931,
+      70
+    ],
+    "chars": 70,
+    "id": "fdb7aa2b736aa1544304fb743ecbffd7823011d77ed22533bcbefd93e2f942e9",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2883,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "1f5c0d85b0253fbd6408155414a5287520d31383527731c412207d7a8824b9b6",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      1003,
+      70
+    ],
+    "chars": 76,
+    "id": "87005b8ea0b522aa1b96f4fd773cac6bee337c7816be4220e9f2683f548fe914",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3106,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "e3d7c9557e04fa45a082b0b2a1d13b27c4f8a7ebb8734601d05fe46aef77b290",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      891,
+      70
+    ],
+    "chars": 67,
+    "id": "5c0fc8189fa8ff0b3f1200c38ceb072172a24db2dfe774e90ab06dc71a986693",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2634,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "49e955a3681face80ffbb048f3b448f219f5e7c1849429033316d4ea4a2953d0",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      53,
+      1168,
+      96
+    ],
+    "chars": 110,
+    "id": "77fe0fb5cdaf9d4fa2b1f49d397d8156952054a9088b21e83ddfd0da13a21520",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 1117,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "89ca4f77e4097388db5914f031c30aeb9de9c22dffa2ab2943c9b2806c790501",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      60,
+      54,
+      1081,
+      70
+    ],
+    "chars": 82,
+    "id": "d9daac550369c47cae643a2ebf758900cee901374177798e421ed79d292a1841",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3315,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "7acb5333e3208322c517330d649071fe030c021e329c1fa1cec425cc8e2e8a92",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      953,
+      70
+    ],
+    "chars": 72,
+    "id": "6f5cf1d7b2328d02417d9242186ec7874f9e5bf902775e3760f8f9c77a958bda",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2954,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "76c2c7ffc8078b866b57a8a5da29636e745245f9ea704342386388984248a777",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      690,
+      70
+    ],
+    "chars": 51,
+    "id": "f35538196cb87c2ab62ffb564c5fb887ac4093ba0a32dadbf3005c3015b79985",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 1989,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "26bb847c7ac09291f90b9558e30523a1a1ff6a356ca210a0cd9489303f5248f1",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      832,
+      70
+    ],
+    "chars": 62,
+    "id": "7eea14732d3b378eb7a7f787c2fd44edfaefe21fdd3b26cd76dac648c6407bed",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2511,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "e829870dff6733abc50fa4d675e509c00256afd1efaa4cb1b989bb42187d6df3",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      61,
+      54,
+      955,
+      70
+    ],
+    "chars": 72,
+    "id": "7473496d0f4decaba3d8aa61caa59bab218486ce43d497565fc2fed07d0d56cd",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2839,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "763b54c235497a7a324038d71ec2e406551a029228f79a54953dbb9d8af19947",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      743,
+      70
+    ],
+    "chars": 55,
+    "id": "f61ea6e45d183ea12363b91ee7652ec89eb09907194dad004cfa906b3138c994",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2248,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "7f06bef199e9e87fb3527814c5ecce50d8502a02ebeba336262e48abcb238835",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      1019,
+      70
+    ],
+    "chars": 77,
+    "id": "36fa607fb2bfbdb29e9a6cdd0359cda0d2ecef3930e5532fa33fb592b39a69be",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2912,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "bdfb38dcaf1a00179cf46d3f0d30f3b6019634dee7380926a0d1c08484fba331",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1016,
+      70
+    ],
+    "chars": 77,
+    "id": "0810bc9073445f987b2fd7747976bbc749db4c68bcf932bb4faa5cfa98bd100b",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3140,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "cec8fd85b0f76f277cd25f48d382dd36f9a2c3b149c2fbf598f3432033be8b8e",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      840,
+      70
+    ],
+    "chars": 63,
+    "id": "981b424cf3e26baa2cf22e3ac17a550b34d3f0eea5504c441439fcbca2fade24",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2479,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "15ac24003455da695792f1e54ccf8b5dffd6b7af70de457914efd90fbb3b2b3b",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1068,
+      70
+    ],
+    "chars": 81,
+    "id": "01063958149cf162e3556cb84b3eb8681c9b797fbe4e0041a94e273c228cf950",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3237,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "04cc372356fdb0e81b750a3f4a18556b5876680cf2dae1ee0bae623297727c8c",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1093,
+      70
+    ],
+    "chars": 83,
+    "id": "e65469cb94b7d68ef3a936cdd8c908cd1756d6fea3154ebdfd8011ea8f69f73c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3362,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "9576061b394354c8e70e378289f5297e31aa5029a92dbe1ce640882609b43a50",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      61,
+      54,
+      868,
+      70
+    ],
+    "chars": 65,
+    "id": "8aabde0ca0e7a7e379fd030c2124f3d9b4f5d2fc811e2a378eaa0a2102b46706",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2442,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "98b9b4172d8a4c7ae1f2aade9cf774c19c211b751dc92982621b23b1a482f776",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      832,
+      70
+    ],
+    "chars": 62,
+    "id": "aa869c132ef68e543ff482239f6e1b45535e40bae78a2943cde9d6ca5f159dbc",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2666,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "dc2b209a4b63708c01099186d027368e762a8aed396415d6ee7ef3703767a5af",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      816,
+      70
+    ],
+    "chars": 61,
+    "id": "b01c00d883c32c893072f6b9bfdfd43fe21276b667f8439a8b090199bdc03314",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2438,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "cefae6ad27948001842c5a46a01a211c231ce46de0d501b976e04e079c506c13",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1093,
+      70
+    ],
+    "chars": 83,
+    "id": "cf71b84f45ec9e341594c7ff1c4003ce70a429d8de6b52df62b5591e291a4a91",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3362,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "cca057a2acdef3d4be1c0378e9cf97fcbb9d31e4b87f4b6a61719dbc2a92252e",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      61,
+      54,
+      781,
+      70
+    ],
+    "chars": 58,
+    "id": "0611f7b11b2a2efbbe92e1a64afd1ced6b1be046625d1274c7f5c2c8f25d33fe",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2364,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "07f3367ad38d3f82c94306d1a36ff2174ceb65baa4fe66372e047828222221ed",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      58,
+      54,
+      816,
+      70
+    ],
+    "chars": 61,
+    "id": "18d82c35076c520dadc421d4315ed68e41a39ce180a16a0aca3b20b50e8d3c21",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2332,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "0efc62b7434c48e3361d3774b91442f81396eb730cd14511e8f9f763e84a6874",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      678,
+      70
+    ],
+    "chars": 50,
+    "id": "dbc8e3b6d57872ebcdcc65a960065544dbd3a07b977a33733487114d391b5cf3",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2020,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d6834938606c0b9d0356a952ac593e46adf542eb4b7f1416b052cbb4fe2a2011",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1003,
+      70
+    ],
+    "chars": 76,
+    "id": "141a4d51e20f6b23323153b9ef73e719ab7694d0add839c4915321fb9dc4d71b",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3125,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "07340702b0b065c77a8e50ff8b4666e76252332f950620ae2683985a86b9a8f1",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      953,
+      66
+    ],
+    "chars": 72,
+    "id": "d099e95f413f08b010a16b8971453d4ae96ea2d2d6f2e5edf3be163f68a670dd",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2831,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "b5ac8881d713c7f8376653afbb22c7b397b645d00967ad517e770ca648e127cb",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      943,
+      70
+    ],
+    "chars": 71,
+    "id": "6fdc9b1d1984a50844885d5af2e6b625737004bebd324a3014d2a9ef7c4b75c8",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3001,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "9b846440c12a70df03d21ff5ac3c7ff4f7194d7a26ad9166bf39f3f15f05fb6a",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      806,
+      70
+    ],
+    "chars": 60,
+    "id": "84f9bb0c3a6732976e403280098c99df55e8a6ef69f58a402bd37dfdd6ac8817",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2413,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "f5426b402ff66ea2b04439cf6cd622f824616f3aefd4f84fb26d5fb1f8628935",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      60,
+      54,
+      1068,
+      70
+    ],
+    "chars": 81,
+    "id": "8ba03d35036039bbd16f02e69f51e636adebbbf34c5a13b2181455c42b750169",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3319,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "e109dae31d143c9f2f08aabf2621b839555619ff2873c809c292f7c8da354037",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      928,
+      70
+    ],
+    "chars": 70,
+    "id": "d71691816ca9aeed51d4b3ee9a7705b02168aab0aa97ef0a1945339dfc1c2152",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2723,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "1192f0a4f7211bc7e2f032b0af62cee1cc1f9ad9be44fd65d8ae046de2f23660",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      891,
+      70
+    ],
+    "chars": 67,
+    "id": "0ce4f4e67006ce33f183cdbe2f512dbbcac3e264cd22ce890d0b9e592e56ebbb",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2734,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "c989ac7e53686593291f2b533aa6b37480b63066b409bca3d0eedf745a751d0f",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      955,
+      70
+    ],
+    "chars": 72,
+    "id": "6b48cc68568fbc7a2aa489e753c1da3570a36e3fa838f5a0160b06503843972e",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2797,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "b54e4ec76bc3f7937cb692abc3970df730045197c452634c3c4f705358a475b4",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1153,
+      70
+    ],
+    "chars": 88,
+    "id": "0fb2514daa4b73e52f2db6abd98f202b6b089dbbb95ab53d4d3cb3ed877cc7a1",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3581,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "c90ebcb2c998d106a4054e3af6dcf4cc8b2f6d6e38da377c42fe11729f7ed655",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      53,
+      1018,
+      70
+    ],
+    "chars": 77,
+    "id": "0c58135e750566f4a92dba1d475d4281fa4b3da1d0611acfe9fe9ae6bfe71148",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3188,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "8d8950a516262551cc784fe72f4a051f38af005fc1d0c40e141585257f5d1ded",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      60,
+      54,
+      878,
+      70
+    ],
+    "chars": 66,
+    "id": "3e24fa53b081d024df19db1e96719e54494cbc0bafb184a33646274c79e53398",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2613,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "83861d11d83f13246ae9c03ab973e686c2d2f61ad9d8cce4e60a19c402f91a22",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1116,
+      66
+    ],
+    "chars": 85,
+    "id": "5e3df6a5be57cef737fb2295c9de382e2234c92a85a1801d92842fdc0ef8a778",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3291,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "30a2b720a7b210fe5ab2e7882db599c7259edf43137c69037671e79e0f784510",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      903,
+      70
+    ],
+    "chars": 68,
+    "id": "6f6b18f508961dc6bc46685f3e02e598aefb8f07139733b78532a85008a67553",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2774,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "5041cb23c99b8b50daf87f4946ed34c1d3db51b3521385fed8ffa80340eca3fb",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      928,
+      70
+    ],
+    "chars": 70,
+    "id": "59a8b72f28dca323e8e59146c8b1b058f6ad30d5ac8c6d57f2c010d7489aeb5c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2950,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "ff14630c237e0611d1a50af1ec0b8206bdc0316c77d8eaa37882fc2e0d2cdfaf",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      591,
+      70
+    ],
+    "chars": 43,
+    "id": "e85c1d46cd21d15648ab3068888b118e7938b0c20e41cda08936ed49aa443a2c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 1642,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "9c1447fd6882e85861393bbaf67165f59a316f89411811dee6e30dee721c371a",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      853,
+      70
+    ],
+    "chars": 64,
+    "id": "af011a69884cbb23397cab3d33fba69fc851d6f54a545f192cddfd65e61e5b7e",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2719,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "41e011e27097483f5041be0fb04e45a228ecb0f842590606b86749de358cb0d3",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      853,
+      70
+    ],
+    "chars": 64,
+    "id": "c46682e2534012df9496756986ad42f49d99de6a637daf60d6d571e405324846",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2653,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "505030520b707fcdb6b67c69231cae8fb5d0fc99052b0b737b2c76b872442ba9",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      981,
+      70
+    ],
+    "chars": 74,
+    "id": "ac1ba4fd68107cfd89525b50335aa8f82a5988fc983775bb5bd56af3bbca990c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3031,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "cde589defd8d12577efa67af5f74314d400579227488e84f9d5de4d60c727164",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      968,
+      70
+    ],
+    "chars": 73,
+    "id": "b421c5f77c6b2f5d0c03b686abd3d9b381dbe766e62fcfa3c5bf9037d4048b72",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2842,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "77fb81a89249e45c73052ae1e41b07d8861ebb9ca2344c3ac26d02588dd6431e",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      993,
+      70
+    ],
+    "chars": 75,
+    "id": "ed87d1b906a66b6c1a44ce666df219cc9d9003a404acae639b5c4312c8501146",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2998,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d00dd62e91e48ee5484d548c9cc36b7de19fb7b7174dfa069d5fdde3bc8b1c47",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      891,
+      70
+    ],
+    "chars": 67,
+    "id": "161aadc9fff87aec4c4d7c84d5f5407f1cc063e49f6857ebf6dc9c43d48d30e0",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2743,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "b37e2ac9b4cc1900c3fa21637118be80bd7483000137b1574efd1cbbc67f640f",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1065,
+      70
+    ],
+    "chars": 81,
+    "id": "f2546ce16fc25f4c9f968f81eb93ab878e38a2299195c96f989773bbbed0592c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3109,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d92804b392dbe6decaffa870b7df865541558f90496b860d7918afbbf71cd250",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1068,
+      70
+    ],
+    "chars": 81,
+    "id": "eb5dfd18bec3d42f585ffc50e5f1c39a2369d1b928c587879fbdb7c8118f4730",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3223,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "91623cf3fa60d1fa187f7e13d9ab5220971a5cd33d9e7f15c4b43d8606f7f6ad",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1056,
+      70
+    ],
+    "chars": 80,
+    "id": "ef31cf93cf4a25349bed2f951db821d0b63f27526117606c60ef2258023e9ed8",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3426,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "6ad17dc8ee5d4d7084960a20acaf5d34a6bc5801301d8aa0a592c1e741fef600",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      828,
+      70
+    ],
+    "chars": 62,
+    "id": "232e120013df9f0ef498a77b7e66c953de67eacfaf9a2a22838e610e036d11c4",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2499,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "64e2798fb95ac26abd2ae7f1ea1b73fbfbaed8aba1edf133238355eb9a149438",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      978,
+      70
+    ],
+    "chars": 74,
+    "id": "619f6b6e416f92b42a309ebc36776bf62dbd7a47140d93b728f175151110e01d",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3122,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "371d1da6d614d1cc762a806825a52d674b8020e2fe0d1389138ea4bd34e4b4a6",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      716,
+      70
+    ],
+    "chars": 53,
+    "id": "86166dab53df9ebe7c88be9a47aca8c68b71e30256fa4f9e2e26ffab94620531",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 1893,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "48a7df3b025b5f0c1a182985d6f945e89f9f2b98768466ca258d9c86067c3958",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      1156,
+      70
+    ],
+    "chars": 88,
+    "id": "f10a5fd1789d08c6e36fe74cfcad6f59577a8ab2507623922ae859556b37c5e9",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3526,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d2c18632c5f29b7d54e1e3212c71fa26b68c2bc4223b683bd82532a8bd7486e9",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      58,
+      54,
+      653,
+      70
+    ],
+    "chars": 48,
+    "id": "78eef703ee08f504a4e626befc40c849db284a5e908ecd8764caf409334e9420",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2055,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d05b69fa978bd41b74be1561a07fb79c88548b700018a3d13c571754e2d0caac",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      1181,
+      70
+    ],
+    "chars": 90,
+    "id": "ad206123287d2f2caa0b7b11ae115e783da2cba62e01caf99c63d50b213b1c46",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3726,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "9d556d4b5e5b06b85b3ec6f12a1be4b129d7cab4f9051733058b40730c07cbe0",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      943,
+      70
+    ],
+    "chars": 71,
+    "id": "78942ebbb1de1f0f892f8e080197718ff9f4321cb7254a179036b3ed368b10a2",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2983,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d01e9a450c5557df5c87b26af62e9d75372f6856bbfc26506b5aa6b172a4b525",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1019,
+      70
+    ],
+    "chars": 77,
+    "id": "ae75f3914e41248f067bf31b192bf4defa9e5550676816db31fd761a945988fe",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3190,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "697f7287eb2e9478462a12f039a2d08d8b1bb81a99002146471275af24300b37",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      1078,
+      70
+    ],
+    "chars": 82,
+    "id": "d5ba8cd23536eaeb93d6e3f89596c75684b73a0c7d63d52ec1ddadfcf0475dc5",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3320,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "45804f801fb0eecc7f2d6c40ea71cf395356a6568a3ac4ed40953b332abecc6a",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      60,
+      54,
+      928,
+      70
+    ],
+    "chars": 70,
+    "id": "dd4548efb3d1943d01d2f82da38a83fe6fcfb8d1e6076d1ebf9ea13b28ca58a7",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2998,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "49b8d290a247c980d369c3e6c8a3a6a43a27bc5e36180c51cebf8eeb8d6a02e1",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      61,
+      53,
+      955,
+      68
+    ],
+    "chars": 72,
+    "id": "272752dcbe8d85f295f8cd2bea1e4a35dad45b7e739edc237edc6c1a8b890fb1",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 1884,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "8b8b517e32c71db357e0ebcef69d201b088ee03864ac5c9d33f6f448abe171c7",
+    "trace": 0,
+    "y": 1
+  },
+  {
+    "box": [
+      59,
+      54,
+      1028,
+      70
+    ],
+    "chars": 78,
+    "id": "6d61a55da6834d9b509100e0e96e6596781d21db0e75437b8e7c6eb7d1745095",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3078,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "e20453d6a98324323544150ee8c70e118815281b7e4a1250124f9e2fe1a2cccc",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      61,
+      54,
+      706,
+      70
+    ],
+    "chars": 52,
+    "id": "262cc4aca0177f248b11710b975e4dc1ae275dd8879eb1a3182da4a102e8c18e",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2106,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "feae5d877f4811535522d5cbde15e657e99f8df348c626d08e151db1419ad29d",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      891,
+      70
+    ],
+    "chars": 67,
+    "id": "9a3c04cefda2880ca76f00cddcc95d7a10af41ddee703eecff898d18571c37f4",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2641,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "d87b34f11e68ae99706f40cb102b82e9728e9b2521efd52ff761ae1ecc7658c1",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1119,
+      70
+    ],
+    "chars": 85,
+    "id": "bd9366d0321d6784df83e09f7df869efbdf7aaf60752f121942fe7fbd928dbf2",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3359,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "1884c77c601b125766136960cbbffbd7f6a7a914fdf94c093b25b1b74009a48e",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1103,
+      70
+    ],
+    "chars": 84,
+    "id": "0928f6d0feedca05a0d8e3eea4f985b34c25f46665fe562caa9d3d5a0c113c6c",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3385,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "0a691510efb27be77a175cecc067a1b473bdb7dd988b07463ab66925df1c39af",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1132,
+      70
+    ],
+    "chars": 86,
+    "id": "7fd5141324001e6a399484222241e586f8e04458b13f4fd747e5ca6666d2b9f6",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3580,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "5f07eefbb0c3177de4ca2d9b20a7426367900db6b935de6d0af405a0e5c45912",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      58,
+      53,
+      855,
+      70
+    ],
+    "chars": 64,
+    "id": "ac4723ecc4a6d24f71c728c043903ab45e547ee972b52a8ea057cb76abf29c43",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 2701,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "3e4aa12e211d2478a0837d52f4ca3e028fbb0b1d5203b9f5014795ec83eba54b",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1078,
+      70
+    ],
+    "chars": 82,
+    "id": "b1867c5fd4eb815f253d10ec4f839cc11be8c83ee5147450975d7537794a2ee6",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3543,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "8a71a8109b95ed2599f315fa98ca13bd82b50ce4a1ced000503486aaa5c37861",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1106,
+      99
+    ],
+    "chars": 164,
+    "id": "2e4880ffb80e669c6238143365b3260172010a29929135017d53afd933ec9457",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 6457,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "27f6238b26ca2c7158cb25d4c2c0820d0874c98e1da741e7b82b1364580884a2",
+    "trace": 0,
+    "y": 0
+  },
+  {
+    "box": [
+      59,
+      54,
+      1078,
+      70
+    ],
+    "chars": 82,
+    "id": "af3969c0b79c3e75265db51a472725d11a1029e3280fc16027a7e56bac88e1bc",
+    "image": [
+      1700,
+      973
+    ],
+    "ink": 3311,
+    "layer": "ocr",
+    "pages": 2,
+    "password": 0,
+    "repaired": false,
+    "sha": "074cd0e8fffe77a19446efb3bb56f426bc57b2386f336a456bf3ba39b3823457",
+    "trace": 0,
+    "y": 0
+  }
+]

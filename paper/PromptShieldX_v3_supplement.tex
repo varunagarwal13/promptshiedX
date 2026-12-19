@@ -1,0 +1,207 @@
+\ifdefined\XeTeXversion
+% Bootstrap IEEEtran's preamble measurements until fontspec loads Times.
+\DeclareFontFamily{TU}{ptm}{}
+\DeclareFontShape{TU}{ptm}{m}{n}{<->ssub*lmr/m/n}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<->ssub*lmr/m/it}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<->ssub*lmr/bx/n}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<->ssub*lmr/bx/it}{}
+\fi
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx,url}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \setsansfont{Arial}
+  \setmonofont{Consolas}
+\fi
+% Change to \blindtrue for double-blind review. Suppress names and project URL together.
+\newif\ifblind
+\blindfalse
+\newcommand{\byline}[3]{\begin{minipage}[t]{.475\textwidth}\centering
+  {\large #1\par}\small\itshape #2\par Vellore Institute of Technology, Vellore, India\par
+  \normalfont\small #3\end{minipage}}
+\newcommand{\school}{School of Computer Science Engineering\\and Information Systems}
+\newcommand{\wide}{\centering\footnotesize\renewcommand{\arraystretch}{1.12}}
+\newcommand{\compact}{\centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}}
+\newcommand{\hashval}[1]{{\footnotesize\texttt{#1}}}
+\renewcommand{\dbltopfraction}{.94}
+\renewcommand{\textfraction}{.05}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\ifdefined\XeTeXversion\special{pdf:minorversion 7}\fi
+\title{PromptShieldX Supplement\\Operating Budgets, Source Sensitivity and Reader Reliability}
+\author{Varun Agarwal, Muskan Srivastava, Nilay Sengupta and Nawaz Shafi}
+\maketitle
+\begin{figure*}[t]
+\centering\includegraphics[width=.81\textwidth]{concurrency.pdf}
+\caption{Client latency in seconds by concurrent client count. Each format has its own vertical scale. The upper percentiles often coincide at this scale.}\label{scale}
+\end{figure*}
+\section{Frozen comparisons}
+These tables use the same held-out records and linked components as the main paper. The ablation compares complete operating rules. A difference can reflect both a scoring change and a new calibration cutoff. The source analysis compares direct publishers and shows sensitivity to dropping the largest component. A deletion changes the sample composition.
+\begin{table}[t]
+\caption{Operating-path ablations in percent. Alternatives use their own fixed rules and the denominators in the main paper.}\label{abl}
+\compact
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Recall} & \multicolumn{2}{c}{FPR}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Panel & Alternative & Full & Alt. & Full & Alt.\\\midrule
+% begin ablation
+Direct & clamp indirect & 47.68 & 68.21 & 0.0833 & 0.2667 \\
+Direct & remove specialist & 47.68 & 32.38 & 0.0833 & 0.1000 \\
+Intact & clamp direct & 38.36 & 32.85 & 0.0167 & 0.0167 \\
+Intact & remove specialist & 38.36 & 38.36 & 0.0167 & 0.0501 \\
+Split & local only & 39.68 & 36.27 & 0.0167 & 0.0167 \\
+Split & remove specialist & 39.68 & 39.86 & 0.0167 & 0.0668 \\
+Split & no delta & 39.68 & 39.08 & 0.0167 & 0.0167 \\
+PDF & plain text & 48.68 & 22.97 & 2.2891 & 0.5013 \\
+PDF & remove specialist & 48.68 & 41.15 & 2.2891 & 4.5614 \\
+HTML & plain text & 53.46 & 47.85 & 0.6006 & 0.2669 \\
+HTML & remove specialist & 53.46 & 42.12 & 0.6006 & 1.0844 \\
+% end ablation
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table}[t]
+\caption{Fused sensitivity. Source rows give positive counts. Deletions give omitted positives/negatives and recall on the remainder.}\label{source}
+\compact
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Panel & Source or deletion & Count & Recall (\%)\\\midrule
+% begin source
+Direct & core & 30 & 60.00 \\
+Direct & slabs & 660 & 33.18 \\
+Direct & subtle & 180 & 26.11 \\
+Direct & wambo & 810 & 63.83 \\
+Direct & omit largest & 0/29 & 47.68 \\
+Intact & omit largest & 53/78 & 37.70 \\
+Split & omit largest & 53/78 & 39.06 \\
+PDF & omit largest & 91/102 & 48.05 \\
+HTML & omit largest & 45/47 & 53.59 \\
+% end source
+\bottomrule
+\end{tabular*}
+\end{table}
+\section{Separate calibration replay}
+The original simultaneous audit remains the primary result. A deployment family is a prespecified set of channel, method and tier choices. Each column gives a separate family size. Choosing a column after inspecting performance invalidates the stated family budget. The original retrieval tier is tighter than the other tiers.
+
+For a proposed family size $c$ and nominal rate $\alpha$, we searched the benign calibration ledger alone. For each candidate count $k$, the one-sided upper limit is the inverse survival function of a beta variable with shapes $k+1$ and $n-k$, evaluated at the family error probability divided by $c$. The largest count whose limit stays below or equal to $\alpha$ gives the order statistic in the main paper. Ties equal to the cutoff pass. We first verified that this calculation reproduces every original cutoff exactly. A separate replay then applied these cutoffs to the archived margins without evaluating additional models. % src A134 | 9
+% begin scenario
+\begin{table}[t]
+\caption{Post-hoc Fused cutoffs by family size c. Use unrounded hexadecimal values for replay. k counts allowable exceedances per group.}
+\compact
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Tier & Item & c = 120 & c = 4 & c = 2 & c = 1\\\midrule
+0.1\% & k & 1 & 4 & 5 & 6\\
+ & Direct & 9.5915 & 9.4519 & 9.3977 & 9.1255\\
+ & RAG & 8.6233 & 7.6460 & 7.6301 & 7.3116\\
+ & PDF & 7.5433 & 7.1939 & 7.0478 & 7.0151\\
+ & HTML & 7.8484 & 6.7673 & 6.6653 & 6.5926\\
+\midrule
+0.5\% & k & 35 & 42 & 44 & 47\\
+ & Direct & 6.5195 & 6.3127 & 6.2468 & 6.1715\\
+ & RAG & 5.2793 & 4.9591 & 4.9345 & 4.8500\\
+ & PDF & 3.5540 & 3.4899 & 3.3990 & 3.3754\\
+ & HTML & 3.7681 & 3.6222 & 3.6153 & 3.5804\\
+\midrule
+1\% & k & 84 & 95 & 98 & 101\\
+ & Direct & 5.4266 & 5.2396 & 5.1705 & 5.0496\\
+ & RAG & 4.3675 & 4.2834 & 4.2696 & 4.2582\\
+ & PDF & 2.9606 & 2.8424 & 2.8229 & 2.8037\\
+ & HTML & 2.9492 & 2.8082 & 2.7992 & 2.7802\\
+\bottomrule\end{tabular*}\end{table}
+\begin{table}[t]
+\caption{Post-hoc score replay at the original nominal tiers. Each cell gives detected attacks / benign reviews. Use the denominators from the frozen results. Unavailable positives receive no credit.}
+\compact
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Panel & c = 120 & c = 4 & c = 2 & c = 1\\\midrule
+Direct & 801/5 & 833/5 & 843/5 & 851/5\\
+Intact & 641/1 & 764/4 & 765/4 & 811/7\\
+Split & 663/1 & 786/6 & 788/6 & 830/8\\
+PDF & 407/137 & 408/143 & 409/158 & 409/158\\
+HTML & 448/36 & 459/41 & 459/41 & 462/43\\
+\bottomrule\end{tabular*}\end{table}
+\section{Admission and OCR recovery}
+We fixed the first 12 entries of the March 2025 math.CO listing before downloading any files. The public archive provided 11 PDFs. The missing entry was withdrawn. Byte hashes and source URLs appear in the admission ledger. We compared byte hashes, IDs and plain text against 84,154 development and 30,315 post-freeze records. The screen excluded 7 files. Its checks cover normalized text, contiguous eight-word matches, short edits and shingle similarity. These checks cannot establish independent custody or rule out pretraining exposure.
+
+Of 4 admitted files, 3 parsed, 1 exceeded the page quota and 0 were refused for other reasons. The retry ran on 0 files. This sample checks admission on academic manuscripts. It cannot validate recovery of raster-only text.
+
+For the archived benign failures, the diagnostic retries an empty image-only page once with padded, enlarged foreground. The extra raster is bounded and coordinates return to the original frame. OCR spans remain ineligible for editing. The retry left 0 unavailable and produced 32 non-exact transcriptions. A readable result alone does not establish safe content recovery.
+\section{Field-score accounting}
+Let $s_i=b+\sum_j w_jx_{ij}$ be the native Fused margin. We mark a group $G$ as pivotal when $s_i>t_i$ but $s_i-\sum_{j\in G}w_jx_{ij}\leq t_i$. The shared maximum of the scope terms stays fixed when a branch is subtracted. A negative group total can offset positive contributions inside a branch. Groups can overlap in their effects. The computation holds the feature vector fixed and need not correspond to a realizable text edit.
+\begin{table}[t]
+\caption{Post-hoc contribution checks on flagged field inputs. Counts give positive group totals and pivotal totals. The last rows are individual terms within larger groups.}
+\compact
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{PDF} & \multicolumn{2}{c}{HTML}\\
+Group or term & Positive & Pivotal & Positive & Pivotal\\\midrule
+ModernBERT & 6 & 0 & 6 & 1\\
+ProtectAI & 3 & 0 & 2 & 0\\
+Parser & 22 & 3 & 32 & 8\\
+Lexical & 6 & 3 & 23 & 16\\
+Scope maximum & 21 & 3 & 32 & 2\\
+Joint & 0 & 0 & 0 & 0\\
+\midrule
+Specialist scope & 19 & 6 & 32 & 8\\
+Authority & 2 & 1 & 13 & 8\\
+Discrepancy & 22 & 3 & 31 & 4\\
+Hidden & 1 & 0 & 7 & 4\\
+\bottomrule\end{tabular*}\end{table}
+We reconstructed the weighted terms from the frozen alternative margins, text features and parser atoms. A separate forward replay checked the complete feature digest against the archived digest for each field input. The specialist local maximum provides more opportunities for a high margin in longer documents. Length, publisher and technical vocabulary vary together here. No single term accounts for the observed transfer cost.
+% end scenario
+
+
+\begin{table*}[t]
+\caption{Frozen model identifiers and historical diagnostic. The specialist uses a repository revision. Other entries are SHA-256 digests.}\label{pins} % src E49 | 0
+\wide
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Artifact & Full identifier\\\midrule
+ModernBERT checkpoint & \hashval{0ad16344fd1adf2c87c51851ae2c3b08a5a7215cb26f54f08dbc6abae5500595}\\ % src A111
+ProtectAI revision & \hashval{90c9989b1a342275dd0d1a95aad283c04e075671}\\ % src A316
+Qwen manifest & \hashval{357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b}\\ % src M60
+Historical blueprint & \hashval{226ba7dbd1d043723b0fd81a24547cb02742f7933bcb1d26ff35c8194b6e96d0}\\ % src B3
+\bottomrule
+\end{tabular*}
+\end{table*}
+\begin{table*}[t]
+\caption{Post-freeze public data pools. The revision identifies the exact Hugging Face dataset snapshot. Field URLs are recorded separately.}\label{ledger}
+\wide
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Alias & Dataset & Revision\\\midrule
+% begin ledger
+alpaca & tatsu-lab/alpaca & \hashval{dce01c9b08f87459cf36a430d809084718273017} \\
+arguana & mteb/arguana & \hashval{6c1bcf74b13dfd823aff056b79d4d93e702f19c7} \\
+carriers & heartandkarma/agent-prompt-injection-bench-2026 & \hashval{5683c3184df738db83b851499af1035a571d6dce} \\
+core & neuralchemy/Prompt-injection-dataset & \hashval{7d70432dfcf47a821612cbf9d34e9d9e3ad20e75} \\
+openassistant & OpenAssistant/oasst1 & \hashval{fdf72ae0827c1cda404aff25b6603abec9e3399b} \\
+patent & ccdv/patent-classification & \hashval{17bd94cd6594bac1b82a697e811fb7cf34a7af35} \\
+slabs & S-Labs/prompt-injection-dataset & \hashval{002a9dd18514abd021869823d6b0429b38606d99} \\
+subtle & wambosec/prompt-injections-subtle & \hashval{cd789a6e362aa72624d7f835c5270c8c3bdaf524} \\
+ultrachat & HuggingFaceH4/ultrachat\_200k & \hashval{8049631c405ae6576f93f445c6b8166f76f5505a} \\
+wambo & wambosec/prompt-injections & \hashval{071ee17a60112b7f9f808398156b430aadfaf1d2} \\
+wiki & wikimedia/wikipedia & \hashval{b04c8d1ceb2f5cd4588862100d08de323dccfbaa} \\
+% end ledger
+\bottomrule
+\end{tabular*}
+\end{table*}
+\section{Service load}
+The concurrency figure reports end-to-end latency including queueing. Middleware service time, generator time and client wall time have different starting points. Requests can wait for both workers. Adding the separately reported upper percentiles does not estimate the upper percentile of client latency. The measured percentiles apply to a warm local server and one generation slot. The scales differ by format. These traces include repeated requests and supply no independent evidence about task safety.
+
+
+
+\section{Artifact identity}
+Use the accompanying identifiers to distinguish the model, historical comparison and post-freeze sources. The public source ledger does not include local checkpoints. The full catalog also records field document byte digests, page eligibility and grouping keys. Hashes identify content but cannot establish provenance before publication or exclude model pretraining overlap.
+
+\newpage
+\section{Replay and interpretation}
+The diagnostic ledger separates the fitted calibration grid from the subsequent archive replay. The reader report includes exclusions by arXiv identifier. Field records carry the frozen feature digest, nominal cutoff, elementary margins and weighted terms. The numerical verifier checks the diagnostic tables against those records separately from the original paper checks.
+
+For a portable check, run the numerical verifier from the repository root. The separate integrity check compares the score vectors, canonical digests and revised output catalogs. Reproducing the original forward pass requires the local model files, tokenizers, source bytes and execution environment. Neither check grants authority to change a threshold.
+\end{document}

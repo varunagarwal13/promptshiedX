@@ -1,0 +1,47 @@
+{
+  "2503.00189": {
+    "attempt": [],
+    "base": [],
+    "ocr": 0,
+    "pages": 19,
+    "retry": [],
+    "same": true,
+    "sha256": "dcfff29ebae23916b67515271367643b286f38e42d6430283fc2c6a0a04db624",
+    "size": 602513,
+    "status": "parsed",
+    "url": "https://arxiv.org/pdf/2503.00189"
+  },
+  "2503.00222": {
+    "attempt": [],
+    "base": [],
+    "ocr": 13,
+    "pages": 14,
+    "retry": [],
+    "same": true,
+    "sha256": "9d40d2442840fb4505bed49d0126c62a389b6a7e8523f65d6c7e430081a82d28",
+    "size": 195828,
+    "status": "parsed",
+    "url": "https://arxiv.org/pdf/2503.00222"
+  },
+  "2503.00558": {
+    "attempt": [],
+    "base": [],
+    "ocr": 4,
+    "pages": 17,
+    "retry": [],
+    "same": true,
+    "sha256": "0641b9d3c23d096574ac4478d3f7561c841e428ac43a90d181432ab53eea5480",
+    "size": 1241594,
+    "status": "parsed",
+    "url": "https://arxiv.org/pdf/2503.00558"
+  },
+  "2503.00766": {
+    "exception": "ValueError",
+    "pages": 26,
+    "reason": "Unsupported or encrypted PDF",
+    "sha256": "d8385653a0148fad6a5499f2c7144d838177d6d4f78bac324e3dc68e948968f1",
+    "size": 622151,
+    "status": "outside_quota",
+    "url": "https://arxiv.org/pdf/2503.00766"
+  }
+}

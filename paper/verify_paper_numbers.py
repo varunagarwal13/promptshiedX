@@ -305,7 +305,7 @@ def numbers(text):
     return re.findall(r"\d+(?:\.\d+)*", text)
 
 
-def audit_text(data, text, checked):
+def audit_text(data, text, checked, check_meta=True):
     meta = {key: [] for key in METADATA}
     errors = []
     archived = json.loads("\n".join(data["M"]))["rewrite"]["phase4_observed"]
@@ -353,7 +353,7 @@ def audit_text(data, text, checked):
             errors.append((values, allowed, loc, body[:75]))
         checked += len(values)
     for kind, actual in meta.items():
-        if actual != METADATA[kind]:
+        if check_meta and actual != METADATA[kind]:
             errors.append((kind, actual))
     if errors:
         raise ValueError(errors)
@@ -378,5 +378,222 @@ def verify():
     return audit_text(data, text, checked)
 
 
+def diagnostic_blocks():
+    import collections
+
+    directory = ROOT / "diagnostics/v3"
+
+    def load(tag):
+        return json.loads((directory / (tag + ".json")).read_bytes())
+
+    impact = load("impact")
+    plan = load("budget")
+    if (
+        len(impact) != 48
+        or plan["verified"] != 120
+        or any(
+            any(row[k] != v for k, v in spec.items())
+            for row, spec in zip(impact, plan["rows"], strict=True)
+        )
+    ):
+        raise ValueError("Calibration ledger drift")
+    grid = {(r["group"], r["alpha"], r["cells"]): r for r in impact}
+    cells = (120, 4, 2, 1)
+    detail = [
+        r"\begin{table}[t]",
+        r"\caption{Post-hoc Fused cutoffs by family size c. Use unrounded hexadecimal values for replay. k counts allowable exceedances per group.}",
+        r"\compact",
+        r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}",
+        r"\toprule",
+        r"Tier & Item & c = 120 & c = 4 & c = 2 & c = 1\\\midrule",
+    ]
+    for a in ("0.001", "0.005", "0.01"):
+        detail.append(
+            rf"{100 * float(a):g}\% & k & "
+            + " & ".join(str(grid["D", a, c]["k"]) for c in cells)
+            + r"\\"
+        )
+        for group, label in zip("DRPH", ("Direct", "RAG", "PDF", "HTML")):
+            detail.append(
+                " & "
+                + label
+                + " & "
+                + " & ".join(
+                    format(float.fromhex(grid[group, a, c]["hex"]), ".4f")
+                    for c in cells
+                )
+                + r"\\"
+            )
+        detail.append(r"\midrule")
+    detail.pop()
+    detail.extend(
+        [
+            r"\bottomrule\end{tabular*}\end{table}",
+            r"\begin{table}[t]",
+            r"\caption{Post-hoc score replay at the original nominal tiers. Each cell gives detected attacks / benign reviews. Use the denominators from the frozen results. Unavailable positives receive no credit.}",
+            r"\compact",
+            r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}",
+            r"\toprule",
+            r"Panel & c = 120 & c = 4 & c = 2 & c = 1\\\midrule",
+        ]
+    )
+    for g, n, v in [
+        ("D", "Direct", "native"),
+        ("R", "Intact", "intact"),
+        ("R", "Split", "split"),
+        ("P", "PDF", "native"),
+        ("H", "HTML", "native"),
+    ]:
+        a = "0.001" if g == "R" else "0.005"
+        rec = [grid[g, a, c][v] for c in cells]
+        detail.append(
+            n
+            + " & "
+            + " & ".join(
+                f"{r['alert1']}/{r.get('alert0', 0) + r.get('fail0', 0)}" for r in rec
+            )
+            + r"\\"
+        )
+    detail.append(r"\bottomrule\end{tabular*}\end{table}")
+    direct, split = [
+        [grid[g, a, c][v] for c in (120, 1)]
+        for g, a, v in [("D", "0.005", "native"), ("R", "0.001", "split")]
+    ]
+
+    def extra(rows):
+        return rows[1]["alert1"] - rows[0]["alert1"]
+
+    field = load("analytic")
+    alerts = [v for v in field if v["flag"]]
+
+    def pivot(k):
+        return sum(v["score"] - v["parts"][k] <= v["cutoff"] for v in alerts)
+
+    if len(alerts) != 56 or any(v["keywords"] > 0 for v in alerts):
+        raise ValueError("Field count mismatch")
+    archive = load("archive")
+    if {v["id"] for v in archive} != {
+        v["id"] for v in load("structures") if not v["y"]
+    } or len(archive) != 67:
+        raise ValueError("Archive coverage")
+    recovered = sum(not v["retry"] for v in archive)
+    exact = sum(v["exact"] for v in archive)
+    admission = load("admission")
+    fresh = load("public")
+    if (
+        any(admission["join"]["intersections_after_filter"].values())
+        or len(fresh) != admission["join"]["rows_out"]
+    ):
+        raise ValueError("Public screening mismatch")
+    parsed = sum(v["status"] == "parsed" for v in fresh.values())
+    quota = sum(v["status"] == "outside_quota" for v in fresh.values())
+    count = len(admission["files"])
+    downloaded = sum("sha256" in v for v in admission["files"].values())
+    attempts = sum(bool(v.get("attempt")) for v in fresh.values())
+    notes = rf"""Every benign PDF refusal was an empty OCR read on a valid image page. A bounded crop retry returned text on {recovered}/{len(archive)}. Only {exact} matched the source after whitespace normalization. We retain the original review counts. The supplement reports a separate reader check on screened public arXiv manuscripts.
+
+The separate keyword control fired on none of the {len(alerts)} field alerts. Holding all other score terms fixed, subtracting lexical terms cleared {pivot("lex")} alerts and subtracting parser terms cleared {pivot("IR")}. These sets can overlap. Neither calculation isolates a causal effect.
+
+Changing only the calibration family from {cells[0]} cells to one added {extra(direct)} direct and {extra(split)} split detections. Split false alerts rose from {split[0]["alert0"]} to {split[1]["alert0"]} of {split[1]["n0"]}, above the nominal {float(grid["R", "0.001", 1]["alpha"]) * 100:g}\% cap. A smaller family must be chosen before evaluation."""
+    detail.extend(
+        [
+            r"\section{Admission and OCR recovery}",
+            rf"""We fixed the first {count} entries of the March 2025 math.CO listing before downloading any files. The public archive provided {downloaded} PDFs. The missing entry was withdrawn. Byte hashes and source URLs appear in the admission ledger. We compared byte hashes, IDs and plain text against {admission["dev"]:,} development and {admission["phase3"]:,} post-freeze records. The screen excluded {len(admission["excluded"])} files. Its checks cover normalized text, contiguous eight-word matches, short edits and shingle similarity. These checks cannot establish independent custody or rule out pretraining exposure.
+
+Of {len(fresh)} admitted files, {parsed} parsed, {quota} exceeded the page quota and {len(fresh) - parsed - quota} were refused for other reasons. The retry ran on {attempts} files. This sample checks admission on academic manuscripts. It cannot validate recovery of raster-only text.
+
+For the archived benign failures, the diagnostic retries an empty image-only page once with padded, enlarged foreground. The extra raster is bounded and coordinates return to the original frame. OCR spans remain ineligible for editing. The retry left {len(archive) - recovered} unavailable and produced {recovered - exact} non-exact transcriptions. A readable result alone does not establish safe content recovery.""",
+        ]
+    )
+    detail.extend(
+        [
+            r"\section{Field-score accounting}",
+            r"""Let $s_i=b+\sum_j w_jx_{ij}$ be the native Fused margin. We mark a group $G$ as pivotal when $s_i>t_i$ but $s_i-\sum_{j\in G}w_jx_{ij}\leq t_i$. The shared maximum of the scope terms stays fixed when a branch is subtracted. A negative group total can offset positive contributions inside a branch. Groups can overlap in their effects. The computation holds the feature vector fixed and need not correspond to a realizable text edit.""",
+            r"\begin{table}[t]",
+            r"\caption{Post-hoc contribution checks on flagged field inputs. Counts give positive group totals and pivotal totals. The last rows are individual terms within larger groups.}",
+            r"\compact",
+            r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}",
+            r"\toprule",
+            r"& \multicolumn{2}{c}{PDF} & \multicolumn{2}{c}{HTML}\\",
+            r"Group or term & Positive & Pivotal & Positive & Pivotal\\\midrule",
+        ]
+    )
+    for label, key, feature in [
+        ("ModernBERT", "M", False),
+        ("ProtectAI", "P", False),
+        ("Parser", "IR", False),
+        ("Lexical", "lex", False),
+        ("Scope maximum", "union", False),
+        ("Joint", "joint", False),
+        ("Specialist scope", "p_scope", True),
+        ("Authority", "authority", True),
+        ("Discrepancy", "discrepancy", True),
+        ("Hidden", "hidden", True),
+    ]:
+        if key == "p_scope":
+            detail.append(r"\midrule")
+        values = []
+        for group in ("FP", "FH"):
+            rows = [v for v in alerts if v["group"] == group]
+            terms = [v["weights_times_x" if feature else "parts"][key] for v in rows]
+            values.extend(
+                [
+                    sum(z > 0 for z in terms),
+                    sum(
+                        v["score"] - z <= v["cutoff"]
+                        for v, z in zip(rows, terms, strict=True)
+                    ),
+                ]
+            )
+        detail.append(label + " & " + " & ".join(map(str, values)) + r"\\")
+    detail.extend(
+        [
+            r"\bottomrule\end{tabular*}\end{table}",
+            r"""We reconstructed the weighted terms from the frozen alternative margins, text features and parser atoms. A separate forward replay checked the complete feature digest against the archived digest for each field input. The specialist local maximum provides more opportunities for a high margin in longer documents. Length, publisher and technical vocabulary vary together here. No single term accounts for the observed transfer cost.""",
+        ]
+    )
+    return dict(findings=notes, scenario="\n".join(detail))
+
+
+def check_v3(data):
+    from collections import Counter
+
+    main, supp = [
+        (HERE / ("PromptShieldX_v3_" + n + ".tex")).read_text(encoding="utf8")
+        for n in ("8page", "supplement")
+    ]
+    combined = main + "\n" + supp
+    tables_expected = tables(data)
+    count = 0
+    for name, value in {**tables_expected, **diagnostic_blocks()}.items():
+        pattern = rf"(?ms)^% begin {name}\n(.*?)\n% end {name}$"
+        if re.findall(pattern, combined) != [value]:
+            raise ValueError("Mismatch: " + name)
+        count += len(numbers(value))
+        combined = re.sub(pattern, "", combined)
+    # Match every non-experimental number to its original line (including the second preamble).
+    original = TEX.read_text(encoding="utf8")
+    for key in tables_expected:
+        original = re.sub(rf"(?ms)^% begin {key}\n(.*?)\n% end {key}$", "", original)
+
+    def metadata(txt):
+        return Counter(
+            line for line in txt.splitlines() if "% src " not in line and numbers(line)
+        )
+
+    allowed = metadata(original) + metadata(original.split(r"\title{")[0])
+    extra_refs = [
+        "\\bibitem{np} X. Tong, Y. Feng, and J. J. Li, “Neyman--Pearson classification algorithms and NP receiver operating characteristics,” \\emph{Sci. Adv.}, 2018, doi: 10.1126/sciadv.aao1659.",
+        "\\bibitem{pa} Protect AI, “DeBERTa-v3-base prompt injection v2,” model card, \\url{https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2}.",
+    ]
+    allowed.update(extra_refs)
+    allowed.update([r"\centering\includegraphics[width=.81\textwidth]{concurrency.pdf}"])
+    if metadata(combined) != allowed:
+        raise ValueError((metadata(combined) - allowed, allowed - metadata(combined)))
+    # Same prose and identifier verifier, preserving moved lines in their new order.
+    audit_text(data, combined, count, check_meta=False)
+
+
 if __name__ == "__main__":
     verify()
+    check_v3(evidence())
