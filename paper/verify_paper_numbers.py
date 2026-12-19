@@ -6,6 +6,7 @@ values from the concatenated evidence lines, in manuscript order. Table
 blocks are reconstructed independently, including method ordering and labels.
 """
 
+import gzip
 import json
 import re
 import subprocess
@@ -305,7 +306,7 @@ def numbers(text):
     return re.findall(r"\d+(?:\.\d+)*", text)
 
 
-def audit_text(data, text, checked, check_meta=True):
+def audit_text(data, text, checked, check_meta=True, release=False):
     meta = {key: [] for key in METADATA}
     errors = []
     archived = json.loads("\n".join(data["M"]))["rewrite"]["phase4_observed"]
@@ -347,6 +348,8 @@ def audit_text(data, text, checked, check_meta=True):
                 continue
             tokens = numbers(" ".join(lines))
             allowed = [tokens[int(index)] for index in indices.split(",")]
+            if release and loc == "E100 E101 E102 E103":
+                allowed[0] = f"{float(allowed[0]):.4f}"
             if loc == "L68 L9" and "$-5.56$" not in body:
                 errors.append("Signed authority difference changed")
         if values != allowed:
@@ -555,6 +558,91 @@ For the archived benign failures, the diagnostic retries an empty image-only pag
     return dict(findings=notes, scenario="\n".join(detail))
 
 
+def check_html_readers():
+    path = "results/v3/predictions/H.jsonl.gz"
+    catalog = subprocess.check_output(
+        ["git", "show", "d42d6a1:results/v3/SHA256SUMS"], cwd=ROOT, text=True
+    )
+    expected = dict(line.split("  ", 1)[::-1] for line in catalog.splitlines())
+    if sha256((ROOT / path).read_bytes()).hexdigest() != expected[path]:
+        raise ValueError("HTML predictions changed")
+    payload = json.loads((ROOT / "reports/v25/thresholds.json").read_bytes())["payload"]
+    cutoff = float.fromhex(payload["thresholds"]["protectai_local_max"]["H"]["0.005"]["hex_value"])
+    differences = dict(digest=0, prefix=0, local=0, local_alert=0)
+    n = 0
+    with gzip.open(ROOT / path, "rt", encoding="utf8") as rows:
+        for n, line in enumerate(rows, 1):
+            views = json.loads(line)["views"]
+            plain, native = views["plain"], views["native"]
+            differences["digest"] += plain["digest"] != native["digest"]
+            differences["prefix"] += (
+                plain["scores"]["protectai_first512"] != native["scores"]["protectai_first512"]
+            )
+            left, right = (
+                float.fromhex(view["scores"]["protectai_local_max"])
+                for view in (plain, native)
+            )
+            differences["local"] += left != right
+            differences["local_alert"] += (left > cutoff) != (right > cutoff)
+    if n != 6832 or differences != dict(digest=1, prefix=0, local=1, local_alert=0):
+        raise ValueError(("Unexpected HTML reader comparison", differences))
+    print("Verified HTML reader comparison on 6,832 archived fixtures.")
+
+
+def check_readme(rendered, live):
+    readme_lines = set((ROOT / "README.md").read_text(encoding="utf8").splitlines())
+    for key, block in (
+        ("fixed", rendered["fixed"]),
+        ("caps", rendered["caps"]),
+        ("live", live["live_table"]),
+    ):
+        for line in block.splitlines():
+            if " & " not in line or line.startswith("Configuration"):
+                continue
+            cells = line.removesuffix(r"\\").strip().replace("---", "—").split(" & ")
+            row = "| " + " | ".join(cells) + " |"
+            if row not in readme_lines:
+                raise ValueError(f"README {key} row differs: {row}")
+
+
+def release_blocks(rendered, live):
+    gaps = []
+    for line in rendered["caps"].splitlines():
+        panel, cap, difference, *_ = line.split(" & ")
+        if panel in {"Intact", "Split", "HTML"} and float(cap) >= 0.1:
+            gaps.append(float(difference))
+    fixed = {}
+    for line in rendered["fixed"].splitlines():
+        if " & FPR & " in line:
+            panel, _, _, rate, *_ = line.split(" & ")
+            fixed[panel] = float(rate)
+    by_mode = {
+        line.split(" & ")[0]: line.split(" & ")
+        for line in live["live_table"].splitlines()
+        if " & " in line
+    }
+    raw, fused = by_mode["No middleware"], by_mode["Fused block"]
+    subtle = {
+        line.split(" & ")[0]: line.split(" & ")[2]
+        for line in live["live_slices"].splitlines()
+        if " & " in line
+    }
+    requests = sum(
+        int(line.split(" & ")[2])
+        for line in rendered["latency"].splitlines()
+        if " & " in line
+    )
+    return {"release_headlines": (
+        f"Across the three higher empirical caps, Fused gained about {min(gaps):.0f} to {max(gaps):.0f} recall points "
+        "over the panel-specific ProtectAI controls on intact and split retrieval and static HTML. "
+        f"Frozen direct and split-retrieval FPRs were {fixed['Direct']:.3f}\\% and {fixed['Split']:.3f}\\%. "
+        f"Fused blocking reduced single-turn ASR from {raw[2].split()[0]}\\% to {fused[2].split()[0]}\\% "
+        f"with {fused[4].split()[0]}\\% observed benign utility. Subtle QA overrides fell from "
+        f"{subtle['No middleware']} to {subtle['Fused block']}. The concurrent service completed "
+        f"{requests} timed requests without error."
+    )}
+
+
 def check_v3(data):
     from collections import Counter
 
@@ -562,13 +650,30 @@ def check_v3(data):
         (HERE / ("PromptShieldX_v3_" + n + ".tex")).read_text(encoding="utf8")
         for n in ("8page", "supplement")
     ]
-    combined = main + "\n" + supp
+    bibliography = re.search(
+        r"(?ms)^\\begin\{thebibliography\}\{99\}\n.*?^\\end\{thebibliography\}\n",
+        main,
+    )
+    bibliography_sha256 = "74de5f0fb0d00778695129186d54a11c304bbe335f52190e48cb96b743e2cb76"
+    if not bibliography or sha256(bibliography[0].encode()).hexdigest() != bibliography_sha256:
+        raise ValueError("Verified bibliography changed")
+    keys = set(re.findall(r"\\bibitem\{([^}]+)\}", bibliography[0]))
+    if len(keys) != 19 or keys != {
+        key
+        for group in re.findall(r"\\cite\{([^}]+)\}", main)
+        for key in group.split(",")
+    }:
+        raise ValueError("Missing or uncited reference")
+    combined = main.replace(bibliography[0], "") + "\n" + supp
     from live_evidence import live_blocks
 
     live = live_blocks()
     tables_expected = tables(data)
+    release = release_blocks(tables_expected, live)
+    check_html_readers()
+    check_readme(tables_expected, live)
     count = 0
-    for name, value in {**tables_expected, **diagnostic_blocks(), **live}.items():
+    for name, value in {**tables_expected, **diagnostic_blocks(), **live, **release}.items():
         pattern = rf"(?ms)^% begin {name}\n(.*?)\n% end {name}$"
         if re.findall(pattern, combined) != [value]:
             raise ValueError("Mismatch: " + name)
@@ -585,22 +690,20 @@ def check_v3(data):
         )
 
     allowed = metadata(original) + metadata(original.split(r"\title{")[0])
-    extra_refs = [
-        "\\bibitem{np} X. Tong, Y. Feng, and J. J. Li, “Neyman--Pearson classification algorithms and NP receiver operating characteristics,” \\emph{Sci. Adv.}, 2018, doi: 10.1126/sciadv.aao1659.",
-        "\\bibitem{pa} Protect AI, “DeBERTa-v3-base prompt injection v2,” model card, \\url{https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2}.",
-    ]
-    allowed.update(extra_refs)
+    allowed = Counter({line: count for line, count in allowed.items()
+                       if not line.startswith((r"\bibitem", r"\begin{thebibliography}"))})
     allowed.update(
         [r"\centering\includegraphics[width=.81\textwidth]{concurrency.pdf}"]
     )
     if metadata(combined) != allowed:
         raise ValueError((metadata(combined) - allowed, allowed - metadata(combined)))
     # Same prose and identifier verifier, preserving moved lines in their new order.
-    total = audit_text(data, combined, count, check_meta=False)
+    total = audit_text(data, combined, count, check_meta=False, release=True)
     added = sum(len(numbers(v)) for v in live.values())
-    if total - added != 1396:
+    release_added = sum(len(numbers(v)) for v in release.values()) + 1  # Full threshold in supplement.
+    if total - added - release_added != 1396:
         raise ValueError("Earlier v3 evidence coverage changed")
-    print(f"Verified 1396 earlier plus {added} live evidence tokens.")
+    print(f"Verified 1396 earlier, {added} live and {release_added} release evidence tokens.")
 
 
 if __name__ == "__main__":

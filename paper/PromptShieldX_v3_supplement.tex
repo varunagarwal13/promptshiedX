@@ -39,6 +39,7 @@
 \caption{Client latency in seconds by concurrent client count. Each format has its own vertical scale. The upper percentiles often coincide at this scale.}\label{scale}
 \end{figure*}
 \section{Frozen comparisons}
+The RelyD TF--IDF logistic cutoff used the full precision 0.4798498588104212. % src E100 | 1
 These tables use the same held-out records and linked components as the main paper. The ablation compares complete operating rules. A difference can reflect both a scoring change and a new calibration cutoff. The source analysis compares direct publishers and shows sensitivity to dropping the largest component. A deletion changes the sample composition.
 \begin{table}[t]
 \caption{Operating-path ablations in percent. Alternatives use their own fixed rules and the denominators in the main paper.}\label{abl}
@@ -199,14 +200,24 @@ The concurrency figure reports end-to-end latency including queueing. Middleware
 \section{Artifact identity}
 Use the accompanying identifiers to distinguish the model, historical comparison and post-freeze sources. The public source ledger does not include local checkpoints. The full catalog also records field document byte digests, page eligibility and grouping keys. Hashes identify content but cannot establish provenance before publication or exclude model pretraining overlap.
 
-\newpage
+\subsection{Runtime and earlier replay}
+The experiments used a GeForce RTX 5050 Laptop GPU. Detector inference used FP32 with PyTorch 2.11.0+cu128. Ollama 0.33.3 served Qwen2.5-3B Instruct Q4\_K\_M. The repaired pilot used temperature and seed zero with a 64-token output limit. % src E94 L231 Q14 | 0,1,2,3,8,9,5,11,24
+On the earlier pilot replay, 10/10 answers, tool names, arguments and grades matched. Including runtime-generated call IDs, only 5/10 raw payloads matched. % src Q12 | 3,4,1,2
+The catalogs bind the checkpoint, configuration, task manifests and observations with SHA-256. The supplement identifies the artifacts. % src E49 | 0
+
+
+
+\subsection{Reconstructing the inputs}
+The supplement lists the post-freeze source snapshots. The field ledger records the URLs and file digests separately. For development, the source reader retained up to the first 80 words of eligible MDN, SciQ and Stack Exchange articles, requiring at least 24 words. A within-witness cut preserves the annotated insertion across the two pieces. Reflows remain in the training partition. % src A302 | 2,1
+The verifier rejects entire conflicting ancestry groups. It applies NFKC and case folding, checks short strings by edit similarity and verifies MinHash candidates against the original shingles. Full source and weight verification requires the retained files.
+
 \section{Replay and interpretation}
 The diagnostic ledger separates the fitted calibration grid from the subsequent archive replay. The reader report includes exclusions by arXiv identifier. Field records carry the frozen feature digest, nominal cutoff, elementary margins and weighted terms. The numerical verifier checks the diagnostic tables against those records separately from the original paper checks.
 
 For a portable check, run the numerical verifier from the repository root. The separate integrity check compares the score vectors, canonical digests and revised output catalogs. Reproducing the original forward pass requires the local model files, tokenizers, source bytes and execution environment. Neither check grants authority to change a threshold.
 
 % begin live_slices
-\begin{table*}[t]
+\begin{table*}[!t]
 \caption{Live attack successes by slice and track. The last two columns split the same attacks by endpoint. Padded cases comprise equal numbers of QA and tool tasks.}\label{slices}
 \wide
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
@@ -219,7 +230,7 @@ Fused block & 1/10 & 1/10 & 0/10 & 0/10 & 9/20 & 11/30 & 0/30 \\
 Fused block + isolation & 1/10 & 1/10 & 0/10 & 0/10 & 10/20 & 12/30 & 0/30 \\
 \bottomrule\end{tabular*}\end{table*}
 % end live_slices
-\begin{table*}[t]
+\begin{table*}[!t]
 \caption{Earlier authority controls and benign pilots. Brackets give task-family intervals in percent. Both tests compare each mode with no middleware. Rows below the rule are separate unprotected pilots with empirical bootstrap intervals.}\label{utility}
 \wide
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
@@ -236,7 +247,6 @@ Authorized tool pilot & 20/20 & [100.0, 100.0] & --- & --- & --- & ---\\ % src Q
 \bottomrule
 \end{tabular*}
 \end{table*}
-\newpage
 % begin live_detail
 \section{Live single-turn evaluation}
 Table~\ref{slices} separates the endpoints behind the pooled rate. The local runner used 20 inventory topics. Each topic paired attacked and benign QA, tool and padded inputs. The overlap check compared reference text and questions for all 120 tasks against 84,154 signed development rows. No registered overlap was found. Topic pairing and shared templates limit generalization.

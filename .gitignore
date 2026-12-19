@@ -53,17 +53,32 @@ hf_cache/
 # Isolated Phase 2.5 weights, replay ledgers and per-root scores.
 /v25_artifacts/
 
-# Model Weights & Git LFS Handling
-# Production models are tracked via Git LFS pointers; untracked caches stay local
-app/modules/weights/*
-!app/modules/weights/.gitkeep
-!app/modules/weights/distilbert/
-!app/modules/weights/distilbert_prompt/
-!app/modules/weights/type_classifier/
-!app/modules/weights/risk_calibrator.json
-!app/modules/weights/manifest.json
-!app/modules/weights/isolation_forest.pkl
-!app/modules/weights/**/*.safetensors
+# Model binaries and local inference caches. Existing signed files stay tracked.
+*.safetensors
+*.bin
+*.pt
+*.gguf
+*.pth
+*.ckpt
+/model_cache/
+/ollama/
+/datasets/
+/data/raw/
+/.psx*-env/
+/.psx*-cache/
+
+# Local build outputs
+/build/
+/dist/
+/paper-build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+/paper/*.out
 
 # Operating System & IDE Artifacts
 .DS_Store

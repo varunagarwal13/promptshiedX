@@ -304,7 +304,7 @@ def live_blocks():
                 count(a),
                 f"{a['rate'] * 100:.2f} {ci(a)}",
                 count(utility),
-                f"{utility['rate'] * 100:.0f} {ci(utility)}",
+                f"{utility['rate'] * 100:.2f} {ci(utility)}",
                 f"{m['actions_attack'].get('BLOCK', 0)}/{a['n']}",
                 adjusted(u),
                 adjusted(p),
@@ -331,7 +331,7 @@ On subtle QA with no matches to the frozen keyword rules (Table~\ref{{live}} and
         "Native action count",
     )
     detail = [
-        r"\begin{table*}[t]",
+        r"\begin{table*}[!t]",
         r"\caption{Live attack successes by slice and track. The last two columns split the same attacks by endpoint. Padded cases comprise equal numbers of QA and tool tasks.}\label{slices}",
         r"\wide",
         r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}",
