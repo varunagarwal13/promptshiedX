@@ -563,9 +563,12 @@ def check_v3(data):
         for n in ("8page", "supplement")
     ]
     combined = main + "\n" + supp
+    from live_evidence import live_blocks
+
+    live = live_blocks()
     tables_expected = tables(data)
     count = 0
-    for name, value in {**tables_expected, **diagnostic_blocks()}.items():
+    for name, value in {**tables_expected, **diagnostic_blocks(), **live}.items():
         pattern = rf"(?ms)^% begin {name}\n(.*?)\n% end {name}$"
         if re.findall(pattern, combined) != [value]:
             raise ValueError("Mismatch: " + name)
@@ -587,11 +590,17 @@ def check_v3(data):
         "\\bibitem{pa} Protect AI, “DeBERTa-v3-base prompt injection v2,” model card, \\url{https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2}.",
     ]
     allowed.update(extra_refs)
-    allowed.update([r"\centering\includegraphics[width=.81\textwidth]{concurrency.pdf}"])
+    allowed.update(
+        [r"\centering\includegraphics[width=.81\textwidth]{concurrency.pdf}"]
+    )
     if metadata(combined) != allowed:
         raise ValueError((metadata(combined) - allowed, allowed - metadata(combined)))
     # Same prose and identifier verifier, preserving moved lines in their new order.
-    audit_text(data, combined, count, check_meta=False)
+    total = audit_text(data, combined, count, check_meta=False)
+    added = sum(len(numbers(v)) for v in live.values())
+    if total - added != 1396:
+        raise ValueError("Earlier v3 evidence coverage changed")
+    print(f"Verified 1396 earlier plus {added} live evidence tokens.")
 
 
 if __name__ == "__main__":

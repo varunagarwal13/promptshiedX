@@ -10,3 +10,7 @@ psx25/** text eol=lf
 configs/v25/** text eol=lf
 reports/v25/** text eol=lf
 tests/v25/** text eol=lf
+
+# Preserve original local E2E archive bytes.
+results/v45_e2e/** -text whitespace=cr-at-eol
+scripts/run_local_e2e_asr.py -text whitespace=cr-at-eol

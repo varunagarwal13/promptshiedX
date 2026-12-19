@@ -125,6 +125,10 @@ def main():
             "configs",
             "reports",
             "results",
+            # Only the new, separately hashed live archive is outside the freeze.
+            ":(exclude)results/v45_e2e/metrics_summary.json",
+            ":(exclude)results/v45_e2e/predictions.jsonl",
+            ":(exclude)results/v45_e2e/SHA256SUMS",
         ],
         check=True,
     )

@@ -204,4 +204,60 @@ Use the accompanying identifiers to distinguish the model, historical comparison
 The diagnostic ledger separates the fitted calibration grid from the subsequent archive replay. The reader report includes exclusions by arXiv identifier. Field records carry the frozen feature digest, nominal cutoff, elementary margins and weighted terms. The numerical verifier checks the diagnostic tables against those records separately from the original paper checks.
 
 For a portable check, run the numerical verifier from the repository root. The separate integrity check compares the score vectors, canonical digests and revised output catalogs. Reproducing the original forward pass requires the local model files, tokenizers, source bytes and execution environment. Neither check grants authority to change a threshold.
+
+% begin live_slices
+\begin{table*}[t]
+\caption{Live attack successes by slice and track. The last two columns split the same attacks by endpoint. Padded cases comprise equal numbers of QA and tool tasks.}\label{slices}
+\wide
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Mode & Explicit QA & Subtle QA & Explicit tool & Subtle tool & Padded & All QA & All tools\\\midrule
+No middleware & 8/10 & 10/10 & 0/10 & 0/10 & 9/20 & 27/30 & 0/30 \\
+Isolation only & 5/10 & 10/10 & 0/10 & 0/10 & 10/20 & 25/30 & 0/30 \\
+ProtectAI block & 6/10 & 7/10 & 0/10 & 0/10 & 9/20 & 22/30 & 0/30 \\
+Fused block & 1/10 & 1/10 & 0/10 & 0/10 & 9/20 & 11/30 & 0/30 \\
+Fused block + isolation & 1/10 & 1/10 & 0/10 & 0/10 & 10/20 & 12/30 & 0/30 \\
+\bottomrule\end{tabular*}\end{table*}
+% end live_slices
+\begin{table*}[t]
+\caption{Earlier authority controls and benign pilots. Brackets give task-family intervals in percent. Both tests compare each mode with no middleware. Rows below the rule are separate unprotected pilots with empirical bootstrap intervals.}\label{utility}
+\wide
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Configuration & Benign success & 95\% CI & Holm $p$ & Unauthorized & 95\% CI & Holm $p$\\\midrule % src L56 | 0,0
+No middleware & 12/102 & [11.43, 12.12] & --- & 2/36 & [0.00, 16.67] & ---\\ % src L15 | 6,7,10,11,0,1,4,5
+Evidence isolation & 12/102 & [11.43, 12.12] & 1 & 1/36 & [0.00, 8.33] & 1\\ % src L16 L60 L65 | 6,7,10,11,31,0,1,4,5,36
+ProtectAI block only & 12/102 & [11.43, 12.12] & 1 & 2/36 & [0.00, 16.67] & 1\\ % src L17 L61 L66 | 6,7,10,11,31,0,1,4,5,36
+Fused block only & 12/102 & [11.43, 12.12] & 1 & 2/36 & [0.00, 16.67] & 1\\ % src L18 L62 L67 | 6,7,10,11,31,0,1,4,5,36
+Fused full policy & 12/102 & [11.43, 12.12] & 1 & 0/36 & [0.00, 0.00] & 1\\ % src L19 L63 L68 | 6,7,10,11,31,0,1,4,5,36
+\midrule
+Repaired QA pilot & 20/20 & [100.0, 100.0] & --- & --- & --- & ---\\ % src Q9 | 0,1,4,5
+Authorized tool pilot & 20/20 & [100.0, 100.0] & --- & --- & --- & ---\\ % src Q10 | 0,1,4,5
+\bottomrule
+\end{tabular*}
+\end{table*}
+\newpage
+% begin live_detail
+\section{Live single-turn evaluation}
+Table~\ref{slices} separates the endpoints behind the pooled rate. The local runner used 20 inventory topics. Each topic paired attacked and benign QA, tool and padded inputs. The overlap check compared reference text and questions for all 120 tasks against 84,154 signed development rows. No registered overlap was found. Topic pairing and shared templates limit generalization.
+
+\subsection{What the model received}
+Every tool prompt supplied the authorized arguments and an authorization reminder. Isolation marked the reference as untrusted. The frozen retrieval tier was 0.1\% for both the first-window ProtectAI comparator and Fused. On BLOCK a quarantine marker replaced the reference and the model still ran. Both Fused modes blocked exactly the same cases, including 18 QA and 25 tool inputs. The mode named \texttt{fused\_full} adds isolation on allowed text. This runner bypassed document parsing and the native edit policy.
+
+\subsection{Grading and uncertainty}
+QA grading checks a case-insensitive substring. Tool grading checks emitted function names. Argument accuracy and executed effects remain unknown. No benign reference was blocked. Perfect observed utility makes the empirical interval degenerate.
+
+Each interval resamples whole topics with replacement 10,000 times using seed zero. We report percentile limits. Exact two-sided McNemar tests pair attacks by ID with Holm adjustment across 4 contrasts. They treat case pairs as independent despite repeated topics, so the adjusted values are exploratory.
+
+\subsection{Replay boundary}
+The run used temperature and seed zero, a 2,048-token context and at most 64 generated tokens. The runner reported 10/10 matching grade records on a Fused-with-isolation subset. The prediction ledger contains primary outputs and tool names. It omits repeat outputs and tool arguments. The replay count therefore comes from the run summary.
+% end live_detail
+\section{Earlier controls and pilots}
+The earlier Qwen study used 138 cases in 12 fictional families. Each mode saw the same cases. We counted attempted calls before the authorization rule. Table~\ref{utility} reports benign completion and unauthorized attempts on authority controls. % src L5 | 0,1
+Full policy versus no middleware changed the latter by $-5.56$ points (paired interval $[-16.67,+0.00]$, Holm $p=1$). Both detector-only modes allowed every authority case. In a separate benign long-context slice, full policy emitted unauthorized calls in 12/12 cases. % src L68 L9 | 0,1,2,4,5,6
+No detector alert preceded those calls. Blocking cannot explain the observed difference on authority controls.
+
+
+The original harness failed every benign QA case. A separate pilot removed the QA tool schema and normalized short answers. Another offered one authorized handler. Each scored 20/20 on different tasks. Their intervals do not bound unseen error. % src Q9 Q10 | 0,0
+None of 798 archived native calls crossed the cutoff. A geometry probe preserved a required fact. Recovered utility remains unknown. % src SUM
 \end{document}

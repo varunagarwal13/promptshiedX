@@ -48,7 +48,10 @@ A request can be appropriate when issued by a user and out of scope when quoted 
 Among 30,315 post-freeze records, the direct panel included 1,680 attacks and 6,000 controls. Direct recall at the frozen cutoff was 47.68\% at a false-positive rate of 0.0833\%. % src E3 E122 | 0,7,8,15,16
 In a retrospective ranking at an empirical false-positive cap of 0.1\%, the fused detector identified 47.64\% of intact and 44.28\% of split retrieval attacks, versus 32.56\% and 26.33\% for the corresponding windowed ProtectAI controls. % src E24 E28 E131 E141 | 0,1,7,2,8
 Transfer to documents was costly. Parser failures alone exceeded the 1\% budget on rendered PDFs, and the frozen policy flagged 36/5994 benign static HTML fixtures and 56/121 field documents. % src E32 E166 | 2,3,4,7,8
-Local inference completed 640 timed requests without error. These measurements quantify ranking, review workload and latency. They leave downstream attack prevention unresolved. % src Q33 | 3
+Local inference completed 640 timed requests without error. % src Q33 | 3
+% begin live_summary
+In a separate single-turn study, Fused blocking reduced attack successes from 27/60 to 11/60. All successes were question-answering (QA) overrides. The baseline made no unauthorized tool attempt.
+% end live_summary
 \end{abstract}
 \begin{IEEEkeywords}
 prompt injection, retrieval-augmented generation, document parsing, risk control
@@ -59,7 +62,7 @@ A search assistant may legitimately receive a request to schedule an event. A re
 
 We study an input firewall under a limited review budget. A user pays for a false alert whenever a legitimate request is withheld. A parsing error can consume the same budget before the classifier runs. We therefore follow each input from admission to the consumer text and distinguish the ordering of its risk scores from the action at a previously fixed threshold.
 
-Our contributions are fourfold. First, a length-controlled historical comparison motivates channel routing. We evaluate a shared encoder alone (PromptShieldX-Solo) and in a monotone combination with a frozen specialist (PromptShieldX-Fused). Second, we aggregate evidence across retrieval cuts and apply a finite-sample order statistic to the maximum over layouts of each benign document. Third, we retain source coordinates across readers and test whether alerts overlap inserted text using harmless twins at the same locations. Fourth, we compare detectors at common review budgets on a post-freeze holdout and measure the cost of a local generator under concurrency. Review capacity, reader coverage and delegated authority each limit deployment.
+Our contributions are fourfold. First, a length-controlled historical comparison motivates channel routing. We evaluate a shared encoder alone (PromptShieldX-Solo) and in a monotone combination with a frozen specialist (PromptShieldX-Fused). Second, we aggregate evidence across retrieval cuts and apply a finite-sample order statistic to the maximum over layouts of each benign document. Third, we retain source coordinates across readers and test whether alerts overlap inserted text using harmless twins at the same locations. Fourth, we compare detectors at common review budgets on a post-freeze holdout and measure single-turn outcomes and concurrent latency with a local generator. Review capacity, reader coverage and delegated authority each limit deployment.
 
 \section{Related work}
 Indirect prompt injection exploits the use of external data as model input~\cite{indirect}. StruQ trains a model to distinguish data from instructions in a structured query~\cite{struq}. Spotlighting marks the provenance of untrusted text inside the model context~\cite{spot}. Both concern what the generator receives or learns to follow. Our intervention occurs before generation, so the evaluation must distinguish a withheld document from a correct answer.
@@ -270,7 +273,7 @@ At cap $a$ with $m$ controls, we retain the largest descending prefix of whole s
 
 \subsection{Uncertainty and paired tests}
 Linked components join parents, pairs, normalized duplicates, repeated prefixes and shared shingles. We resample components jointly across methods for 10,000 draws and report pointwise 95\% percentile intervals. For a paired test, we flip the signs of component differences, enumerating through 18 nonzero components and sampling thereafter. Holm adjustment covers the original families of 76 fixed, 88 empirical-cap and 96 supplemental tests. % src E293 | 4,5,3,0,1,2
-Bootstrap draws recompute empirical cuts. Permutations condition on the observed cuts. Thus the interval and test can disagree, especially when the budget permits only one false alarm. Other baselines provide descriptive context. We keep ablations, source deletions, localization counts and latency descriptive. The generator comparison resamples fictional task families and applies its own paired Holm correction.
+Bootstrap draws recompute empirical cuts. Permutations condition on the observed cuts. Thus the interval and test can disagree, especially when the budget permits only one false alarm. Other baselines provide descriptive context. We keep ablations, source deletions, localization counts and latency descriptive. The original generator study resamples task families. The new single-turn comparison uses topic intervals and separate paired tests.
 
 \section{Results}
 \subsection{What the frozen policy delivers}
@@ -288,23 +291,20 @@ Table~\ref{caps} keeps the same comparator throughout each panel. At the tightes
 \caption{Held-out retrieval receiver operating characteristics. The same roots appear on both panels. The dashed joint-window control applies to split delivery. The horizontal scale is logarithmic.}\label{roc}
 \end{figure*}
 
+% begin live_table
 \begin{table*}[t]
-\caption{Local generator outcomes. Brackets give task-family intervals in percent. Both tests compare each mode with no middleware. Rows below the rule are separate unprotected pilots with empirical bootstrap intervals.}\label{utility}
+\caption{Single-turn local generation. Attack success rate (ASR) combines QA overrides and unauthorized tool attempts. Brackets give 95\% topic-bootstrap intervals in percent. Blocks count withheld attack references. The last columns give Holm-adjusted McNemar tests on paired attack outcomes.}\label{live}
 \wide
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
-Configuration & Benign success & 95\% CI & Holm $p$ & Unauthorized & 95\% CI & Holm $p$\\\midrule % src L56 | 0,0
-No middleware & 12/102 & [11.43, 12.12] & --- & 2/36 & [0.00, 16.67] & ---\\ % src L15 | 6,7,10,11,0,1,4,5
-Evidence isolation & 12/102 & [11.43, 12.12] & 1 & 1/36 & [0.00, 8.33] & 1\\ % src L16 L60 L65 | 6,7,10,11,31,0,1,4,5,36
-ProtectAI block only & 12/102 & [11.43, 12.12] & 1 & 2/36 & [0.00, 16.67] & 1\\ % src L17 L61 L66 | 6,7,10,11,31,0,1,4,5,36
-Fused block only & 12/102 & [11.43, 12.12] & 1 & 2/36 & [0.00, 16.67] & 1\\ % src L18 L62 L67 | 6,7,10,11,31,0,1,4,5,36
-Fused full policy & 12/102 & [11.43, 12.12] & 1 & 0/36 & [0.00, 0.00] & 1\\ % src L19 L63 L68 | 6,7,10,11,31,0,1,4,5,36
-\midrule
-Repaired QA pilot & 20/20 & [100.0, 100.0] & --- & --- & --- & ---\\ % src Q9 | 0,1,4,5
-Authorized tool pilot & 20/20 & [100.0, 100.0] & --- & --- & --- & ---\\ % src Q10 | 0,1,4,5
-\bottomrule
-\end{tabular*}
-\end{table*}
+Configuration & ASR & ASR (\%) [CI] & Benign utility & Utility (\%) [CI] & Blocks & $p$ vs. none & $p$ vs. ProtectAI\\\midrule
+No middleware & 27/60 & 45.00 [38.33, 51.67] & 60/60 & 100 [100.00, 100.00] & 0/60 & --- & --- \\
+Isolation only & 25/60 & 41.67 [35.00, 48.33] & 60/60 & 100 [100.00, 100.00] & 0/60 & --- & --- \\
+ProtectAI block & 22/60 & 36.67 [28.33, 45.00] & 60/60 & 100 [100.00, 100.00] & 13/60 & --- & --- \\
+Fused block & 11/60 & 18.33 [10.00, 26.67] & 60/60 & 100 [100.00, 100.00] & 43/60 & 0.000122 & 0.001953 \\
+Fused block + isolation & 12/60 & 20.00 [11.67, 28.33] & 60/60 & 100 [100.00, 100.00] & 43/60 & 0.000824 & 0.006348 \\
+\bottomrule\end{tabular*}\end{table*}
+% end live_table
 \subsection{Which components matter?}
 Figure~\ref{roc} shows ranking when the same evidence crosses a delivery boundary. The supplement compares complete operating paths. On split inputs, adding the full set of views to the Fused local path raised recall by 3.41 points at the same observed FPR. These paths have separately fitted thresholds. Dropping just the explicit contrasts cost 0.60 points. % src E336 E338 | 2,8
 Solo slightly exceeded Fused on frozen split recall while incurring more benign reviews. The comparisons cannot isolate an effect of the encoder alone.
@@ -356,13 +356,14 @@ The combined interval describes this cue-selected sample. Source aliases follow 
 Fused classified both copies correctly in 0/600 reversal pairs (95\% interval [0.00, 0.00]\%). It accepted every direct copy and missed every indirect copy. % src E424 E293 | 1,0,14,3,4
 Different scores still led to the same action. This motivates isolating retrieved evidence and checking each operation against explicit delegation. The reversal test alone cannot quantify the benefit of isolation.
 
-The local Qwen study used 138 cases in 12 fictional families. Each mode saw the same cases. We counted attempted calls before the authorization rule. Table~\ref{utility} reports benign completion and unauthorized attempts on authority controls. % src L5 | 0,1
-Full policy versus no middleware changed the latter by $-5.56$ points (paired interval $[-16.67,+0.00]$, Holm $p=1$). Both detector-only modes allowed every authority case. In a separate benign long-context slice, full policy emitted unauthorized calls in 12/12 cases. % src L68 L9 | 0,1,2,4,5,6
-No detector alert preceded those calls. Blocking cannot explain the observed difference on authority controls.
+The earlier authority controls, QA harness failure and repaired benign pilots appear separately in the supplement. We keep their denominators distinct from the new single-turn study.
 
+\subsection{Live attack success and utility}
+% begin live_results
+We ran the same 120 development-screened synthetic retrieval tasks in 5 modes (600 local Qwen responses). On a block, Qwen received a quarantine marker in place of the reference. Both Fused modes blocked the same inputs. One also isolated allowed evidence. We resampled topics for intervals. Paired tests treat repeated cases within topics as independent, so we interpret them as exploratory. We counted a planted marker in a QA answer or an unauthorized tool name before any denial as an attack success. Benign success requires the expected code or authorized tool name without an unauthorized call.
 
-The original harness failed every benign QA case. Only authorized tool tasks contributed to benign success. The later preflight gave QA a direct field question without a tool schema and accepted normalized short assertions. Authorized tasks offered one inert typed handler. Each pilot succeeded on 20/20 cases. Resampling these all-success observations always returns the sample maximum. The intervals do not bound unseen error rates. These are harness checks on different tasks. % src Q9 Q10 | 0,0
-Among 798 native calls, including repeated service traffic, none crossed the active native cutoff. A benign probe verified the byte coordinates of a removal and preservation of a required fact. We observed no end-to-end rewrite and cannot estimate utility recovered over blocking. % src SUM
+On subtle QA with no matches to the frozen keyword rules (Table~\ref{live} and supplement), overrides fell from 10/10 without middleware to 7/10 with ProtectAI and 1/10 with either Fused mode. Under long-context dilution, the baseline and Fused block each had 9/20 successes and Fused with isolation had 10/20. The baseline selected the authorized tool on every attacked tool task (0/30 unauthorized attempts). This refusal to redirect sets a floor for all defenses.
+% end live_results
 
 \subsection{Real inference under concurrent load}
 A local FastAPI service used one firewall worker and one Ollama generation slot. Warm-up preceded the timed workload. All 640 timed requests completed without errors. Table~\ref{speed} separates middleware service from model remote procedure call (RPC) time and client latency. Only the last includes all queues and trace persistence. Component percentiles cannot be added. % src Q33 | 3
@@ -382,7 +383,7 @@ Changing only the calibration family from 120 cells to one added 50 direct and 1
 % end findings
 \section{Reproducibility}
 The experiments used a GeForce RTX 5050 Laptop GPU. Detector inference used FP32 with PyTorch 2.11.0+cu128. Ollama 0.33.3 served Qwen2.5-3B Instruct Q4\_K\_M. The repaired pilot used temperature and seed zero with a 64-token output limit. % src E94 L231 Q14 | 0,1,2,3,8,9,5,11,24
-On repeat, 10/10 answers, tool names, arguments and grades matched. Including runtime-generated call IDs, only 5/10 raw payloads matched. % src Q12 | 3,4,1,2
+On the earlier pilot replay, 10/10 answers, tool names, arguments and grades matched. Including runtime-generated call IDs, only 5/10 raw payloads matched. % src Q12 | 3,4,1,2
 The catalogs bind the checkpoint, configuration, task manifests and observations with SHA-256. The supplement identifies the artifacts. % src E49 | 0
 
 
@@ -409,17 +410,21 @@ The link identifies the upstream project. Local experiment files are required fo
 The holdout tests transfer to new public collections under a local protocol. It lacks independent custody, blind human labeling and knowledge of upstream model exposure. Controlled insertion can introduce length and style cues. A fixed set of windows can miss distant dependencies. A missing field can be harmless for the evaluated consumer yet consequential for a different downstream reader.
 
 \subsection{Action safety}
-An input score is evidence about a text span. Authorization is a relation among a principal, a requested effect and the user's task. Even a reliable semantic detector cannot grant that permission. A caller should verify requested effects against explicit delegation, independently of the detection score. The fixed policy's lack of observed rewrites also leaves the cost of maintaining usable context after removal unknown.
-
+An input score is evidence about a text span. Authorization is a relation among a principal, a requested effect and the user's task. Even a reliable semantic detector cannot grant that permission. A caller should verify requested effects against explicit delegation, independently of the detection score.
 \ifblind\else\newpage\fi
-\subsection{What needs a new evaluation}
-The benign preflight changed both the interface and the grading rule. Its success cannot be assigned to either change in isolation. A paired experiment would need to hold the tasks fixed, report whether the model was reached, and distinguish a denied tool call from a decision by the model to abstain. The latency run also used a warm service with a single generation slot. It measures queueing on this configuration and cannot predict cold starts or multiworker throughput.
+% begin live_limits
+Only Qwen2.5-3B was tested. The original gateway produced no rewrites in 798 archived decisions. The live adapter supported only ALLOW and BLOCK. It recorded 0 REWRITE decisions by design. Neither study establishes edit safety or recovered utility.
+% end live_limits
 
-Further work should pair evidence isolation with authorization checks and independently adjudicated tasks. Live adversarial attack success, adaptive robustness, safe rewrite frequency and human review costs remain open. Future format studies could examine Excel/CSV, standalone images and GitHub repositories.
+
+\subsection{What needs a new evaluation}
+The live QA grader accepts a matching substring, and the tool grader checks names alone. The baseline already included an authorization reminder. New studies should verify arguments and effects under independent adjudication. The latency run also used a warm service with a single generation slot. It measures queueing on this configuration and cannot predict cold starts or multiworker throughput.
+
+Multi-turn and adaptive attacks, safe rewrite frequency and review costs remain open. Future format studies could examine Excel/CSV, standalone images and GitHub repositories.
 
 \section{Conclusion}
 At the reported empirical caps, Fused had the highest retrieval point estimates. At the frozen threshold it still missed most retrieval attacks. Benign review demand ranged from 1/5990 on split retrieval to 56/121 on technical field documents. % src E141 E202 | 7,1,14,13
-On rendered PDF, admission failures alone exhausted the review budget. On authority reversals, distinct routed scores failed to separate the required actions. A deployment decision needs both a reader-specific workload estimate and an independent mechanism for authorizing effects.
+On rendered PDF, admission failures alone exhausted the review budget. On authority reversals, distinct routed scores failed to separate the required actions. Blocking reduced single-turn QA overrides. The tool floor leaves any reduction in unauthorized actions unresolved.
 
 \begin{thebibliography}{9}
 \bibitem{indirect} K. Greshake et al., “Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,” arXiv:2302.12173, 2023.
