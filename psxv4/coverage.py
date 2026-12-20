@@ -56,13 +56,20 @@ def write_record(name, value):
             f.write(raw)
     elif p.read_bytes() != raw:
         raise ValueError("Cohort coverage replay changed")
-    print(value, sha(raw), flush=True)
+    print(name, sha(raw), flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--receipts-only", action="store_true")
-    if parser.parse_args().receipts_only:
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--receipts-only", action="store_true")
+    group.add_argument("--admit-fresh", action="store_true")
+    args = parser.parse_args()
+    if args.admit_fresh:
+        from .admission import run
+
+        run()
+    elif args.receipts_only:
         prior_overlap_receipt()
     else:
         census()

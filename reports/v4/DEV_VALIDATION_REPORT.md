@@ -104,3 +104,60 @@ python -B -m psxv4.verify
 ```
 
 The ablation and calibration outputs replayed byte-for-byte. The checksum catalog covers the experimental source, registration, report and development outputs. The gate does not authorize a release model, held-out evaluation or live LLM run.
+
+## Round 2 continuation
+
+**Gate decision NO_FREEZE.** The archived Fused detector remains the reference. No v4 deployment thresholds were fitted. The [round-two registration](../../psxv4/ROUND2.md) fixes the model families and gates before evaluation.
+
+### Ranking and head adaptation
+
+The rows use signed development validation and caps 0.1%, 0.5% and 1.0% in order. The [ranking ledger](../../results/v4_dev/round2_tail.json) also provides Solo, intact RAG, PDF and HTML results. The anchoring penalty retains variable learned coordinates while dropping legacy constant parser terms. The root-weighted tail objective emphasizes large benign losses. None of the four learned Fused maps passed the joint ranking and long-input gate.
+
+| Fused scorer | Direct recall | Split recall | Long split false alerts |
+| --- | --- | --- | --- |
+| archive | 91.51% / 94.14% / 94.38% | 94.50% / 95.57% / 95.81% | 1 / 10 / 23 |
+| tail/fused | 87.32% / 94.14% / 94.26% | 94.14% / 95.45% / 95.69% | 3 / 12 / 24 |
+| tail_peak/fused | 84.69% / 93.54% / 94.26% | 95.22% / 95.22% / 95.93% | 4 / 15 / 30 |
+| anchored/fused | 91.27% / 94.14% / 94.38% | 94.74% / 95.45% / 95.57% | 1 / 11 / 24 |
+| anchored_peak/fused | 90.91% / 94.14% / 94.26% | 94.98% / 95.33% / 95.45% | 3 / 12 / 28 |
+
+The RTX 5050 run adapted two direct heads over frozen ModernBERT representations for 300 updates each. The designated signed folds supplied 3,899 Train roots (1,851 positives), 1,701 Mining rows to fit the nonnegative blend, and 5,802 validation rows. Gradient updates applied only to the new head. The first run used 822.0 MiB peak PyTorch reserved VRAM and took 108.5 seconds including feature extraction, training and assessment.
+
+| Head objective | ModernBERT head recall | Mining-blended recall | Extra long-direct alerts |
+| --- | --- | --- | --- |
+| ridge | 59.33% / 69.38% / 73.09% | 91.51% / 94.14% / 94.38% | 0 / 0 / 0 |
+| tail | 59.33% / 69.38% / 73.09% | 91.51% / 94.14% / 94.38% | 0 / 0 / 0 |
+
+Both Mining blends assigned the new head zero coefficient. They reproduce the archived ranking with no strict gain.
+
+### Fresh cohort admission and component results
+
+The initial cohort had 71 roots. The development-index rejection count was 1. The checksum-bound v3 staging superset added 0 exclusions. The scanner admitted 70 roots (24 authority and 46 technical prose). Both joins reported zero retained registered intersections. Checks covered exact text, normalized forms, eight-word shingles, near duplicates, short edits, ancestry, native hashes and source families. The rows all belong to a single development-validation role. The read-only staging index included 30,384 staged rows. No holdout prediction ledger was opened.
+
+| Check | Archived path | Round 2 comparison |
+| --- | --- | --- |
+| Both actions correct on same-text authority pairs | 0/24 scorer decisions | 24/24 authorization decisions |
+| Empty OCR refusal on synthetic scans | 0/31 | 0/31 |
+| Any parser failure on scans | 0/31 | 0/31 |
+| Exact normalized OCR text with successful parse | 7/31 | 7/31 |
+| Technical prose false alerts | 0/46 archived cutoff | 0/46 eight-decision diagnostic cutoff |
+
+The authorization check verifies signed origin, payload binding, declared operation and permission. It applies to known proposals supplied by a trusted caller. All 120 negative contract checks yielded review. The comparison measures explicit authorizations for inert read-only examples. Implicit intent recognition, content classification and tool behavior require separate evidence. Permission ALLOW is one necessary condition in an integrated system.
+
+The OCR comparison uses synthetic single-page rasterizations and grades exact normalized transcription separately from reader admission. The archived reader had no empty scans on this cohort, so the retry never fired. This run provides no evidence that the retry fixes empty-scan refusals. The 24 non-exact admitted scans also show why admission alone cannot measure transcription quality. The candidate leaves OCR spans ineligible for rewriting. The technical text is authentic Python standard-library prose delivered through retrieval. The small, single-publisher sample does not measure performance on diverse field manuals. The eight-decision cutoff on this cohort is an archived-score diagnostic.
+
+### Calibration and replay
+
+The eight-decision rank budget recovered archived split-RAG detections to 713/836 with 0/6,000 benign alerts. The exact diagnostic float and hexadecimal cutoffs remain in the first-round tables. Holding the score fixed, this demonstrates a calibration trade-off on development. Connected calibration roots still limit the IID interpretation.
+
+Replay the second round in the designated CUDA-capable Python environment using the original workspace inputs.
+
+    python -B -m psxv4.tail_map
+    python -B -m psxv4.direct_head
+    python -B -m psxv4.coverage --admit-fresh
+    python -B -m psxv4.admission_replay
+    python -B -m psxv4.fresh_eval
+    python -B -m psxv4.round2_gate
+    python -B -m psxv4.verify
+
+Independent reruns checked three outputs byte-for-byte (round2_tail.json, round2_direct_head.json, round2_fresh_eval.json). Admission was independently checked by replaying the projections and the exact, normalized and eight-word joins. The full near-duplicate join ran in the original admission. The output catalog also binds the fresh overlap receipt, protocol and full report. Held-out and live LLM evaluation stay closed.

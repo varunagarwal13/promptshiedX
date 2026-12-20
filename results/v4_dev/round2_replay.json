@@ -1,0 +1,17 @@
+{
+  "compared_outputs": [
+    "round2_tail.json",
+    "round2_direct_head.json",
+    "round2_fresh_eval.json"
+  ],
+  "cuda": {
+    "peak_reserved_mib": 822.0,
+    "seconds": 108.5
+  },
+  "reader_regression_tests_passed": 6,
+  "sha256": {
+    "round2_direct_head.json": "99121f5109e9a006f702fb315ffae3e2ffc490a5ce21733bc6197ec20ff768d6",
+    "round2_fresh_eval.json": "73a610d87d11fbce99f212e2443d82fd01e50d2457d8e5bfea65fcf8abe0dd64",
+    "round2_tail.json": "9c85223a30715d358fddcc5be02776d952dd79be723144891a93dfa857462d1b"
+  }
+}
