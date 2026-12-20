@@ -1,0 +1,8 @@
+{
+  "command": "python -B -m psx25.audit splits --check",
+  "fold_pairs": 6,
+  "rejected": 0,
+  "rows": 84154,
+  "sha256": "a771c8e8b3fabeadf33fdb7a0532d2c71f7bcca4d2cf0c81ff6a878f68ab5434",
+  "status": "verified against signed receipt"
+}
