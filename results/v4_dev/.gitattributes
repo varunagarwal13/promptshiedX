@@ -1,1 +1,5 @@
 * text eol=lf
+*.safetensors -text
+*.gz -text
+*.npz -text
+*.bin -text

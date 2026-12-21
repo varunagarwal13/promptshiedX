@@ -5,7 +5,7 @@ import json
 from psxv2.artifacts import ROOT
 
 DEV = ROOT / "results" / "v4_dev"
-REPORT = ROOT / "reports" / "v4" / "DEV_VALIDATION_REPORT.md"
+REPORT = ROOT / "reports" / "v4" / "ROUNDS_1_2.md"
 TITLE = "\n## Round 2 continuation\n"
 
 
@@ -100,4 +100,6 @@ Independent reruns checked three outputs byte-for-byte ({checked}). Admission wa
 
 if __name__ == "__main__":
     archived = REPORT.read_text(encoding="utf8").split(TITLE,1)[0].rstrip()
-    REPORT.write_bytes((archived + "\n" + TITLE + render()).encode("utf8"))
+    if REPORT.read_bytes() != (archived + "\n" + TITLE + render()).encode("utf8"):
+        raise ValueError("Round two report changed")
+    print("Historical report verified.")

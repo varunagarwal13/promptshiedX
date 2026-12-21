@@ -1,4 +1,4 @@
-"""Census exact text pairs within the signed validation manifest."""
+"""Count signed pairs, screen development fixtures and replay the alias quarantine."""
 import argparse
 
 from psx25.base import get_rows, signed
@@ -64,8 +64,33 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--receipts-only", action="store_true")
     group.add_argument("--admit-fresh", action="store_true")
+    group.add_argument("--admit-manuals", action="store_true")
+    group.add_argument("--admit-spacing", action="store_true")
+    group.add_argument("--aliases", action="store_true")
+    group.add_argument("--quarantine-aliases", action="store_true")
+    group.add_argument("--replay-projections", action="store_true")
     args = parser.parse_args()
-    if args.admit_fresh:
+    if args.replay_projections:
+        from .alias_audit import check
+
+        check(replay_quarantine=True)
+    elif args.quarantine_aliases:
+        from .quarantine import run
+
+        run()
+    elif args.aliases:
+        from .alias_audit import check
+
+        check()
+    elif args.admit_spacing:
+        from .spacing import admit
+
+        admit()
+    elif args.admit_manuals:
+        from .manuals import admit
+
+        admit()
+    elif args.admit_fresh:
         from .admission import run
 
         run()
