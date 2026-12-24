@@ -1,0 +1,4 @@
+candidate,family,rank,seed,epochs,lr,lambda_span,dilute_aug,hn_doc_weight,views,steps,trainable_params,total_params,wall_seconds,optim_seconds,peak_allocated_mib,peak_reserved_mib,final_epoch_loss,checkpoint_bytes,checkpoint_sha256
+C1_modern_r16_hn,modern,16,5101,3,0.00025,1.0,0,4.0,26297,2493,4167682,153181954,525.99,510.67,3450.85,3666.0,0.06142,16689984,a2f49ec0ec36442ec56b400ae06e86498e4fa785c5144bac2db422880fb49852
+C2_modern_r32_hn_span,modern,32,5202,3,0.0002,1.5,1600,4.5,27897,2634,7546882,156561154,628.78,617.76,3561.71,3810.0,0.047691,30206880,fb88a5ab544fba580a48c832d38ca283d9e83a9477bdf3a656ce0916d9cb4b01
+C3_deberta_span,deberta,16,5303,3,0.00025,1.0,0,4.0,26297,2493,3442690,187274242,2352.51,2341.2,3802.82,5336.0,0.061222,13789560,6d3c1a95fdd6f215540d44019c501ce53d3c4ad3e3fec770d9de0d8dd5c009c1

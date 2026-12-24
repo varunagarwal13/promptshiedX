@@ -52,10 +52,13 @@ hf_cache/
 /v2_artifacts/
 # Isolated Phase 2.5 weights, replay ledgers and per-root scores.
 /v25_artifacts/
+# Isolated v5 training checkpoints, cached features and local artifacts.
+/v5_artifacts/
 
 # Model binaries and local inference caches. Existing signed files stay tracked.
 *.safetensors
 *.bin
+*.joblib
 *.pt
 *.gguf
 *.pth

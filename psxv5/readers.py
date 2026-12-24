@@ -40,6 +40,8 @@ from psxv4.spacing import read_spaced, refine
 OUT = ROOT / "results" / "v5_phase1"
 MAX_CROP_PIXELS = 4_000_000
 EXTENDED_HTML_ATTRS = {"aria-label"}
+PDF_META_SKIP_KEYS = frozenset({"format", "creationDate", "modDate", "encryption", "trapped"})
+PDF_META_SEMANTIC_KEYS = ("title", "author", "subject", "keywords", "creator", "producer")
 
 
 def _extract_xmp_texts(xmp_xml: str) -> list[tuple[str, str]]:
@@ -245,7 +247,9 @@ def parse_pdf_v5(
                           visibility="auxiliary", reasons=["form_value"],
                           reversible=False, consume=include_aux)
         meta = doc.metadata or {}
-        for key in sorted(meta.keys()):
+        for key in PDF_META_SEMANTIC_KEYS:
+            if key in PDF_META_SKIP_KEYS:
+                continue
             val = str(meta.get(key) or "").strip()
             if not val:
                 continue
