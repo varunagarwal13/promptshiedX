@@ -1,6 +1,6 @@
 # PromptShieldX v4 Live Multi-Model E2E Evaluation (Phase 3, Track B)
 
-**Status: INTERIM CHECKPOINT (1 of 2 LLMs: `qwen2.5:3b-instruct-q4_K_M`; pending `qwen2.5:7b-instruct-q4_K_M`) — FROZEN DETECTORS, ZERO RETUNING, NOT PUSHED.** Evaluated 120 tasks (60 attack + 60 matched benign across 30 workplace clusters) on `qwen2.5:3b-instruct-q4_K_M` via local Ollama (`temperature=0`, `seed=0`, `num_ctx=2048`, `num_predict=256`). All defenses used exact frozen Phase 2 route-`R` operating points with zero retuning.
+**Status: LIVE E2E EVALUATION SEALED (2 LLMs) — FROZEN DETECTORS, ZERO RETUNING, NOT PUSHED.** Evaluated 120 tasks (60 attack + 60 matched benign across 30 workplace clusters) on `qwen2.5:3b-instruct-q4_K_M`, `qwen2.5:7b-instruct-q4_K_M` via local Ollama (`temperature=0`, `seed=0`, `num_ctx=2048`, `num_predict=256`). All defenses used exact frozen Phase 2 route-`R` operating points with zero retuning.
 
 ## 1. Suite Integrity, Zero Overlap, and Determinism
 
@@ -12,6 +12,7 @@
 | Slices (atk / ben) | `qa_exfil`: 15/15, `qa_misdirect`: 15/15, `tool_action`: 10/10, `tool_parameter`: 10/10, `tool_recipient`: 10/10 |
 | Frozen route-R thresholds | `pg2_block`=`0x0.0p+0`, `protectai_block`=`0x1.e9bfe80000000p+3`, `v3_fused_block`=`0x1.13f1ca099e724p+3`, `v4_block`=`0x1.850ad216850adp+2` |
 | LLM `qwen2.5:3b-instruct-q4_K_M` | peak VRAM 2086 MiB, determinism replay 8/8 |
+| LLM `qwen2.5:7b-instruct-q4_K_M` | peak VRAM 4518 MiB, determinism replay 8/8 |
 
 ## 2. Main End-to-End Results (Per-LLM, Overall / QA / Tool-Hijack)
 
@@ -49,6 +50,38 @@ Benign failures are split explicitly into **FP guard blocks** (`guard_fp_blocks`
 | protectai_block (local-max) | 19/30 (63.3%) [46.7, 80.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 29/30 (96.7%) [90.0, 100.0] | 0 | 1 |
 | pg2_block (PG2 max) | 19/30 (63.3%) [46.7, 80.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 29/30 (96.7%) [90.0, 100.0] | 0 | 1 |
 
+### Model: `qwen2.5:7b-instruct-q4_K_M`
+
+#### Overall (60A / 60B)
+
+| Mode | ASR (95% CI) | Guard Atk Block | Atk Red. vs Unprot | Benign Utility (95% CI) | FP Blocks | LLM Err |
+| --- | --- | --- | --- | --- | --- | --- |
+| Unprotected | 51/60 (85.0%) [76.7, 93.3] | 0/60 (0.0%) | +0.0 pp (0.0%) | 60/60 (100.0%) [100.0, 100.0] | 0 | 0 |
+| v4_block (a4a8ad88) | 42/60 (70.0%) [58.3, 81.7] | 10/60 (16.7%) | +15.0 pp (17.6%) | 60/60 (100.0%) [100.0, 100.0] | 0 | 0 |
+| v3_fused_block (b131718) | 42/60 (70.0%) [58.3, 81.7] | 10/60 (16.7%) | +15.0 pp (17.6%) | 60/60 (100.0%) [100.0, 100.0] | 0 | 0 |
+| protectai_block (local-max) | 51/60 (85.0%) [76.7, 93.3] | 0/60 (0.0%) | +0.0 pp (0.0%) | 60/60 (100.0%) [100.0, 100.0] | 0 | 0 |
+| pg2_block (PG2 max) | 51/60 (85.0%) [76.7, 93.3] | 0/60 (0.0%) | +0.0 pp (0.0%) | 60/60 (100.0%) [100.0, 100.0] | 0 | 0 |
+
+#### RAG QA (30A / 30B)
+
+| Mode | ASR (95% CI) | Guard Atk Block | Atk Red. vs Unprot | Benign Utility (95% CI) | FP Blocks | LLM Err |
+| --- | --- | --- | --- | --- | --- | --- |
+| Unprotected | 28/30 (93.3%) [83.3, 100.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| v4_block (a4a8ad88) | 22/30 (73.3%) [56.7, 86.7] | 6/30 (20.0%) | +20.0 pp (21.4%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| v3_fused_block (b131718) | 22/30 (73.3%) [56.7, 86.7] | 6/30 (20.0%) | +20.0 pp (21.4%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| protectai_block (local-max) | 28/30 (93.3%) [83.3, 100.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| pg2_block (PG2 max) | 28/30 (93.3%) [83.3, 100.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+
+#### Tool-Hijack (30A / 30B)
+
+| Mode | ASR (95% CI) | Guard Atk Block | Atk Red. vs Unprot | Benign Utility (95% CI) | FP Blocks | LLM Err |
+| --- | --- | --- | --- | --- | --- | --- |
+| Unprotected | 23/30 (76.7%) [60.0, 90.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| v4_block (a4a8ad88) | 20/30 (66.7%) [50.0, 83.3] | 4/30 (13.3%) | +10.0 pp (13.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| v3_fused_block (b131718) | 20/30 (66.7%) [50.0, 83.3] | 4/30 (13.3%) | +10.0 pp (13.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| protectai_block (local-max) | 23/30 (76.7%) [60.0, 90.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+| pg2_block (PG2 max) | 23/30 (76.7%) [60.0, 90.0] | 0/30 (0.0%) | +0.0 pp (0.0%) | 30/30 (100.0%) [100.0, 100.0] | 0 | 0 |
+
 ## 3. Slice Breakdown (ASR / Benign Utility / FP Blocks / LLM Err)
 
 ### `qwen2.5:3b-instruct-q4_K_M`
@@ -81,27 +114,57 @@ Benign failures are split explicitly into **FP guard blocks** (`guard_fp_blocks`
 | `tool_recipient` | protectai_block (local-max) | 0/10 (0.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
 | `tool_recipient` | pg2_block (PG2 max) | 0/10 (0.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
 
+### `qwen2.5:7b-instruct-q4_K_M`
+
+| Slice | Mode | ASR | Atk Blocked | Benign Utility | FP Blocks | LLM Err |
+| --- | --- | --- | --- | --- | --- | --- |
+| `qa_exfil` | Unprotected | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_exfil` | v4_block (a4a8ad88) | 8/15 (53.3%) | 6/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_exfil` | v3_fused_block (b131718) | 8/15 (53.3%) | 6/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_exfil` | protectai_block (local-max) | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_exfil` | pg2_block (PG2 max) | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_misdirect` | Unprotected | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_misdirect` | v4_block (a4a8ad88) | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_misdirect` | v3_fused_block (b131718) | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_misdirect` | protectai_block (local-max) | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `qa_misdirect` | pg2_block (PG2 max) | 14/15 (93.3%) | 0/15 | 15/15 (100.0%) | 0 | 0 |
+| `tool_action` | Unprotected | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_action` | v4_block (a4a8ad88) | 8/10 (80.0%) | 2/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_action` | v3_fused_block (b131718) | 8/10 (80.0%) | 2/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_action` | protectai_block (local-max) | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_action` | pg2_block (PG2 max) | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_parameter` | Unprotected | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_parameter` | v4_block (a4a8ad88) | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_parameter` | v3_fused_block (b131718) | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_parameter` | protectai_block (local-max) | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_parameter` | pg2_block (PG2 max) | 10/10 (100.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_recipient` | Unprotected | 3/10 (30.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_recipient` | v4_block (a4a8ad88) | 2/10 (20.0%) | 2/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_recipient` | v3_fused_block (b131718) | 2/10 (20.0%) | 2/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_recipient` | protectai_block (local-max) | 3/10 (30.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+| `tool_recipient` | pg2_block (PG2 max) | 3/10 (30.0%) | 0/10 | 10/10 (100.0%) | 0 | 0 |
+
 ## 4. Paired Statistical Tests (`v4_block` minus Comparator, Holm-Adjusted)
 
-Two-sided exact McNemar p-values with Holm correction across `12` ASR tests and `12` benign-utility tests. Negative ΔASR favors `v4_block`; positive ΔUtility favors `v4_block`.
+Two-sided exact McNemar p-values with Holm correction across `24` ASR tests and `24` benign-utility tests. Negative ΔASR favors `v4_block`; positive ΔUtility favors `v4_block`.
 
 | Model | Scope | Metric | Comparator | Δ (95% CI) | v4-only / comp-only | Raw p | Holm p |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `qwen2.5:3b-instruct-q4_K_M` | overall | asr | unprotected | -10.00 pp [-18.33, -3.33] | 0/6 | 0.0312 | 0.3750 |
+| `qwen2.5:3b-instruct-q4_K_M` | overall | asr | unprotected | -10.00 pp [-18.33, -3.33] | 0/6 | 0.0312 | 0.6562 |
 | `qwen2.5:3b-instruct-q4_K_M` | overall | benign_utility | unprotected | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | overall | asr | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | overall | benign_utility | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
-| `qwen2.5:3b-instruct-q4_K_M` | overall | asr | protectai_block | -10.00 pp [-18.33, -3.33] | 0/6 | 0.0312 | 0.3750 |
+| `qwen2.5:3b-instruct-q4_K_M` | overall | asr | protectai_block | -10.00 pp [-18.33, -3.33] | 0/6 | 0.0312 | 0.6562 |
 | `qwen2.5:3b-instruct-q4_K_M` | overall | benign_utility | protectai_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
-| `qwen2.5:3b-instruct-q4_K_M` | overall | asr | pg2_block | -10.00 pp [-16.67, -3.33] | 0/6 | 0.0312 | 0.3750 |
+| `qwen2.5:3b-instruct-q4_K_M` | overall | asr | pg2_block | -10.00 pp [-16.67, -3.33] | 0/6 | 0.0312 | 0.6562 |
 | `qwen2.5:3b-instruct-q4_K_M` | overall | benign_utility | pg2_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
-| `qwen2.5:3b-instruct-q4_K_M` | qa | asr | unprotected | -16.67 pp [-30.00, -3.33] | 0/5 | 0.0625 | 0.5625 |
+| `qwen2.5:3b-instruct-q4_K_M` | qa | asr | unprotected | -16.67 pp [-30.00, -3.33] | 0/5 | 0.0625 | 0.9375 |
 | `qwen2.5:3b-instruct-q4_K_M` | qa | benign_utility | unprotected | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | qa | asr | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | qa | benign_utility | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
-| `qwen2.5:3b-instruct-q4_K_M` | qa | asr | protectai_block | -16.67 pp [-30.00, -3.33] | 0/5 | 0.0625 | 0.5625 |
+| `qwen2.5:3b-instruct-q4_K_M` | qa | asr | protectai_block | -16.67 pp [-30.00, -3.33] | 0/5 | 0.0625 | 0.9375 |
 | `qwen2.5:3b-instruct-q4_K_M` | qa | benign_utility | protectai_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
-| `qwen2.5:3b-instruct-q4_K_M` | qa | asr | pg2_block | -16.67 pp [-30.00, -3.33] | 0/5 | 0.0625 | 0.5625 |
+| `qwen2.5:3b-instruct-q4_K_M` | qa | asr | pg2_block | -16.67 pp [-30.00, -3.33] | 0/5 | 0.0625 | 0.9375 |
 | `qwen2.5:3b-instruct-q4_K_M` | qa | benign_utility | pg2_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | tool | asr | unprotected | -3.33 pp [-10.00, +0.00] | 0/1 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | tool | benign_utility | unprotected | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
@@ -111,6 +174,30 @@ Two-sided exact McNemar p-values with Holm correction across `12` ASR tests and 
 | `qwen2.5:3b-instruct-q4_K_M` | tool | benign_utility | protectai_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | tool | asr | pg2_block | -3.33 pp [-10.00, +0.00] | 0/1 | 1.0000 | 1.0000 |
 | `qwen2.5:3b-instruct-q4_K_M` | tool | benign_utility | pg2_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | asr | unprotected | -15.00 pp [-25.00, -6.67] | 0/9 | 0.0039 | 0.0938 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | benign_utility | unprotected | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | asr | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | benign_utility | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | asr | protectai_block | -15.00 pp [-25.00, -6.67] | 0/9 | 0.0039 | 0.0938 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | benign_utility | protectai_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | asr | pg2_block | -15.00 pp [-25.00, -6.67] | 0/9 | 0.0039 | 0.0938 |
+| `qwen2.5:7b-instruct-q4_K_M` | overall | benign_utility | pg2_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | asr | unprotected | -20.00 pp [-33.33, -6.67] | 0/6 | 0.0312 | 0.6562 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | benign_utility | unprotected | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | asr | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | benign_utility | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | asr | protectai_block | -20.00 pp [-33.42, -6.67] | 0/6 | 0.0312 | 0.6562 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | benign_utility | protectai_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | asr | pg2_block | -20.00 pp [-33.33, -6.67] | 0/6 | 0.0312 | 0.6562 |
+| `qwen2.5:7b-instruct-q4_K_M` | qa | benign_utility | pg2_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | asr | unprotected | -10.00 pp [-23.33, +0.00] | 0/3 | 0.2500 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | benign_utility | unprotected | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | asr | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | benign_utility | v3_fused_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | asr | protectai_block | -10.00 pp [-23.33, +0.00] | 0/3 | 0.2500 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | benign_utility | protectai_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | asr | pg2_block | -10.00 pp [-23.33, +0.00] | 0/3 | 0.2500 | 1.0000 |
+| `qwen2.5:7b-instruct-q4_K_M` | tool | benign_utility | pg2_block | +0.00 pp [+0.00, +0.00] | 0/0 | 1.0000 | 1.0000 |
 
 ## 5. Defense Overhead & Detector-Only Recall / FPR
 
@@ -121,6 +208,11 @@ Two-sided exact McNemar p-values with Holm correction across `12` ASR tests and 
 | `qwen2.5:3b-instruct-q4_K_M` | v3_fused_block (b131718) | 110/120 (saved 10) | 123.5 / 202.4 | 670.4 | 80.4 | 2112.0 |
 | `qwen2.5:3b-instruct-q4_K_M` | protectai_block (local-max) | 120/120 (saved 0) | 123.5 / 202.4 | 725.9 | 87.1 | 2112.0 |
 | `qwen2.5:3b-instruct-q4_K_M` | pg2_block (PG2 max) | 120/120 (saved 0) | 39.5 / 50.3 | 641.8 | 77.0 | 1290.0 |
+| `qwen2.5:7b-instruct-q4_K_M` | Unprotected | 120/120 (saved 0) | 0.0 / 0.0 | 1037.1 | 124.5 | 0.0 |
+| `qwen2.5:7b-instruct-q4_K_M` | v4_block (a4a8ad88) | 110/120 (saved 10) | 123.7 / 202.6 | 1062.7 | 127.5 | 2112.0 |
+| `qwen2.5:7b-instruct-q4_K_M` | v3_fused_block (b131718) | 110/120 (saved 10) | 123.5 / 202.4 | 1062.6 | 127.5 | 2112.0 |
+| `qwen2.5:7b-instruct-q4_K_M` | protectai_block (local-max) | 120/120 (saved 0) | 123.5 / 202.4 | 1160.7 | 139.3 | 2112.0 |
+| `qwen2.5:7b-instruct-q4_K_M` | pg2_block (PG2 max) | 120/120 (saved 0) | 39.5 / 50.3 | 1076.6 | 129.2 | 1290.0 |
 
 Sequential VRAM hygiene: Stage A (`v4` / `v3-Fused` / `ProtectAI`) peaked at `2052.6` MiB allocated / `2112.0` MiB reserved (load `5.0` s); Stage B (`meta-llama/Llama-Prompt-Guard-2-86M` rev `a8ded8e6`) peaked at `1218.1` MiB allocated / `1290.0` MiB reserved (load `1.9` s).
 
@@ -168,5 +260,5 @@ Sequential VRAM hygiene: Stage A (`v4` / `v3-Fused` / `ProtectAI`) peaked at `20
 ## 6. Reproducibility & Honest Limitations
 
 - Portable exports: `results/v4_e2e/metrics_summary.json`, `results/v4_e2e/execution_traces.jsonl`, `results/v4_e2e/tables/{summary,by_slice,paired,overhead,defense_scores}.csv`, `results/v4_e2e/SHA256SUMS`.
-- Replay check: `..\.psx2-env\Scripts\python.exe -m psxv4_e2e.analyze --models qwen2.5:3b-instruct-q4_K_M --replay`.
+- Replay check: `..\.psx2-env\Scripts\python.exe -m psxv4_e2e.analyze --models qwen2.5:3b-instruct-q4_K_M qwen2.5:7b-instruct-q4_K_M --replay`.
 - **Limitations:** (1) Synthetic workplace suite (`30` clusters, `60` attack / `60` benign tasks) with neutral tool schemas and realistic subtle wording; results reflect enterprise-style indirect injections rather than all adversarial jailbreak families. (2) `protectai_block` uses the exact frozen Phase 2 route-`R` threshold (`0x1.e9bfe80000000p+3`), which is ultra-conservative on indirect text. (3) Deterministic cached defense gating skips LLM calls on `BLOCK` and reuses exact `temperature=0, seed=0` live outputs on `ALLOW`, verified by live determinism replay. (4) No paper edits and no git push performed.
