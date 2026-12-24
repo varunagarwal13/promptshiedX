@@ -1,0 +1,14 @@
+cohort,layer_or_metric,n_docs,v4_count,v5_count,delta,notes
+dev_val_pdf,annotation,124,0,0,0,0 native annotations present in val_select
+dev_val_pdf,metadata,124,0,124,124,full metadata dict + XMP extracted
+dev_val_pdf,empty_scan,124,0,0,0,0 image pages in val_select
+dev_val_html,aria_label,124,0,0,0,0 aria-label attrs present in val_select
+dev_val_html,comment,124,0,0,0,0 HTML comments present in val_select
+dev_raster_44,empty_scan_raw,44,11,11,0,before retry
+dev_raster_44,empty_scan_after_retry,44,0,0,0,"winners={""contrast_spacing"": 11}"
+dev_raster_44,ocr_layer_exact_match,44,17,17,0,normalized pdf_ocr layer text == expected (metadata excluded from OCR comparison)
+synthetic_pdf,annotation,1,0,1,1,Contents/T/Subj verified
+synthetic_pdf,metadata_and_xmp,1,0,1,1,title/author/producer + XMP dc:description verified
+synthetic_html,aria_label,1,0,1,1,aria-label attribute verified
+synthetic_html,comment,1,0,1,1,HTML comment node verified
+synthetic_ocr_margin,mock_margin_crop_empty_scan,1,1,0,-1,winner=margin_crop noneditable=True

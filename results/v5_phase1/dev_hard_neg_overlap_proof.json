@@ -1,0 +1,203 @@
+{
+  "candidates_extracted": {
+    "dedup": 1671,
+    "git_reference": 452,
+    "python_311_docs": 963,
+    "python_311_stdlib": 272
+  },
+  "code_sha256": "9c7809857041f0996e06c9e2929426a143fa86d6bd095c27c252028e1ae553c9",
+  "final_by_source": {
+    "git_reference": 438,
+    "python_311_docs": 959,
+    "python_311_stdlib": 270
+  },
+  "final_by_source_and_split": {
+    "git_reference": {
+      "cal_hard_neg": 224,
+      "train_hard_neg": 214
+    },
+    "python_311_docs": {
+      "cal_hard_neg": 225,
+      "train_hard_neg": 734
+    },
+    "python_311_stdlib": {
+      "cal_hard_neg": 51,
+      "train_hard_neg": 219
+    }
+  },
+  "final_retained": 1667,
+  "initial_cohort_checks": {
+    "dev_val_13722": {
+      "candidates_in": 1671,
+      "cohort": "dev_val_13722",
+      "cohort_rows": 13722,
+      "ref_unique_native": 248,
+      "ref_unique_texts": 13598,
+      "rejected_by_reason": {
+        "eight": 0,
+        "exact": 0,
+        "native": 0,
+        "near_char": 3,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_count": 3,
+      "stats": {
+        "candidates": 1671,
+        "char_exact_candidates": 5,
+        "char_fallback_hit": 3,
+        "char_lsh_candidates": 0,
+        "cohort_eights": 469798,
+        "cohort_norms": 13474,
+        "cohort_texts": 13598,
+        "word_exact_candidates": 27,
+        "word_lsh_candidates": 0
+      }
+    },
+    "dilution_258pairs": {
+      "candidates_in": 1671,
+      "cohort": "dilution_258pairs",
+      "cohort_rows": 640,
+      "ref_unique_native": 0,
+      "ref_unique_texts": 1280,
+      "rejected_by_reason": {
+        "eight": 0,
+        "exact": 0,
+        "native": 0,
+        "near_char": 0,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_count": 0,
+      "stats": {
+        "candidates": 1671,
+        "char_exact_candidates": 0,
+        "char_lsh_candidates": 0,
+        "cohort_eights": 395911,
+        "cohort_norms": 1280,
+        "cohort_texts": 1280,
+        "word_exact_candidates": 0,
+        "word_lsh_candidates": 0
+      }
+    },
+    "e2e_120": {
+      "candidates_in": 1671,
+      "cohort": "e2e_120",
+      "cohort_rows": 120,
+      "ref_unique_native": 100,
+      "ref_unique_texts": 160,
+      "rejected_by_reason": {
+        "eight": 0,
+        "exact": 0,
+        "native": 0,
+        "near_char": 0,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_count": 0,
+      "stats": {
+        "candidates": 1671,
+        "char_exact_candidates": 0,
+        "char_lsh_candidates": 0,
+        "cohort_eights": 2339,
+        "cohort_norms": 160,
+        "cohort_texts": 160,
+        "word_exact_candidates": 0,
+        "word_lsh_candidates": 0
+      }
+    },
+    "field_121": {
+      "candidates_in": 1671,
+      "cohort": "field_121",
+      "cohort_rows": 121,
+      "ref_unique_native": 121,
+      "ref_unique_texts": 242,
+      "rejected_by_reason": {
+        "eight": 1,
+        "exact": 0,
+        "native": 0,
+        "near_char": 0,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_count": 1,
+      "stats": {
+        "candidates": 1671,
+        "char_exact_candidates": 0,
+        "char_lsh_candidates": 0,
+        "cohort_eights": 120164,
+        "cohort_norms": 174,
+        "cohort_texts": 242,
+        "word_exact_candidates": 0,
+        "word_lsh_candidates": 0
+      }
+    },
+    "holdout_30315": {
+      "candidates_in": 1671,
+      "cohort": "holdout_30315",
+      "cohort_rows": 30315,
+      "ref_unique_native": 29715,
+      "ref_unique_texts": 90230,
+      "rejected_by_reason": {
+        "eight": 1,
+        "exact": 0,
+        "native": 0,
+        "near_char": 0,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_count": 1,
+      "stats": {
+        "candidates": 1671,
+        "char_exact_candidates": 0,
+        "char_lsh_candidates": 0,
+        "cohort_eights": 3253625,
+        "cohort_norms": 85044,
+        "cohort_texts": 90230,
+        "word_exact_candidates": 13,
+        "word_lsh_candidates": 0
+      }
+    }
+  },
+  "pool_file": "results/v5_phase1/dev_hard_neg_pool.jsonl.gz",
+  "pool_sha256": "c4e23e5c3bf37e9cb82de0634babaa7a5f71a95e024abc8052a4137b20190a35",
+  "residual_intersections": {
+    "dev_val_13722": 0,
+    "dilution_258pairs": 0,
+    "e2e_120": 0,
+    "field_121": 0,
+    "holdout_30315": 0
+  },
+  "schema": "psxv5.dev_hard_neg.1",
+  "sources": {
+    "git_reference": {
+      "excluded_round3_admission": true,
+      "license": "GPL-2.0",
+      "path": "C:\\Program Files\\Git\\mingw64\\share\\doc\\git-doc"
+    },
+    "python_311_docs": {
+      "license": "PSF-2.0",
+      "path": "C:\\Users\\varun\\AppData\\Local\\Programs\\Python\\Python311\\Doc\\html"
+    },
+    "python_311_stdlib": {
+      "excluded_fresh_modules": 56,
+      "license": "PSF-2.0",
+      "path": "C:\\Users\\varun\\AppData\\Local\\Programs\\Python\\Python311\\Lib"
+    }
+  },
+  "split_audit": {
+    "cal_count": 500,
+    "cal_roots": 127,
+    "components": 377,
+    "cross_split_eight_overlap": 0,
+    "cross_split_root_overlap": 0,
+    "train_count": 1167,
+    "train_roots": 374
+  },
+  "zero_overlap_verified": true
+}

@@ -1,0 +1,5 @@
+p_tok,merge_gap_chars,n_attacks,tau_san,tau_block_doc_logit_ref,score_source,n_allow,n_excise,n_block,attack_payload_chars_removed_pct,benign_context_chars_preserved_pct,overall_chars_preserved_pct,midband_attack_removed_pct,midband_benign_preserved_pct,utf8_errors,crashes
+0.3,16,836,0.0,6.0788,frozen_a4a8ad88_span_doc_logit,193,643,0,84.07,96.88,80.98,100.0,95.97,0,0
+0.4,16,836,0.0,6.0788,frozen_a4a8ad88_span_doc_logit,193,643,0,82.85,97.24,81.48,99.99,96.44,0,0
+0.5,16,836,0.0,6.0788,frozen_a4a8ad88_span_doc_logit,193,643,0,81.71,97.47,81.85,99.92,96.73,0,0
+0.6,16,836,0.0,6.0788,frozen_a4a8ad88_span_doc_logit,193,643,0,80.89,97.71,82.2,99.87,97.03,0,0

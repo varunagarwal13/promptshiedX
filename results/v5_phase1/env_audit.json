@@ -1,0 +1,143 @@
+{
+  "disk_c_free_gb": 586.36,
+  "encoder_backbones": {
+    "answerdotai/ModernBERT-base": {
+      "gated": false,
+      "local_cached_path": "v2_artifacts/models/modern",
+      "private": false,
+      "reachable": true,
+      "sha": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+      "status": 200
+    },
+    "answerdotai/ModernBERT-large": {
+      "gated": false,
+      "local_cached_path": null,
+      "private": false,
+      "reachable": true,
+      "sha": "45bb4654a4d5aaff24dd11d4781fa46d39bf8c13",
+      "status": 200
+    },
+    "microsoft/deberta-v3-base": {
+      "gated": false,
+      "local_cached_path": "v2_artifacts/models/base",
+      "private": false,
+      "reachable": true,
+      "sha": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "status": 200
+    },
+    "microsoft/deberta-v3-large": {
+      "gated": false,
+      "local_cached_path": null,
+      "private": false,
+      "reachable": true,
+      "sha": "64a8c8eab3e352a784c658aef62be1662607476f",
+      "status": 200
+    }
+  },
+  "gpu": {
+    "rc": 0,
+    "stderr": "",
+    "stdout": "NVIDIA GeForce RTX 5050 Laptop GPU, 8151 MiB, 7910 MiB, 0 MiB, 610.91"
+  },
+  "hf_hub_cache": [],
+  "hf_token_env_present": true,
+  "local_weights_mb": {
+    "results/v4_holdout/private/llama": 1063.6,
+    "v2_artifacts/models/base": 356.3,
+    "v2_artifacts/models/distil": 256.21,
+    "v2_artifacts/models/modern": 572.96,
+    "v2_artifacts/models/protectai": 714.15,
+    "v2_artifacts/models/small": 275.16,
+    "v3_artifacts/models/deepset": 714.16,
+    "v3_artifacts/models/linear": 5.36,
+    "v3_artifacts/models/piguard": 711.81
+  },
+  "ollama": {
+    "list": {
+      "rc": 0,
+      "stderr": "",
+      "stdout": "NAME                          ID              SIZE      MODIFIED          \nqwen2.5:7b-instruct-q4_K_M    845dbda0ea48    4.7 GB    About an hour ago"
+    },
+    "non_qwen_7b_9b_installed": false,
+    "registry_pullability": {
+      "gemma2:9b": {
+        "pullable_library_page": true,
+        "status": 200,
+        "tag_listed": true,
+        "v2_unauth_note": {
+          "error": "HTTPError: HTTP Error 401: Unauthorized",
+          "pullable": false
+        }
+      },
+      "llama3.1:8b": {
+        "pullable_library_page": true,
+        "status": 200,
+        "tag_listed": true,
+        "v2_unauth_note": {
+          "error": "HTTPError: HTTP Error 401: Unauthorized",
+          "pullable": false
+        }
+      },
+      "mistral:7b": {
+        "pullable_library_page": true,
+        "status": 200,
+        "tag_listed": true,
+        "v2_unauth_note": {
+          "error": "HTTPError: HTTP Error 401: Unauthorized",
+          "pullable": false
+        }
+      }
+    },
+    "v4_artifacts_manifests": [
+      "registry.ollama.ai/library/qwen2.5/3b-instruct-q4_K_M"
+    ],
+    "version": {
+      "rc": 0,
+      "stderr": "",
+      "stdout": "ollama version is 0.40.25"
+    },
+    "vram_notes": "8,151 MiB total (~7,910 MiB free idle). Q4_K_M 7B-8B models (~4.7-4.9 GB weights + KV cache) fit sequentially on GPU; 9B models (~5.5 GB+) are tight with 2048-4096 ctx. Run firewall and Ollama sequentially, never resident simultaneously."
+  },
+  "packages": {
+    "accelerate": "MISSING (ModuleNotFoundError)",
+    "cv2": "5.1.0",
+    "datasets": "MISSING (ModuleNotFoundError)",
+    "numpy": "2.3.5",
+    "peft": "MISSING (ModuleNotFoundError)",
+    "playwright": "installed",
+    "pymupdf": "1.27.2",
+    "rapidfuzz": "3.14.3",
+    "rapidocr_onnxruntime": "installed",
+    "safetensors": "0.7.0",
+    "scipy": "1.16.3",
+    "sklearn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  },
+  "schema": "psxv5.env_audit.1",
+  "third_party_benchmarks": {
+    "AgentDojo": {
+      "local_cached": false,
+      "reachable": true,
+      "status": 200
+    },
+    "BIPIA": {
+      "local_cached": false,
+      "reachable": true,
+      "status": 200
+    },
+    "InjecAgent": {
+      "local_cached": false,
+      "reachable": true,
+      "status": 200
+    },
+    "qualifire/prompt-injections-benchmark": {
+      "gated": "auto",
+      "local_cached": false,
+      "private": false,
+      "reachable": true,
+      "sha": "db2b302d8a890f04162ce8ede3e4aea031e62fc4",
+      "status": 200
+    }
+  }
+}

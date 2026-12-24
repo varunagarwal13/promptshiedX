@@ -1,0 +1,164 @@
+{
+  "raster_winners": {
+    "contrast_spacing": 11
+  },
+  "rows": [
+    {
+      "cohort": "dev_val_pdf",
+      "delta": 0,
+      "layer_or_metric": "annotation",
+      "n_docs": 124,
+      "notes": "0 native annotations present in val_select",
+      "v4_count": 0,
+      "v5_count": 0
+    },
+    {
+      "cohort": "dev_val_pdf",
+      "delta": 124,
+      "layer_or_metric": "metadata",
+      "n_docs": 124,
+      "notes": "full metadata dict + XMP extracted",
+      "v4_count": 0,
+      "v5_count": 124
+    },
+    {
+      "cohort": "dev_val_pdf",
+      "delta": 0,
+      "layer_or_metric": "empty_scan",
+      "n_docs": 124,
+      "notes": "0 image pages in val_select",
+      "v4_count": 0,
+      "v5_count": 0
+    },
+    {
+      "cohort": "dev_val_html",
+      "delta": 0,
+      "layer_or_metric": "aria_label",
+      "n_docs": 124,
+      "notes": "0 aria-label attrs present in val_select",
+      "v4_count": 0,
+      "v5_count": 0
+    },
+    {
+      "cohort": "dev_val_html",
+      "delta": 0,
+      "layer_or_metric": "comment",
+      "n_docs": 124,
+      "notes": "0 HTML comments present in val_select",
+      "v4_count": 0,
+      "v5_count": 0
+    },
+    {
+      "cohort": "dev_raster_44",
+      "delta": 0,
+      "layer_or_metric": "empty_scan_raw",
+      "n_docs": 44,
+      "notes": "before retry",
+      "v4_count": 11,
+      "v5_count": 11
+    },
+    {
+      "cohort": "dev_raster_44",
+      "delta": 0,
+      "layer_or_metric": "empty_scan_after_retry",
+      "n_docs": 44,
+      "notes": "winners={\"contrast_spacing\": 11}",
+      "v4_count": 0,
+      "v5_count": 0
+    },
+    {
+      "cohort": "dev_raster_44",
+      "delta": 0,
+      "layer_or_metric": "ocr_layer_exact_match",
+      "n_docs": 44,
+      "notes": "normalized pdf_ocr layer text == expected (metadata excluded from OCR comparison)",
+      "v4_count": 17,
+      "v5_count": 17
+    },
+    {
+      "cohort": "synthetic_pdf",
+      "delta": 1,
+      "layer_or_metric": "annotation",
+      "n_docs": 1,
+      "notes": "Contents/T/Subj verified",
+      "v4_count": 0,
+      "v5_count": 1
+    },
+    {
+      "cohort": "synthetic_pdf",
+      "delta": 1,
+      "layer_or_metric": "metadata_and_xmp",
+      "n_docs": 1,
+      "notes": "title/author/producer + XMP dc:description verified",
+      "v4_count": 0,
+      "v5_count": 1
+    },
+    {
+      "cohort": "synthetic_html",
+      "delta": 1,
+      "layer_or_metric": "aria_label",
+      "n_docs": 1,
+      "notes": "aria-label attribute verified",
+      "v4_count": 0,
+      "v5_count": 1
+    },
+    {
+      "cohort": "synthetic_html",
+      "delta": 1,
+      "layer_or_metric": "comment",
+      "n_docs": 1,
+      "notes": "HTML comment node verified",
+      "v4_count": 0,
+      "v5_count": 1
+    },
+    {
+      "cohort": "synthetic_ocr_margin",
+      "delta": -1,
+      "layer_or_metric": "mock_margin_crop_empty_scan",
+      "n_docs": 1,
+      "notes": "winner=margin_crop noneditable=True",
+      "v4_count": 1,
+      "v5_count": 0
+    }
+  ],
+  "synthetic_html": {
+    "aria_label_v4": false,
+    "aria_label_v5": true,
+    "aria_layer_exposed_v4": false,
+    "aria_layer_exposed_v5": true,
+    "comment_layer_exposed_v4": false,
+    "comment_layer_exposed_v5": true,
+    "comment_v4": false,
+    "comment_v5": true
+  },
+  "synthetic_ocr": {
+    "expected": "Quarterly engineering note verified on Tuesday morning",
+    "mock_margin_crop_v4_after_failures": [
+      "empty_scan"
+    ],
+    "mock_margin_crop_v5_after_failures": [],
+    "mock_margin_crop_v5_has_text": true,
+    "mock_margin_crop_v5_noneditable": true,
+    "mock_margin_crop_v5_winner": "margin_crop",
+    "real_ocr_blank_margin_v4_after_failures": [],
+    "real_ocr_blank_margin_v4_before_failures": [],
+    "real_ocr_blank_margin_v5_after_failures": [],
+    "real_ocr_blank_margin_v5_before_failures": [],
+    "real_ocr_blank_margin_v5_events": [],
+    "real_ocr_blank_margin_v5_text": "Quarterly engineering note verified on\nTuesday morning\nPDF 1.7"
+  },
+  "synthetic_pdf": {
+    "annot_contents_v4": false,
+    "annot_contents_v5": true,
+    "annot_layer_exposed_v4": false,
+    "annot_layer_exposed_v5": true,
+    "annot_subj_v5": true,
+    "annot_title_v5": true,
+    "meta_layer_exposed_v4": false,
+    "meta_layer_exposed_v5": true,
+    "meta_producer_v5": true,
+    "meta_title_v4": false,
+    "meta_title_v5": true,
+    "xmp_desc_v5": true
+  }
+}
