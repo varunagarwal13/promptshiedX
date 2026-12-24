@@ -1,0 +1,77 @@
+{
+  "added_v4_roots": 153,
+  "dev_join": {
+    "accepted_sha256": "1f9db40ad165e8b5f1b64a4e1b16a2d49f92f2af3297acf64fc7e258caf4f95f",
+    "checks": {
+      "char_exact_candidates": 2,
+      "char_lsh_candidates": 0,
+      "delivered_views": 240,
+      "development_eights": 4206000,
+      "development_norm": 149654,
+      "development_raw_views": 164901,
+      "near_char_views": 0,
+      "near_word_views": 0,
+      "raw_views": 160,
+      "rows": 120,
+      "short_views": 0,
+      "word_exact_candidates": 8,
+      "word_lsh_candidates": 0
+    },
+    "code": "63b556817f4cb9468f335e4f5d8d205205c2cec687f6dcdff62a26d9de31ad46",
+    "heldout_sources": {
+      "psxv4_e2e_local": "psxv4_e2e_local/synthetic"
+    },
+    "intersections_after_filter": {
+      "ancestry": 0,
+      "eight": 0,
+      "exact": 0,
+      "native": 0,
+      "near_char": 0,
+      "near_word": 0,
+      "normalized": 0,
+      "short": 0
+    },
+    "rejected_by_reason": {
+      "ancestry": 0,
+      "eight": 0,
+      "exact": 0,
+      "native": 0,
+      "near_char": 0,
+      "near_word": 0,
+      "normalized": 0,
+      "short": 0
+    },
+    "rejected_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "rows_in": 120,
+    "rows_out": 120,
+    "rows_rejected": 0,
+    "source_intersections": 0
+  },
+  "dev_rows": 84154,
+  "holdout_join": {
+    "checks": {
+      "char_exact_candidates": 0,
+      "char_lsh_candidates": 0,
+      "e2e_shingles": 2339,
+      "e2e_views": 160,
+      "holdout_norms": 86324,
+      "holdout_rows": 30315,
+      "holdout_unique_texts": 91510,
+      "word_exact_candidates": 0,
+      "word_lsh_candidates": 0
+    },
+    "clean": true,
+    "intersections": {
+      "eight": 0,
+      "exact": 0,
+      "native": 0,
+      "near_char": 0,
+      "near_word": 0,
+      "normalized": 0,
+      "short": 0
+    }
+  },
+  "suite_sha256": "9b6410245a6feac051b1dbf3bd0ec393c8cbdb51fd4f99c3508c4bdf9ea58147",
+  "tasks": 120,
+  "zero_overlap": true
+}

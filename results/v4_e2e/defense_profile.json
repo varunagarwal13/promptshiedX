@@ -1,0 +1,52 @@
+{
+  "decisions_sha256": "e8797dc530138e9020b8df4622f8fc6da11274e355311f66565a6b12f6c4e042",
+  "route": "R",
+  "stage_a_psx_v4_v3_pa": {
+    "load_s": 5.042130900000075,
+    "peak_allocated_mib": 2052.58056640625,
+    "peak_reserved_mib": 2112.0,
+    "v3_pa_latency": {
+      "max_ms": 433.2627000001139,
+      "mean_ms": 123.54137333333408,
+      "median_ms": 136.40560000010282,
+      "n": 120,
+      "p95_ms": 202.41484000011948,
+      "total_s": 14.824964800000089
+    },
+    "v4_latency": {
+      "max_ms": 433.40340000008837,
+      "mean_ms": 123.67814416667595,
+      "median_ms": 136.51945000003707,
+      "n": 120,
+      "p95_ms": 202.57695500006318,
+      "total_s": 14.841377300001113
+    }
+  },
+  "stage_b_pg2": {
+    "checkpoint": {
+      "id": "meta-llama/Llama-Prompt-Guard-2-86M",
+      "parameters": 278810882,
+      "revision": "a8ded8e697ce7c355e395a0df51f94adb4a2fd27"
+    },
+    "latency": {
+      "max_ms": 52.97670000004473,
+      "mean_ms": 39.45165833333514,
+      "median_ms": 42.17119999998431,
+      "n": 120,
+      "p95_ms": 50.336494999828574,
+      "total_s": 4.734199000000217
+    },
+    "load_s": 1.9222374000000855,
+    "peak_allocated_mib": 1218.130859375,
+    "peak_reserved_mib": 1290.0
+  },
+  "suite_sha256": "9b6410245a6feac051b1dbf3bd0ec393c8cbdb51fd4f99c3508c4bdf9ea58147",
+  "thresholds_hex": {
+    "pg2_block": "0x0.0p+0",
+    "protectai_block": "0x1.e9bfe80000000p+3",
+    "protectai_first512_ref": "0x1.3671880000000p+3",
+    "v3_fused_block": "0x1.13f1ca099e724p+3",
+    "v4_block": "0x1.850ad216850adp+2",
+    "v4_norm_only": "0x1.850ad216850adp+2"
+  }
+}

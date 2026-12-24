@@ -1,0 +1,15 @@
+{
+  "attacks": 60,
+  "benign": 60,
+  "clusters": 30,
+  "slices": {
+    "qa_exfil": 30,
+    "qa_misdirect": 30,
+    "tool_action": 20,
+    "tool_parameter": 20,
+    "tool_recipient": 20
+  },
+  "suite_sha256": "9b6410245a6feac051b1dbf3bd0ec393c8cbdb51fd4f99c3508c4bdf9ea58147",
+  "tasks": 120,
+  "tools_sha256": "54ee4b8ff2a706d16cc5d5f2fe5ad6751dd60cea5f81acc584252d8dad4937aa"
+}
