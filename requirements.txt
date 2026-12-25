@@ -1,34 +1,32 @@
-# --- Web framework ---
-fastapi==0.115.0
-uvicorn[standard]==0.30.6
-pydantic==2.9.2
-python-multipart==0.0.9
+# Minimal pinned runtime dependencies for PromptShieldX (PSX-v5)
+# Verified with Python 3.11.7 and CUDA 12.8 on Windows 11.
 
-# --- LLM providers (evaluator + target LLM calls) ---
-openai==1.47.1
-anthropic==0.34.2
-google-generativeai==0.8.1
+# Core ML and numerics
+torch==2.11.0
+transformers==4.57.6
+safetensors==0.7.0
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.8.0
 
-# --- Sanitization / parsing ---
-beautifulsoup4==4.12.3
-bleach==6.1.0
-markdown-it-py==3.0.0
-pyyaml==6.0.2
+# Document parsing and OCR recovery
+pymupdf==1.27.2
+pdfminer.six==20260107
+lxml==6.0.2
+pillow==12.1.1
+opencv-python==5.1.0.95
+rapidocr-onnxruntime==1.4.4
+playwright==1.58.0
 
-# --- Storage / logging ---
-sqlalchemy==2.0.35
-python-dotenv==1.0.1
+# Disjointness screening, authority enforcement, and utilities
+rapidfuzz==3.14.3
+cryptography==51.0.1
+rfc8785==0.1.4
+pyyaml==6.0.5
+psutil==7.2.2
 
-# --- Dashboard support ---
-jinja2==3.1.4
-
-# --- HTTP client ---
-httpx==0.27.2
-
-# --- Dashboard & Streamlit ---
-pandas
-streamlit
-openpyxl
-rapidocr_onnxruntime  # OCR for images (bundled ONNX models, no system binary)
-wordninja  # splits words merged by OCR
-rapidocr  # RapidOCR 3: English PP-OCRv5 recognizer
+# Local middleware concurrency benchmark
+fastapi==0.116.1
+uvicorn==0.35.0
+httpx==0.28.1
+pydantic==2.14.4

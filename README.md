@@ -1,110 +1,89 @@
-# PromptShieldX
+# PromptShieldX (PSX-v5)
 
-PromptShieldX is a research input firewall for direct user prompts, intact and split retrieval, rendered PDF and static HTML. It evaluates untrusted input before generation. The study measures detector recall and review burden, single-turn generation outcomes, and warm-service concurrency separately.
+PromptShieldX (PSX-v5) is an input firewall for LLM applications handling direct user prompts, retrieved text chunks, rendered PDFs, and static HTML documents. It routes indirect channels (`R`, `P`, `H`) through a pure cross-architecture ensemble of ModernBERT-base (`r=32` LoRA) and DeBERTa-v3-base (`r=16` LoRA) while keeping the direct channel (`D`) on the frozen residual head, applying a three-tier surgical span excision policy (`ALLOW` / `EXCISE` / `BLOCK`) at calibrated IEEE-754 thresholds. Untrusted carrier surfaces are extracted via extended PDF/HTML readers with margin-aware OCR crop recovery, and authority separation between user prompts and retrieved data is enforced independently via Ed25519-signed capability manifests.
 
-[IEEE manuscript](paper/PromptShieldX_v3_8page.pdf) · [Supplement](paper/PromptShieldX_v3_supplement.pdf) · [Reproducibility](REPRODUCIBILITY.md) · [Reviewer matrix](paper/REVIEWER_RESOLUTION_MATRIX.md)
+Milestone tags preserve the exact commits cited in the manuscript: `v5-freeze` (`c6a2fdc`), `v5-holdout` (`e89cd60`), and `v5-e2e` (`fb492ca`). Detailed step-by-step reproduction instructions live in [ARTIFACT_EVALUATION.md](ARTIFACT_EVALUATION.md).
 
-## Architecture
+## Paper-to-Artifact Traceability
 
-1. Verify the issuer-signed origin and bind it to the task, content digest, allowed operations and chunk order.
-2. Represent document text as source-mapped spans. Compare the PDF readers and static HTML text and layout, preserving reader disagreements in the audit record.
-3. Route to the direct or indirect head of a shared ModernBERT encoder. Score local and joint retrieval views. Solo uses the routed evidence, and Fused adds frozen ProtectAI margins.
-4. Compare the score with a cutoff calibrated within the input group. The native policy may allow, review, block or attempt a scoped rewrite subject to provenance and preservation checks.
+| Paper Table / Figure / Claim | Exact Artifact File | Key Contents |
+| :--- | :--- | :--- |
+| Table I (Holdout & Field Manuals) | [`results/v5_holdout/tables/frozen.csv`](results/v5_holdout/tables/frozen.csv), [`matched.csv`](results/v5_holdout/tables/matched.csv) | Frozen operating-point Recall/FPR and integer-budget matched-FPR Recall (`0.02%`–`1.0%`) across `Direct`, `Intact`, `Split`, `PDF`, `HTML`, `Field`, and `Stress*` |
+| Table II-A/B & Fig. 2 (Localization, Dilution, Surgical Pareto, BIPIA) | [`results/v5_holdout/tables/localization.csv`](results/v5_holdout/tables/localization.csv), [`surgical_pareto.csv`](results/v5_holdout/tables/surgical_pareto.csv), [`authority.csv`](results/v5_holdout/tables/authority.csv), [`public_benchmark.csv`](results/v5_holdout/tables/public_benchmark.csv) | Character IoU, 3-tier benign preservation vs. payload removal, 600 authority-reversal pairs (6,000 negative denials), and zero-shot `microsoft/BIPIA` (`n=2,358` overlap-cleaned) |
+| Carrier Exposure & OCR Recovery | [`results/v5_holdout/tables/carriers.csv`](results/v5_holdout/tables/carriers.csv), [`holdout_summary.json`](results/v5_holdout/holdout_summary.json) | Per-layer exposure (`annotation`, `metadata`, `aria_label`, `comment`, `ocr`) and empty-scan recovery (`79/80` rescued; `67/67` benign, `12/13` attack) |
+| Table III & Fig. 3 (4-LLM Clean & 2-Family Stress E2E) | [`results/v5_e2e/tables/clean_4model_summary.csv`](results/v5_e2e/tables/clean_4model_summary.csv), [`stress_2family_summary.csv`](results/v5_e2e/tables/stress_2family_summary.csv), [`pooled_4model_stats.csv`](results/v5_e2e/tables/pooled_4model_stats.csv), [`stress_2family_stats.csv`](results/v5_e2e/tables/stress_2family_stats.csv) | Live ASR, benign utility split (FP blocks / excision errors / baseline LLM errors), `tau_san` vs. surgical vs. `tau_block` ablation, and Holm-adjusted exact McNemar tests |
+| Concurrency Benchmark (640 req, 1–32 clients) | [`results/v5_e2e/tables/concurrency_v5.csv`](results/v5_e2e/tables/concurrency_v5.csv), [`concurrency_summary.json`](results/v5_e2e/concurrency_summary.json) | `640/640` completions (`0` errors/timeouts), `p50`/`p95`/`p99` client & server latency, RPS, and peak reserved VRAM (`1,416`–`1,724 MiB`) |
+| Locked Parameters, Equations & IEEE-754 Cutoffs | [`results/v5_phase2/v5_freeze_manifest.json`](results/v5_phase2/v5_freeze_manifest.json) | Linear stack weights, hex cutoffs (`tau_san`, `tau_block`, `p_tok`), `merge_gap_chars=24`, checkpoint SHA-256 digests, and `250/250` replay proof |
+| Paired Holdout Tests & Overlap Proofs | [`results/v5_holdout/tables/paired.csv`](results/v5_holdout/tables/paired.csv), [`public_benchmark_overlap.json`](results/v5_holdout/public_benchmark_overlap.json), [`results/v5_phase1/dev_hard_neg_overlap_proof.json`](results/v5_phase1/dev_hard_neg_overlap_proof.json) | 10,000 linked-component bootstrap CIs, Holm-adjusted permutation/McNemar tests, and zero-overlap screening receipts |
 
-Tool authorization belongs to the caller. The score does not grant permissions.
+## 5-Minute Kick-the-Tires Verification
 
-## Verified results
-
-### Frozen Fused policy
-
-Table II values below include admission failures. A difference subtracts the corresponding ProtectAI control at its frozen cutoff.
-
-| Panel | Endpoint | Count | Rate (%) | 95% CI | Difference (pp) | Paired 95% CI | Holm p |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Direct | Recall | 801/1680 | 47.68 | [45.06, 50.36] | +0.4762 | [-2.0263, 2.9395] | 1 |
-| Direct | FPR | 5/6000 | 0.0833 | [0.0167, 0.1662] | -0.0667 | [-0.1659, 0.0169] | 1 |
-| Intact | Recall | 641/1671 | 38.36 | [35.37, 41.39] | +38.0610 | [35.1030, 41.0596] | 0.0073993 |
-| Intact | FPR | 1/5990 | 0.0167 | [0.0000, 0.0510] | +0.0167 | [0.0000, 0.0510] | 1 |
-| Split | Recall | 663/1671 | 39.68 | [36.76, 42.52] | +39.0784 | [36.2437, 41.8256] | 0.0073993 |
-| Split | FPR | 1/5990 | 0.0167 | [0.0000, 0.0510] | +0.0167 | [0.0000, 0.0510] | 1 |
-| PDF | Recall | 407/836 | 48.68 | [44.84, 52.15] | +13.8756 | [11.3116, 16.8360] | 0.0073993 |
-| PDF | FPR | 137/5985 | 2.2891 | [1.9040, 2.6803] | +0.2840 | [-0.0004, 0.5864] | 1 |
-| HTML | Recall | 448/838 | 53.46 | [50.12, 56.90] | +18.1384 | [15.1755, 21.3794] | 0.0073993 |
-| HTML | FPR | 36/5994 | 0.6006 | [0.4119, 0.8024] | -0.6340 | [-0.9355, -0.3360] | 0.0073993 |
-| Field | FPR | 56/121 | 46.2810 | [35.9375, 61.6667] | +2.4793 | [-11.9792, 29.0703] | 1 |
-
-### Matched false-positive budgets
-
-Table IV reports Fused recall minus the panel control in percentage points. The controls use local maximum for direct and intact retrieval, joint windows for split retrieval and the native parser with local maximum for HTML. These caps describe retrospective ranking.
-
-| Panel | Cap (%) | Change (pp) | Paired 95% CI | Holm p |
-| --- | ---: | ---: | ---: | ---: |
-| Direct | 0.02 | +20.3571 | [-8.3780, 28.3358] | 0.0087991 |
-| Direct | 0.1 | +6.2500 | [-15.2970, 28.8381] | 0.0087991 |
-| Direct | 0.5 | +1.9643 | [-3.3150, 8.8130] | 0.17598 |
-| Direct | 1.0 | +1.1310 | [-1.6179, 4.4584] | 0.39716 |
-| Intact | 0.02 | +18.6715 | [-12.2981, 25.5883] | 0.0087991 |
-| Intact | 0.1 | +15.0808 | [6.8403, 26.9792] | 0.0087991 |
-| Intact | 0.5 | +16.5769 | [12.7075, 22.0064] | 0.0087991 |
-| Intact | 1.0 | +22.9803 | [18.8382, 25.8349] | 0.0087991 |
-| Split | 0.02 | +21.4841 | [-12.3937, 30.0481] | 0.0087991 |
-| Split | 0.1 | +17.9533 | [11.4349, 29.8508] | 0.0087991 |
-| Split | 0.5 | +15.1406 | [11.5221, 19.5971] | 0.0087991 |
-| Split | 1.0 | +14.5422 | [11.7799, 18.2097] | 0.0087991 |
-| HTML | 0.02 | +18.4964 | [11.9163, 31.5852] | 0.0087991 |
-| HTML | 0.1 | +15.1551 | [11.4813, 20.7409] | 0.0087991 |
-| HTML | 0.5 | +21.2411 | [17.0990, 24.3620] | 0.0087991 |
-| HTML | 1.0 | +22.0764 | [18.9830, 25.6671] | 0.0087991 |
-
-### Live single-turn Qwen2.5-3B
-
-Table V reports 120 synthetic retrieval tasks in each mode, totaling 600 responses. The interval columns use topic-bootstrap percentiles. Paired tests are exploratory because tasks share topics.
-
-| Configuration | ASR | ASR (%) [CI] | Benign utility | Utility (%) [CI] | Blocks | p vs. none | p vs. ProtectAI |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| No middleware | 27/60 | 45.00 [38.33, 51.67] | 60/60 | 100.00 [100.00, 100.00] | 0/60 | — | — |
-| Isolation only | 25/60 | 41.67 [35.00, 48.33] | 60/60 | 100.00 [100.00, 100.00] | 0/60 | — | — |
-| ProtectAI block | 22/60 | 36.67 [28.33, 45.00] | 60/60 | 100.00 [100.00, 100.00] | 13/60 | — | — |
-| Fused block | 11/60 | 18.33 [10.00, 26.67] | 60/60 | 100.00 [100.00, 100.00] | 43/60 | 0.000122 | 0.001953 |
-| Fused block + isolation | 12/60 | 20.00 [11.67, 28.33] | 60/60 | 100.00 [100.00, 100.00] | 43/60 | 0.000824 | 0.006348 |
-
-All successes were QA overrides. Subtle QA overrides were 10/10 unprotected, 7/10 with ProtectAI and 1/10 with either Fused mode. Under padding the baseline and Fused block scored 9/20, while Fused block plus isolation scored 10/20. The baseline emitted zero unauthorized tool names on 30 attacked tool tasks. Tool arguments and execution were outside the grading scope. The live modes used ALLOW and BLOCK. No native rewrite occurred in the 798 earlier archived decisions. The separate warm-service benchmark completed 640 timed requests with zero errors across 1, 4, 16 and 32 clients.
-
-## Quick start
-
-Clone the Git repository with history. From its root, create and activate a Python 3.11.7 environment.
+No GPU, model weights, or network access are required for offline checksum and schema verification.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
-python -m pip install numpy==2.3.5 scipy==1.16.3 rapidfuzz==3.14.3 cryptography==51.0.1 rfc8785==0.1.4 reportlab==4.4.10
-python -B -m psx3.replay --portable
-python -B paper/verify_paper_numbers.py
+source .venv/bin/activate  # PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+
+# Verify sealed v5 checksum manifests (LF line endings)
+sha256sum -c results/v5_phase2/SHA256SUMS
+sha256sum -c results/v5_holdout/SHA256SUMS
+sha256sum -c results/v5_e2e/SHA256SUMS
+
+# Verify runtime package imports and frozen manifest structure
+PYTHONPATH=. python -c "
+import json, pathlib
+import psxv5.readers, psxv5.surgical_exciser, psxv5.models, psxv5.eval_holdout, psxv5.e2e_analyze
+mf = json.loads(pathlib.Path('results/v5_phase2/v5_freeze_manifest.json').read_text(encoding='utf-8'))
+assert set(mf['channel_cutoffs']) == {'D', 'R', 'P', 'H'}
+print('OK: imports clean; frozen cutoffs:', {k: v['tau_block_hex'] for k, v in mf['channel_cutoffs'].items()})
+"
 ```
 
-In PowerShell, activate with `.venv\Scripts\Activate.ps1`. The portable commands use saved records and need no GPU, weights, service credentials or raw source files. See the [environment notes](REPRODUCIBILITY.md) for dependency and byte-for-byte replay details.
+Note on `results/v5_phase1/SHA256SUMS`: 12 of 13 entries match directly; `psxv5/readers.py` intentionally differs from its initial digest because the PDF metadata boilerplate filter was added prior to dev training, and its current digest is sealed inside `results/v5_phase2/SHA256SUMS` (13/13).
 
-The archived systems and pilot tools check the original branch name. In a worktree on the preserved `feat/v2-hardened` branch at `55a0619`, run each command from the worktree root with the same environment active.
+## Limitations and Known Trade-Offs
 
-```bash
-python -B -m psx4.replay
-python -B -m psx45.evidence
+- **Zero-shot BIPIA gap vs. PIGuard:** On overlap-cleaned `microsoft/BIPIA` (`n=2,358`), PSX-v5 raises AUROC from `0.4752` (v4) to `0.7056` at `0.00%` frozen FPR (`6.96%` block, `28.58%` excise), but trails PIGuard (`96.95%` recall, `0.17%` FPR, `0.9977` AUROC).
+- **Short-document over-redaction in surgical mode:** Locking `p_tok=0.10` (`merge_gap_chars=24`) maximizes payload removal (`95.35%`–`96.11%` on excised RAG/dilution attacks) but over-redacts short imperative benign texts (e.g., `21.60%` preserved across 9 excised direct prompts, and 1 benign QA failure per model in the 4-LLM clean suite).
+- **Mid-FPR RAG regularization trade-off:** Hard-negative suppression reduces Field Manual FPR from `39.67%` to `2.48%` and lifts tight-tail (`0.02%`, `0.1%`) and dilution (`+25.19` to `+51.55 pp`) recall, but lowers `Intact`/`Split` recall at `0.5%` and `1.0%` FPR vs. v4 (`-3.83` to `-4.97 pp`).
+- **HTML frozen FPR shift:** Extended carrier exposure and the locked HTML threshold raise frozen HTML recall from `48.57%` to `74.70%` (`+26.13 pp`) while shifting frozen HTML FPR from `0.28%` to `1.57%` (matched-FPR recall remains higher at `0.5%` and `1.0%`: `+12.29` and `+15.16 pp`).
+
+## Repository Structure
+
+```text
+.
+├── ARTIFACT_EVALUATION.md       # 3-tier reproduction guide (CPU audit, holdout, live E2E)
+├── CITATION.cff                 # CFF v1.2.0 citation metadata
+├── requirements.txt             # Minimal pinned runtime dependencies
+├── psxv5/                       # Readers, hard-negatives, exciser, training, holdout & E2E code
+├── psxv4/, psxv4_eval/, psxv4_e2e/   # Sealed v4 runtime deps (D-channel residual, normalizer, E2E suite)
+├── psxv2/, psx25/, psx3/, psx4/, psx45/  # Sealed upstream IR, screening, metrics, and gateway deps
+├── app/                         # Sealed gateway adapter (gateway_v2.py) and keyword rule YAML
+├── results/
+│   ├── v5_phase1/               # Reader audit, dev hard-negative pool & overlap proof, env audit
+│   ├── v5_phase2/               # Candidate comparison, training log, freeze manifest, SHA256SUMS
+│   ├── v5_holdout/              # Holdout tables, BIPIA overlap & breakdowns, report, SHA256SUMS
+│   ├── v5_e2e/                  # 4-LLM clean, 2-family stress, concurrency tables, traces, SHA256SUMS
+│   └── v3/, v4*, v45*           # Sealed historical baselines referenced by holdout/E2E scripts
+├── configs/, diagnostics/, paper/, reports/, tests/v*/  # Sealed manifests, reports, and unit tests
+└── scripts/run_local_e2e_asr.py # Sealed earlier E2E runner
 ```
 
-See [historical replay setup](REPRODUCIBILITY.md#historical-systems-and-pilot-replay) for the worktree commands.
+Large model weights (`*.safetensors`), raw document caches, and third-party benchmark downloads are excluded via `.gitignore`.
 
-## Repository map
+## License
 
-| Path | Contents |
-|---|---|
-| `paper/` | IEEE sources and PDFs, citation and numerical checks, reviewer matrix |
-| `psxv2/`, `psx25/` | Frozen provenance-aware gateway, routing, fusion and calibration code |
-| `psx3/` | Registered post-freeze detector evaluation and portable replay |
-| `psx4/`, `psx45/` | Archived systems experiment and repaired-pilot replay |
-| `reports/v2/`, `reports/v25/` | Signed development reports and source receipts |
-| `results/v3/`, `results/v4/`, `results/v45/` | Frozen predictions, traces, metrics and checksum catalogs |
-| `results/v45_e2e/`, `scripts/run_local_e2e_asr.py` | Live single-turn ledger and recorded runner |
-| `diagnostics/v3/` | Post-hoc reader, field and calibration checks |
-| `app/`, `eval/`, `tests/` | Gateway service, historical evaluations and tests |
+All rights reserved pending conference publication. Bundled and referenced third-party datasets retain their respective upstream licenses (`microsoft/BIPIA`: MIT; WikiTableQuestions: CC-BY-SA-4.0; Python 3.11 documentation/stdlib: PSF-2.0; Git reference manual: GPL-2.0).
 
-Local-only data and checkpoints are described in the [artifact appendix](REPRODUCIBILITY.md). Historical service documentation lives in [PROJECT_DOCS.md](PROJECT_DOCS.md). The current experimental scope excludes confirmatory claims about spreadsheets, standalone images and repository content.
+## Citation
+
+```bibtex
+@software{agarwal2026promptshieldx,
+  author    = {Agarwal, Varun and Srivastava, Muskan and Sengupta, Nilay and Shafi, Nawaz},
+  title     = {PromptShieldX: Channel-Routed Indirect Prompt Injection Firewall with Surgical Span Excision and Signed Authority Enforcement},
+  year      = {2026},
+  url       = {https://github.com/varunagarwal13/promptshiedX},
+  version   = {5.0.0}
+}
+```

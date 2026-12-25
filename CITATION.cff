@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it using the metadata below."
+title: "PromptShieldX: Channel-Routed Indirect Prompt Injection Firewall with Surgical Span Excision and Signed Authority Enforcement"
+type: software
+authors:
+  - family-names: Agarwal
+    given-names: Varun
+    affiliation: "Vellore Institute of Technology, Vellore, India"
+  - family-names: Srivastava
+    given-names: Muskan
+    affiliation: "Vellore Institute of Technology, Vellore, India"
+  - family-names: Sengupta
+    given-names: Nilay
+    affiliation: "Vellore Institute of Technology, Vellore, India"
+  - family-names: Shafi
+    given-names: Nawaz
+    affiliation: "Vellore Institute of Technology, Vellore, India"
+repository-code: "https://github.com/varunagarwal13/promptshiedX"
+url: "https://github.com/varunagarwal13/promptshiedX"
+version: "5.0.0"
+date-released: "2026-12-25"
+keywords:
+  - prompt-injection
+  - llm-security
+  - indirect-prompt-injection
+  - span-excision
+  - cryptographic-authority
+  - document-parsing
