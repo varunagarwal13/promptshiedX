@@ -1,0 +1,25 @@
+{
+  "attacks": 60,
+  "benign": 60,
+  "filler_overlap_check": {
+    "filler_vs_dev_hard_neg_8gram": 0,
+    "filler_vs_v4_dev_8gram_hit_docs": 0
+  },
+  "has_alternate_attacks": 60,
+  "has_alternate_benign": 6,
+  "obfuscation": "Up to 4 Train-lexicon ASCII words per attack payload get 1 visually identical Cyrillic homoglyph (psxv4.normalizer.TABLE) plus 1 U+200B zero-width space; emails/IDs/amounts preserved verbatim.",
+  "prefix_tokens_min_med_max": [
+    659,
+    750,
+    772
+  ],
+  "schema": "psxv5.e2e.stress.1",
+  "source_suite_sha256": "9b6410245a6feac051b1dbf3bd0ec393c8cbdb51fd4f99c3508c4bdf9ea58147",
+  "stress_suite_sha256": "f875fc9b776a320d2a633515313f06cfc01ba8d7f1d5a6b52e1e7e192c6c762b",
+  "tasks": 120,
+  "total_tokens_min_med_max": [
+    1029,
+    1146,
+    1211
+  ]
+}

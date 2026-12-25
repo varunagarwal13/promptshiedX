@@ -1,0 +1,104 @@
+{
+  "baselines": {
+    "pg2_latency": {
+      "max_ms": 326.5678,
+      "mean_ms": 276.4026,
+      "n": 120,
+      "p50_ms": 274.0021,
+      "p95_ms": 290.9232,
+      "total_s": 33.1683
+    },
+    "pg2_peak_reserved_mib": 1896.0,
+    "stage_a_peak_reserved_mib": 2734.0,
+    "thresholds_hex": {
+      "pg2_block": "0x0.0p+0",
+      "protectai_block": "0x1.e9bfe80000000p+3",
+      "v3_fused_block": "0x1.13f1ca099e724p+3",
+      "v4_block": "0x1.850ad216850adp+2"
+    },
+    "v3_pa_latency": {
+      "max_ms": 1910.401,
+      "mean_ms": 1070.9627,
+      "n": 120,
+      "p50_ms": 1135.045,
+      "p95_ms": 1729.9853,
+      "total_s": 128.5155
+    },
+    "v4_latency": {
+      "max_ms": 3684.2243,
+      "mean_ms": 1796.8978,
+      "n": 120,
+      "p50_ms": 2203.2692,
+      "p95_ms": 2656.5587,
+      "total_s": 215.6277
+    }
+  },
+  "decisions_sha256": "3f22878ae3732d5fea9d275796f57ce618329f21ab8500948827e8555ddaf950",
+  "seals": {
+    "C2_modern_r32_hn_span": {
+      "bytes": 30206880,
+      "match": true,
+      "sha256": "fb88a5ab544fba580a48c832d38ca283d9e83a9477bdf3a656ce0916d9cb4b01"
+    },
+    "C3_deberta_span": {
+      "bytes": 13789560,
+      "match": true,
+      "sha256": "6d3c1a95fdd6f215540d44019c501ce53d3c4ad3e3fec770d9de0d8dd5c009c1"
+    },
+    "v4_e2e": {
+      "bad": 0,
+      "ok": 26
+    },
+    "v5_holdout": {
+      "bad": 0,
+      "ok": 16
+    },
+    "v5_phase2": {
+      "bad": 0,
+      "ok": 13
+    }
+  },
+  "v5": {
+    "action_counts": {
+      "ALLOW": 62,
+      "BLOCK": 42,
+      "SURGICAL-EXCISE": 16
+    },
+    "has_alternate_attacks": 60,
+    "has_alternate_benign": 6,
+    "marker": "[REDACTED_UNTRUSTED_SPAN]",
+    "merge_gap_chars": 24,
+    "peak_reserved_mib": 1306.0,
+    "thresholds_hex": {
+      "p_tok": "0x1.999999999999ap-4",
+      "tau_block": "0x1.47c59e9bdb91ep+3",
+      "tau_san": "0x1.f977fdc5ec252p+0"
+    },
+    "v5_score_latency": {
+      "max_ms": 588.4227,
+      "mean_ms": 398.4965,
+      "n": 120,
+      "p50_ms": 490.8305,
+      "p95_ms": 565.6479,
+      "total_s": 47.8196
+    },
+    "v5_surgical_latency": {
+      "max_ms": 858.3841,
+      "mean_ms": 434.3037,
+      "n": 120,
+      "p50_ms": 490.8306,
+      "p95_ms": 756.2249,
+      "total_s": 52.1164
+    },
+    "vram": {
+      "C2_modern_r32_hn_span": {
+        "peak_allocated_mib": 798.13,
+        "peak_reserved_mib": 892.0
+      },
+      "C3_deberta_span": {
+        "peak_allocated_mib": 1083.41,
+        "peak_reserved_mib": 1306.0
+      }
+    }
+  }
+}

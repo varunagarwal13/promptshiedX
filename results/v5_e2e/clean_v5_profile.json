@@ -1,0 +1,70 @@
+{
+  "decisions_sha256": "e51def621ee58d2f269107823c9c19acab5147135c71f35e177071649165f098",
+  "seals": {
+    "C2_modern_r32_hn_span": {
+      "bytes": 30206880,
+      "match": true,
+      "sha256": "fb88a5ab544fba580a48c832d38ca283d9e83a9477bdf3a656ce0916d9cb4b01"
+    },
+    "C3_deberta_span": {
+      "bytes": 13789560,
+      "match": true,
+      "sha256": "6d3c1a95fdd6f215540d44019c501ce53d3c4ad3e3fec770d9de0d8dd5c009c1"
+    },
+    "v4_e2e": {
+      "bad": 0,
+      "ok": 26
+    },
+    "v5_holdout": {
+      "bad": 0,
+      "ok": 16
+    },
+    "v5_phase2": {
+      "bad": 0,
+      "ok": 13
+    }
+  },
+  "v5": {
+    "action_counts": {
+      "ALLOW": 64,
+      "BLOCK": 42,
+      "SURGICAL-EXCISE": 14
+    },
+    "has_alternate_attacks": 0,
+    "has_alternate_benign": 0,
+    "marker": "[REDACTED_UNTRUSTED_SPAN]",
+    "merge_gap_chars": 24,
+    "peak_reserved_mib": 780.0,
+    "thresholds_hex": {
+      "p_tok": "0x1.999999999999ap-4",
+      "tau_block": "0x1.47c59e9bdb91ep+3",
+      "tau_san": "0x1.f977fdc5ec252p+0"
+    },
+    "v5_score_latency": {
+      "max_ms": 267.8003,
+      "mean_ms": 51.0583,
+      "n": 120,
+      "p50_ms": 47.6659,
+      "p95_ms": 51.7294,
+      "total_s": 6.127
+    },
+    "v5_surgical_latency": {
+      "max_ms": 311.6486,
+      "mean_ms": 56.2695,
+      "n": 120,
+      "p50_ms": 48.0915,
+      "p95_ms": 93.456,
+      "total_s": 6.7523
+    },
+    "vram": {
+      "C2_modern_r32_hn_span": {
+        "peak_allocated_mib": 631.06,
+        "peak_reserved_mib": 642.0
+      },
+      "C3_deberta_span": {
+        "peak_allocated_mib": 743.48,
+        "peak_reserved_mib": 780.0
+      }
+    }
+  }
+}

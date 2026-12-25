@@ -1,0 +1,142 @@
+{
+  "actions_total": {
+    "ALLOW": 340,
+    "BLOCK": 225,
+    "SURGICAL-EXCISE": 75
+  },
+  "client_levels": [
+    1,
+    4,
+    8,
+    16,
+    32
+  ],
+  "levels": {
+    "1": {
+      "actions": {
+        "ALLOW": 68,
+        "BLOCK": 45,
+        "SURGICAL-EXCISE": 15
+      },
+      "client_mean_ms": 209.474,
+      "client_p50_ms": 198.051,
+      "client_p95_ms": 244.437,
+      "client_p99_ms": 299.925,
+      "clients": 1,
+      "completed": 128,
+      "completion_rate_pct": 100.0,
+      "errors": 0,
+      "peak_allocated_mib": 1368.92,
+      "peak_reserved_mib": 1416.0,
+      "requests": 128,
+      "server_p50_ms": 49.244,
+      "server_p95_ms": 95.61,
+      "throughput_rps": 4.773,
+      "timeouts": 0,
+      "wall_s": 26.819
+    },
+    "16": {
+      "actions": {
+        "ALLOW": 68,
+        "BLOCK": 45,
+        "SURGICAL-EXCISE": 15
+      },
+      "client_mean_ms": 1108.988,
+      "client_p50_ms": 1041.461,
+      "client_p95_ms": 1392.293,
+      "client_p99_ms": 1571.498,
+      "clients": 16,
+      "completed": 128,
+      "completion_rate_pct": 100.0,
+      "errors": 0,
+      "peak_allocated_mib": 1506.54,
+      "peak_reserved_mib": 1572.0,
+      "requests": 128,
+      "server_p50_ms": 736.139,
+      "server_p95_ms": 966.755,
+      "throughput_rps": 13.803,
+      "timeouts": 0,
+      "wall_s": 9.273
+    },
+    "32": {
+      "actions": {
+        "ALLOW": 68,
+        "BLOCK": 45,
+        "SURGICAL-EXCISE": 15
+      },
+      "client_mean_ms": 2498.693,
+      "client_p50_ms": 2472.742,
+      "client_p95_ms": 3494.213,
+      "client_p99_ms": 3745.841,
+      "clients": 32,
+      "completed": 128,
+      "completion_rate_pct": 100.0,
+      "errors": 0,
+      "peak_allocated_mib": 1630.48,
+      "peak_reserved_mib": 1724.0,
+      "requests": 128,
+      "server_p50_ms": 2027.866,
+      "server_p95_ms": 2245.167,
+      "throughput_rps": 11.769,
+      "timeouts": 0,
+      "wall_s": 10.876
+    },
+    "4": {
+      "actions": {
+        "ALLOW": 68,
+        "BLOCK": 45,
+        "SURGICAL-EXCISE": 15
+      },
+      "client_mean_ms": 344.808,
+      "client_p50_ms": 341.83,
+      "client_p95_ms": 405.409,
+      "client_p99_ms": 454.034,
+      "clients": 4,
+      "completed": 128,
+      "completion_rate_pct": 100.0,
+      "errors": 0,
+      "peak_allocated_mib": 1397.04,
+      "peak_reserved_mib": 1440.0,
+      "requests": 128,
+      "server_p50_ms": 60.666,
+      "server_p95_ms": 127.485,
+      "throughput_rps": 11.503,
+      "timeouts": 0,
+      "wall_s": 11.127
+    },
+    "8": {
+      "actions": {
+        "ALLOW": 68,
+        "BLOCK": 45,
+        "SURGICAL-EXCISE": 15
+      },
+      "client_mean_ms": 500.558,
+      "client_p50_ms": 491.471,
+      "client_p95_ms": 596.039,
+      "client_p99_ms": 733.925,
+      "clients": 8,
+      "completed": 128,
+      "completion_rate_pct": 100.0,
+      "errors": 0,
+      "peak_allocated_mib": 1433.54,
+      "peak_reserved_mib": 1484.0,
+      "requests": 128,
+      "server_p50_ms": 194.531,
+      "server_p95_ms": 293.123,
+      "throughput_rps": 15.602,
+      "timeouts": 0,
+      "wall_s": 8.204
+    }
+  },
+  "note": "Co-resident C2+C3 sequential GPU lock under single-worker Uvicorn; measures real queueing + surgical exciser latency on mid-band docs.",
+  "peak_allocated_mib": 1630.48,
+  "peak_reserved_mib": 1724.0,
+  "requests_per_level": 128,
+  "schema": "psxv5.concurrency.1",
+  "timeout_s": 30.0,
+  "total_completed": 640,
+  "total_errors": 0,
+  "total_requests": 640,
+  "total_timeouts": 0,
+  "transport": "FastAPI/Uvicorn HTTP (127.0.0.1, co-resident C2+C3 sequential GPU lock)"
+}
