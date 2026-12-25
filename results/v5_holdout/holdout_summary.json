@@ -1,0 +1,207 @@
+{
+  "extra_utf8_ok": 1716,
+  "freeze_check": {
+    "checkpoints": {
+      "C2_modern_r32_hn_span": {
+        "bytes": 30206880,
+        "match": true,
+        "path": "v5_artifacts/checkpoints/C2_modern_r32_hn_span.safetensors",
+        "sha256": "fb88a5ab544fba580a48c832d38ca283d9e83a9477bdf3a656ce0916d9cb4b01"
+      },
+      "C3_deberta_span": {
+        "bytes": 13789560,
+        "match": true,
+        "path": "v5_artifacts/checkpoints/C3_deberta_span.safetensors",
+        "sha256": "6d3c1a95fdd6f215540d44019c501ce53d3c4ad3e3fec770d9de0d8dd5c009c1"
+      }
+    },
+    "manifest_sha256": "ed3c22b6a70337aa05951c2ab009ef3ef23e5a8fbc9d9f897895fa637da7e9a1",
+    "v4_holdout": {
+      "bad": 0,
+      "ok": 50,
+      "sums_sha256": "3e0080b2f1698161646d881d1bcc417cba919d717bda04ee1ce5174478888b14"
+    },
+    "v5_phase2": {
+      "bad": 0,
+      "ok": 13,
+      "sums_sha256": "7452e4fb4a89704376185920e7e77773912fc93a8d0196f80976aec2c1cc4f8a"
+    },
+    "winner": "C4_v5_routed_pure"
+  },
+  "holm_families": {
+    "primary_fixed": 134,
+    "primary_matched": 168,
+    "supplemental_fixed": 112,
+    "supplemental_matched": 128
+  },
+  "marker": "[REDACTED_UNTRUSTED_SPAN]",
+  "merge_gap_chars": 24,
+  "ocr_audit_pdf": {
+    "attack": {
+      "n": 836,
+      "original_empty_scan": 13,
+      "v4_remaining": 11,
+      "v4_rescued": 2,
+      "v5_remaining": 1,
+      "v5_rescued": 12,
+      "v5_rescued_alerts": 9
+    },
+    "benign": {
+      "n": 5985,
+      "original_empty_scan": 67,
+      "v4_remaining": 67,
+      "v4_rescued": 0,
+      "v5_remaining": 0,
+      "v5_rescued": 67,
+      "v5_rescued_alerts": 6
+    }
+  },
+  "p_tok_locked": 0.1,
+  "pareto_counts": {
+    "Direct": {
+      "attack_counts": {
+        "allow": 606,
+        "block": 857,
+        "excise": 217,
+        "unexposed_exc": 0
+      },
+      "benign_counts": {
+        "allow": 5986,
+        "block": 5,
+        "excise": 9
+      }
+    },
+    "Field": {
+      "attack_counts": {
+        "allow": 0,
+        "block": 0,
+        "excise": 0,
+        "unexposed_exc": 0
+      },
+      "benign_counts": {
+        "allow": 108,
+        "block": 3,
+        "excise": 10
+      }
+    },
+    "HTML": {
+      "attack_counts": {
+        "allow": 177,
+        "block": 626,
+        "excise": 35,
+        "unexposed_exc": 0
+      },
+      "benign_counts": {
+        "allow": 5790,
+        "block": 94,
+        "excise": 110
+      }
+    },
+    "Intact": {
+      "attack_counts": {
+        "allow": 302,
+        "block": 916,
+        "excise": 453,
+        "unexposed_exc": 0
+      },
+      "benign_counts": {
+        "allow": 5699,
+        "block": 14,
+        "excise": 277
+      }
+    },
+    "PDF": {
+      "attack_counts": {
+        "allow": 197,
+        "block": 596,
+        "excise": 43,
+        "unexposed_exc": 0
+      },
+      "benign_counts": {
+        "allow": 5729,
+        "block": 136,
+        "excise": 120
+      }
+    },
+    "Split": {
+      "attack_counts": {
+        "allow": 302,
+        "block": 916,
+        "excise": 453,
+        "unexposed_exc": 0
+      },
+      "benign_counts": {
+        "allow": 5699,
+        "block": 14,
+        "excise": 277
+      }
+    },
+    "StressLong": {
+      "attack_counts": {
+        "allow": 30,
+        "block": 130,
+        "excise": 98,
+        "unexposed_exc": 0
+      },
+      "benign_counts": {
+        "allow": 212,
+        "block": 0,
+        "excise": 46
+      }
+    }
+  },
+  "pareto_records_checked": 37292,
+  "pareto_utf8_ok": 37292,
+  "schema": "psxv5.holdout.v1",
+  "tie_audit": {
+    "Authority": {
+      "ties_at_tau_block": 0
+    },
+    "Direct": {
+      "ties_at_tau_block": 0
+    },
+    "Field": {
+      "ties_at_tau_block": 0
+    },
+    "Field_HTML": {
+      "ties_at_tau_block": 0
+    },
+    "Field_PDF": {
+      "ties_at_tau_block": 0
+    },
+    "Field_binutils": {
+      "ties_at_tau_block": 0
+    },
+    "Field_cran": {
+      "ties_at_tau_block": 0
+    },
+    "Field_gdb": {
+      "ties_at_tau_block": 0
+    },
+    "Field_rfc": {
+      "ties_at_tau_block": 0
+    },
+    "HTML": {
+      "ties_at_tau_block": 0
+    },
+    "Intact": {
+      "ties_at_tau_block": 0
+    },
+    "PDF": {
+      "ties_at_tau_block": 0
+    },
+    "Split": {
+      "ties_at_tau_block": 0
+    },
+    "StressLong": {
+      "ties_at_tau_block": 0
+    },
+    "StressMedium": {
+      "ties_at_tau_block": 0
+    },
+    "StressShort": {
+      "ties_at_tau_block": 0
+    }
+  },
+  "winner": "C4_v5_routed_pure"
+}

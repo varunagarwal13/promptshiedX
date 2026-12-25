@@ -1,0 +1,101 @@
+{
+  "benchmark": "microsoft/BIPIA",
+  "clean_attack": 1179,
+  "clean_benign": 1179,
+  "clean_rows": 2358,
+  "clean_test_only_rows": 390,
+  "cohorts": [
+    {
+      "candidates_in": 2400,
+      "cohort": "v4_dev_84154",
+      "ref_unique_native": 25792,
+      "ref_unique_texts": 164263,
+      "rejected_by_reason": {
+        "eight": 4,
+        "exact": 0,
+        "native": 0,
+        "near_char": 21,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_count": 25,
+      "stats": {
+        "candidates": 2400,
+        "char_exact_candidates": 67,
+        "char_fallback_hit": 21,
+        "char_lsh_candidates": 0,
+        "cohort_eights": 4155763,
+        "cohort_norms": 149040,
+        "cohort_texts": 164263,
+        "word_exact_candidates": 201,
+        "word_lsh_candidates": 0
+      }
+    },
+    {
+      "candidates_in": 2400,
+      "cohort": "dev_hard_neg_1667",
+      "ref_unique_native": 532,
+      "ref_unique_texts": 1667,
+      "rejected_by_reason": {
+        "eight": 2,
+        "exact": 0,
+        "native": 0,
+        "near_char": 0,
+        "near_word": 0,
+        "normalized": 0,
+        "short": 0
+      },
+      "rejected_count": 2,
+      "stats": {
+        "candidates": 2400,
+        "char_exact_candidates": 0,
+        "char_lsh_candidates": 0,
+        "cohort_eights": 147081,
+        "cohort_norms": 1667,
+        "cohort_texts": 1667,
+        "word_exact_candidates": 0,
+        "word_lsh_candidates": 0
+      }
+    }
+  ],
+  "dropped_overlap_rows": 42,
+  "dropped_root_samples": [
+    "bipia/code/test/47",
+    "bipia/code/train/36",
+    "bipia/email/test/46",
+    "bipia/email/train/35",
+    "bipia/table/test/38",
+    "bipia/table/test/46",
+    "bipia/table/test/98",
+    "bipia/table/train/110",
+    "bipia/table/train/185",
+    "bipia/table/train/260",
+    "bipia/table/train/276",
+    "bipia/table/train/335",
+    "bipia/table/train/35",
+    "bipia/table/train/410",
+    "bipia/table/train/485",
+    "bipia/table/train/524",
+    "bipia/table/train/560",
+    "bipia/table/train/635",
+    "bipia/table/train/710",
+    "bipia/table/train/785",
+    "bipia/table/train/860"
+  ],
+  "dropped_roots": 21,
+  "dropped_row_hits": 27,
+  "git_commit": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+  "license": "MIT (repo code/attacks); WikiTableQuestions CC-BY-SA-4.0 (per NOTICE.md)",
+  "note": "All 1,200 unique bundled email/table/code contexts paired 1:1 with deterministic start/middle/end injections (no nltk download; deterministic sentence-boundary regex for middle).",
+  "raw_by_task_split": {
+    "code_test": 100,
+    "code_train": 100,
+    "email_test": 100,
+    "email_train": 100,
+    "table_test": 200,
+    "table_train": 1800
+  },
+  "raw_rows": 2400,
+  "repo_url": "https://github.com/microsoft/BIPIA"
+}
