@@ -83,7 +83,7 @@ All rights reserved pending conference publication. Bundled and referenced third
   author    = {Agarwal, Varun and Srivastava, Muskan and Sengupta, Nilay and Shafi, Nawaz},
   title     = {PromptShieldX: Channel-Routed Indirect Prompt Injection Firewall with Surgical Span Excision and Signed Authority Enforcement},
   year      = {2026},
-  url       = {https://github.com/varunagarwal13/promptshiedX},
+  url       = {https://github.com/varunagarwal13/promptshieldX},
   version   = {5.0.0}
 }
 ```
